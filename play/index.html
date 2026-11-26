@@ -66,6 +66,7 @@ body {
 .fbcard details[open] { display: flex; flex-direction: column; gap: 4px; }
 .storycard img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; border: 1px solid var(--wood-3); }
 .storycard .chap { text-align: center; margin: 0; font-size: 18px; }
+.storycard .storycap { margin: 0; font-size: 16px; line-height: 1.45; text-align: center; color: var(--ink); }
 .chap { font-family: var(--display); color: var(--brass); font-size: 15px; margin: 8px 2px 0; text-align: left; }
 .seg.seg5 { grid-template-columns: repeat(5, 1fr); }
 #scene::after {
@@ -489,6 +490,7 @@ body {
     <p class="note" id="medalLine"></p>
     <div class="modes">
       <button class="modebtn" data-mode="endless"><span class="tag">∞</span><span data-i18n="mode_endless">Endless</span><span class="sub" id="bestLine">Speed rises every 10 rows · bonus every 30</span></button>
+      <button class="modebtn" data-mode="gauntlet"><span class="tag">⚔</span><span data-i18n="mode_gauntlet">Gauntlet</span><span class="sub" data-i18n="sub_gauntlet">Endless with the story's hazards · a new one every 25 rows · uses the Story difficulty</span></button>
       <button class="modebtn" data-mode="loose"><span class="tag">∞</span><span data-i18n="mode_loose">Bonus trial</span><span class="sub" data-i18n="sub_loose">Endless, opening with the 30-second Guards Scatter bonus</span></button>
       <p class="chap" data-i18n="chap1">Chapter 1: The Paris Tavern Brawls</p>
       <button class="modebtn" data-mode="s11"><span class="tag">1.1</span><span data-i18n="mode_s11">The Courtyard Ambush</span><span class="sub" data-i18n="sub_s11">Open board · reach 5,000 Honor · speed 1 · blasts off</span></button>
@@ -653,6 +655,7 @@ body {
   <div class="card storycard">
     <p class="chap" id="storyTitle"></p>
     <img id="storyImg" alt="">
+    <p class="storycap" id="storyCap"></p>
     <div class="row"><button class="btn" id="storySkip" data-i18n="storySkip">Skip</button><button class="btn primary" id="storyNext" data-i18n="storyNext">Continue</button></div>
   </div>
 </div>
@@ -1233,6 +1236,10 @@ body {
       vnote_c: "เปิดระเบิดดินปืน พร้อมด่าน 1.2 แบบใหม่: โต๊ะ 4 ตัวใน 2 แถวล่างสุด"
     }
   };
+  // Synced with iOS 0.3 (Nov 2026): balance-sweep text, the Gauntlet and the story captions.
+  Object.assign(I18N.en, {"hint_hz_harpoon": "Every few pieces a harpoon chains a column (its target is marked 2 pieces ahead). Pieces can't pass through a chained column, but its squares count as filled when you clear rows, so rows need fewer squares. Clear a row with the Cavalier Hat in it, or hit a chain with the Cannon, to break chains. Near the top, swing a piece over a chain with ◀ ▶ or a flick up.", "hint_hz_fire": "A piece that lands on a target catches fire. Every few pieces the fire spreads to one more piece touching it. Clearing a row puts out every burning piece in it; 25 burning squares and you lose.", "hint_hz_beacons": "Beacons float on the board. Clear a beacon's row to light it. To fill the gap under a beacon, drop a piece beside it and slide it underneath before it locks.", "hint_hz_mortar": "The mortar marks a 3×3 area and strikes it 3 pieces later: squares there crack (they need two clears) and gaps fill with rubble.", "harpoonSub": "Pieces can't pass the chain · a Crowned Row or the Cannon breaks it", "sub_s33": "Conveyor row · 3 clears of 2+ rows in 50 pieces · speed 6 · blasts on · 3 rounds", "sub_s34": "Light 3 beacons in 75 pieces · speed 6 · blasts off · 3 rounds", "fireCount": " · burning {n}/25", "fireDoused": "Fire doused!", "fireDousedSub1": "1 more burning square put out", "fireDousedSub": "{n} more burning squares put out", "newHazard": "New hazard: {name}", "hazardGone": "{names} gone", "mode_gauntlet": "Gauntlet", "gauntletGoal": "{rows} rows · next hazard at {n}", "gauntletOrder": "Every {n} rows a story hazard joins the board, in this order: {names}.", "gauntletLose": "The run also ends if 25 squares are burning or the portcullis comes down on the stack.", "bestGauntlet": "Best Gauntlet Honor", "hazardsFaced": "Hazards faced", "gauntletHow_aspirant": "Aspirant: one hazard at a time; each new one replaces the last.", "gauntletHow_cadet": "Cadet: the newest 2 hazards are on; the oldest leaves when a new one arrives.", "gauntletHow_musketeer": "Musketeer: the newest 3 hazards are on; the oldest leaves when a new one arrives.", "gauntletHow_captain": "Captain of the Guard: hazards pile up and never leave.", "gz_wind": "Wind gusts", "gz_conveyor": "Conveyor belt", "gz_tide": "Low tide", "gz_harpoon": "Harpoon chains", "gz_fire": "Fire", "gz_gate": "The portcullis", "gz_mortar": "Mortar fire", "gzd_wind": "The banner warns which way pieces will drift", "gzd_conveyor": "The bottom row shifts one square after every piece", "gzd_tide": "Rows cleared underwater score double", "gzd_harpoon": "Pieces can't pass a chain · a Crowned Row or the Cannon breaks it", "gzd_fire": "Clear burning rows to douse them · 25 burning squares ends the run", "gzd_gate": "It drops a row every 10 pieces · the Cannon raises it", "gzd_mortar": "The marked area is struck 3 pieces later", "sub_gauntlet": "Endless with the story's hazards · a new one every 25 rows · uses the Story difficulty", "story-1-opening-01": "Paris, 1627. René, the youngest of the King's Musketeers, carries a sealed letter meant for the King alone. He has barely sat down in the tavern when the Cardinal's Guards fill the doorway, and their captain points straight at him.", "story-1-opening-02": "René bolts into the courtyard with the guards at his heels. From the shadow of an archway, a man in a black cloak watches and smiles. Rochefort, the Cardinal's most dangerous agent, wants that letter.", "story-1-ending-01": "On the rooftops, Rochefort struck René's blade from his hand: the rapier René's father left him. Now Rochefort gallops out of the stable yard with it at his side, and René's fingers close on empty air.", "story-1-ending-02": "The letter is safe in the King's hands, but Rochefort is gone. Outside the city gate, René finds a map dropped in the mud: the harbour of Calais, with one ship circled in red ink. The chase is on.", "story-2-opening-01": "Rain lashes the docks of Calais. Somewhere among these ships is the one circled on Rochefort's map, and somewhere aboard it hangs René's rapier.", "story-2-opening-02": "A frightened dockhand finally talks. Every night, crates stamped with the royal lilies are loaded onto the Port Authority's ironclad: gunpowder stolen from the King's own arsenal. On the gangway above, Rochefort is going aboard.", "story-2-ending-01": "The ironclad burns and slips beneath the harbour, and the stolen powder goes down with it. But when the smoke clears, one rowboat is missing. Rochefort has escaped again.", "story-2-ending-02": "In the harbourmaster's office, René finds Rochefort's ledger. Every shipment ends in the same place, under Rochefort's red seal: the fortress of La Rochelle, where the King's army is laying siege.", "story-3-opening-01": "Cannon thunder across the marshes of La Rochelle. René joins his fellow musketeers in the trenches, creeping toward the walls one muddy yard at a time.", "story-3-opening-02": "High on the bastion, Rochefort waits. He draws René's own rapier and salutes him with it. \"Come and take it back, little musketeer.\"", "story-3-ending-01": "The bastion has fallen. Rochefort lies beaten at René's feet, and the musketeers raise their hats and cheer.", "story-3-ending-02": "His father's rapier is home at his side again. Then a rider brings a letter sealed in red wax, from the King himself. René's adventures are only beginning."});
+  Object.assign(I18N.es, {"hint_hz_harpoon": "Cada pocas piezas, un arpón encadena una columna (su objetivo se marca 2 piezas antes). Las piezas no pueden atravesar una columna encadenada, pero sus casillas cuentan como llenas al completar filas, así que las filas necesitan menos casillas. Completa una fila con el Sombrero de caballero o golpea una cadena con el Cañón para romperlas. Cerca de arriba, salta una cadena con ◀ ▶ o deslizando hacia arriba.", "hint_hz_fire": "Una pieza que cae sobre un objetivo se incendia. Cada pocas piezas, el fuego se extiende a otra pieza que lo toque. Completar una fila apaga todas las piezas en llamas que haya en ella; con 25 casillas ardiendo, pierdes.", "hint_hz_beacons": "Las balizas flotan en el tablero. Completa la fila de una baliza para encenderla. Para llenar el hueco bajo una baliza, deja caer una pieza a su lado y deslízala debajo antes de que se fije.", "hint_hz_mortar": "El mortero marca una zona de 3×3 y la golpea 3 piezas después: las casillas se agrietan (necesitan dos filas completadas) y los huecos se llenan de escombros.", "harpoonSub": "Las piezas no atraviesan la cadena · una Fila coronada o el Cañón la rompe", "sub_s33": "Fila transportadora · 3 combos de 2+ filas en 50 piezas · velocidad 6 · explosiones sí · 3 rondas", "sub_s34": "Enciende 3 balizas en 75 piezas · velocidad 6 · explosiones no · 3 rondas", "fireCount": " · ardiendo {n}/25", "fireDoused": "¡Fuego apagado!", "fireDousedSub1": "Se apaga 1 casilla más en llamas", "fireDousedSub": "Se apagan {n} casillas más en llamas", "newHazard": "Nuevo peligro: {name}", "hazardGone": "se va: {names}", "mode_gauntlet": "Desafío", "gauntletGoal": "{rows} filas · siguiente peligro en {n}", "gauntletOrder": "Cada {n} filas se suma al tablero un peligro de la historia, en este orden: {names}.", "gauntletLose": "La partida también termina si arden 25 casillas o si el rastrillo cae sobre la pila.", "bestGauntlet": "Mejor Honor en Desafío", "hazardsFaced": "Peligros afrontados", "gauntletHow_aspirant": "Aspirante: un peligro cada vez; cada nuevo sustituye al anterior.", "gauntletHow_cadet": "Cadete: están activos los 2 peligros más recientes; el más antiguo se va cuando llega uno nuevo.", "gauntletHow_musketeer": "Mosquetero: están activos los 3 peligros más recientes; el más antiguo se va cuando llega uno nuevo.", "gauntletHow_captain": "Capitán de la Guardia: los peligros se acumulan y nunca se van.", "gz_wind": "Ráfagas de viento", "gz_conveyor": "Cinta transportadora", "gz_tide": "Marea baja", "gz_harpoon": "Cadenas de arpón", "gz_fire": "Fuego", "gz_gate": "El rastrillo", "gz_mortar": "Fuego de mortero", "gzd_wind": "El estandarte avisa hacia dónde se desviarán las piezas", "gzd_conveyor": "La fila inferior se mueve una casilla tras cada pieza", "gzd_tide": "Las filas completadas bajo el agua puntúan el doble", "gzd_harpoon": "Las piezas no atraviesan una cadena · una Fila coronada o el Cañón la rompe", "gzd_fire": "Completa las filas en llamas para apagarlas · 25 casillas ardiendo terminan la partida", "gzd_gate": "Baja una fila cada 10 piezas · el Cañón lo sube", "gzd_mortar": "La zona marcada recibe el golpe 3 piezas después", "sub_gauntlet": "Sin fin con los peligros de la historia · uno nuevo cada 25 filas · usa la dificultad de la historia", "story-1-opening-01": "París, 1627. René, el más joven de los mosqueteros del Rey, lleva una carta sellada solo para los ojos del Rey. Apenas se ha sentado en la taberna cuando los guardias del Cardenal llenan la puerta, y su capitán lo señala directamente.", "story-1-opening-02": "René huye al patio con los guardias pisándole los talones. Desde la sombra de un arco, un hombre con capa negra observa y sonríe. Rochefort, el agente más peligroso del Cardenal, quiere esa carta.", "story-1-ending-01": "En los tejados, Rochefort le arrancó la espada de la mano: el estoque que le dejó su padre. Ahora Rochefort sale al galope del patio de las caballerizas con él al cinto, y los dedos de René solo atrapan el aire.", "story-1-ending-02": "La carta está a salvo en manos del Rey, pero Rochefort ha desaparecido. A las puertas de la ciudad, René encuentra un mapa caído en el barro: el puerto de Calais, con un barco rodeado en tinta roja. Empieza la persecución.", "story-2-opening-01": "La lluvia azota los muelles de Calais. Entre estos barcos está el que Rochefort rodeó en su mapa, y en algún lugar a bordo cuelga el estoque de René.", "story-2-opening-02": "Un estibador asustado por fin habla. Cada noche cargan en el acorazado de la Autoridad Portuaria cajas marcadas con los lirios reales: pólvora robada del arsenal del propio Rey. En la pasarela, Rochefort sube a bordo.", "story-2-ending-01": "El acorazado arde y se hunde en el puerto, y la pólvora robada se va con él. Pero cuando se disipa el humo, falta un bote de remos. Rochefort ha vuelto a escapar.", "story-2-ending-02": "En la oficina del capitán del puerto, René encuentra el libro de cuentas de Rochefort. Todos los envíos acaban en el mismo lugar, bajo el sello rojo de Rochefort: la fortaleza de La Rochelle, que el ejército del Rey tiene sitiada.", "story-3-opening-01": "Los cañones retumban sobre las marismas de La Rochelle. René se une a sus compañeros mosqueteros en las trincheras y avanza hacia las murallas palmo a palmo por el barro.", "story-3-opening-02": "En lo alto del bastión, Rochefort espera. Desenvaina el estoque del propio René y lo saluda con él. «Ven a recuperarlo, mosquetero.»", "story-3-ending-01": "El bastión ha caído. Rochefort yace vencido a los pies de René, y los mosqueteros alzan sus sombreros y lo vitorean.", "story-3-ending-02": "El estoque de su padre vuelve a estar a su lado. Entonces llega un jinete con una carta sellada en lacre rojo, del propio Rey. Las aventuras de René no han hecho más que empezar."});
+  Object.assign(I18N.th, {"hint_hz_harpoon": "ทุก ๆ ไม่กี่ชิ้น ฉมวกจะล่ามโซ่หนึ่งคอลัมน์ (เป้าหมายจะถูกทำเครื่องหมายล่วงหน้า 2 ชิ้น) ชิ้นส่วนผ่านคอลัมน์ที่ถูกล่ามไม่ได้ แต่ช่องในคอลัมน์นั้นนับว่าเต็มเมื่อเคลียร์แถว แถวจึงต้องการช่องน้อยลง เคลียร์แถวที่มีหมวกคาวาเลียร์ หรือยิงปืนใหญ่ใส่โซ่ เพื่อทำลายโซ่ เมื่ออยู่ใกล้ด้านบน ให้เหวี่ยงชิ้นส่วนข้ามโซ่ด้วย ◀ ▶ หรือปัดขึ้น", "hint_hz_fire": "ชิ้นส่วนที่ตกลงบนเป้าหมายจะติดไฟ ทุก ๆ ไม่กี่ชิ้น ไฟจะลามไปยังอีกหนึ่งชิ้นที่แตะอยู่ การเคลียร์แถวจะดับทุกชิ้นที่ไฟไหม้อยู่ในแถวนั้น ถ้ามีช่องที่ไฟไหม้ 25 ช่อง คุณแพ้", "hint_hz_beacons": "สัญญาณไฟลอยอยู่บนกระดาน เคลียร์แถวของสัญญาณไฟเพื่อจุดมัน หากต้องการเติมช่องว่างใต้สัญญาณไฟ ให้วางชิ้นส่วนลงข้าง ๆ แล้วเลื่อนเข้าไปข้างใต้ก่อนที่มันจะล็อก", "hint_hz_mortar": "ปืนครกจะทำเครื่องหมายพื้นที่ 3×3 และยิงใส่อีก 3 ชิ้นต่อมา ช่องในพื้นที่นั้นจะแตกร้าว (ต้องเคลียร์สองครั้ง) และช่องว่างจะเต็มไปด้วยเศษหิน", "harpoonSub": "ชิ้นส่วนผ่านโซ่ไม่ได้ · แถวมงกุฎหรือปืนใหญ่ทำลายมันได้", "sub_s33": "แถวสายพาน · เคลียร์ 2 แถวขึ้นไป 3 ครั้งใน 50 ชิ้น · ความเร็ว 6 · เปิดระเบิด · 3 รอบ", "sub_s34": "จุดสัญญาณไฟ 3 ดวงใน 75 ชิ้น · ความเร็ว 6 · ปิดระเบิด · 3 รอบ", "fireCount": " · กำลังไหม้ {n}/25", "fireDoused": "ดับไฟแล้ว!", "fireDousedSub1": "ดับช่องที่ไฟไหม้เพิ่มอีก 1 ช่อง", "fireDousedSub": "ดับช่องที่ไฟไหม้เพิ่มอีก {n} ช่อง", "newHazard": "อันตรายใหม่: {name}", "hazardGone": "{names} หายไปแล้ว", "mode_gauntlet": "ด่านทดสอบ", "gauntletGoal": "{rows} แถว · อันตรายถัดไปที่ {n}", "gauntletOrder": "ทุก {n} แถว อันตรายจากเนื้อเรื่องจะเข้ามาบนกระดานตามลำดับนี้: {names}", "gauntletLose": "เกมจะจบเช่นกันหากมีช่องไฟไหม้ 25 ช่อง หรือประตูลูกกรงลงมาทับกองชิ้นส่วน", "bestGauntlet": "เกียรติยศสูงสุดในด่านทดสอบ", "hazardsFaced": "อันตรายที่เผชิญ", "gauntletHow_aspirant": "ผู้ฝึกหัด: ทีละหนึ่งอันตราย อันใหม่จะแทนที่อันเก่า", "gauntletHow_cadet": "นักเรียนทหาร: อันตรายล่าสุด 2 อย่างทำงานอยู่ อันที่เก่าที่สุดจะหายไปเมื่อมีอันใหม่", "gauntletHow_musketeer": "ทหารเสือ: อันตรายล่าสุด 3 อย่างทำงานอยู่ อันที่เก่าที่สุดจะหายไปเมื่อมีอันใหม่", "gauntletHow_captain": "หัวหน้าองครักษ์: อันตรายสะสมเพิ่มขึ้นและไม่หายไปเลย", "gz_wind": "ลมกระโชก", "gz_conveyor": "สายพาน", "gz_tide": "น้ำลง", "gz_harpoon": "โซ่ฉมวก", "gz_fire": "ไฟ", "gz_gate": "ประตูลูกกรง", "gz_mortar": "ปืนครก", "gzd_wind": "ธงจะเตือนว่าชิ้นส่วนจะลอยไปทางไหน", "gzd_conveyor": "แถวล่างสุดเลื่อนหนึ่งช่องหลังทุกชิ้น", "gzd_tide": "แถวที่เคลียร์ใต้น้ำได้คะแนนสองเท่า", "gzd_harpoon": "ชิ้นส่วนผ่านโซ่ไม่ได้ · แถวมงกุฎหรือปืนใหญ่ทำลายมันได้", "gzd_fire": "เคลียร์แถวที่ไฟไหม้เพื่อดับไฟ · ไฟไหม้ 25 ช่องจะจบเกม", "gzd_gate": "ลดลงหนึ่งแถวทุก 10 ชิ้น · ปืนใหญ่ยกมันขึ้นได้", "gzd_mortar": "พื้นที่ที่ทำเครื่องหมายจะถูกยิงในอีก 3 ชิ้น", "sub_gauntlet": "โหมดไม่รู้จบพร้อมอันตรายจากเนื้อเรื่อง · อันตรายใหม่ทุก 25 แถว · ใช้ระดับความยากของเนื้อเรื่อง", "story-1-opening-01": "ปารีส ค.ศ. 1627 เรอเน ทหารเสือที่อายุน้อยที่สุดของพระราชา พกจดหมายผนึกที่มีไว้ให้พระราชาทรงอ่านเพียงพระองค์เดียว เขาเพิ่งนั่งลงในโรงเตี๊ยมได้ไม่นาน ทหารองครักษ์ของพระคาร์ดินัลก็เต็มประตู และหัวหน้าของพวกเขาชี้มาที่เขาตรง ๆ", "story-1-opening-02": "เรอเนพุ่งออกไปที่ลานกว้าง โดยมีทหารองครักษ์ไล่ตามติด ๆ จากเงามืดใต้ซุ้มประตู ชายในเสื้อคลุมสีดำเฝ้ามองและยิ้ม โรชฟอร์ สายลับที่อันตรายที่สุดของพระคาร์ดินัล ต้องการจดหมายฉบับนั้น", "story-1-ending-01": "บนหลังคา โรชฟอร์ฟันดาบหลุดจากมือเรอเน ดาบเรเปียร์ที่พ่อของเรอเนทิ้งไว้ให้ ตอนนี้โรชฟอร์ควบม้าออกจากลานคอกม้าโดยมีดาบเล่มนั้นอยู่ข้างกาย และนิ้วของเรอเนคว้าได้เพียงอากาศ", "story-1-ending-02": "จดหมายถึงพระหัตถ์ของพระราชาอย่างปลอดภัย แต่โรชฟอร์หายไปแล้ว นอกประตูเมือง เรอเนพบแผนที่ที่ตกอยู่ในโคลน เป็นท่าเรือกาเลส์ มีเรือลำหนึ่งวงไว้ด้วยหมึกแดง การไล่ล่าเริ่มขึ้นแล้ว", "story-2-opening-01": "ฝนสาดกระหน่ำท่าเรือกาเลส์ ที่ไหนสักแห่งในหมู่เรือเหล่านี้คือลำที่วงไว้บนแผนที่ของโรชฟอร์ และที่ไหนสักแห่งบนเรือลำนั้นคือดาบเรเปียร์ของเรอเน", "story-2-opening-02": "กรรมกรท่าเรือที่หวาดกลัวยอมพูดในที่สุด ทุกคืน ลังที่ประทับตราดอกลิลลี่หลวงถูกขนขึ้นเรือหุ้มเกราะของการท่าเรือ เป็นดินปืนที่ขโมยมาจากคลังแสงของพระราชาเอง บนสะพานขึ้นเรือ โรชฟอร์กำลังก้าวขึ้นไป", "story-2-ending-01": "เรือหุ้มเกราะลุกไหม้และจมลงใต้ท่าเรือ ดินปืนที่ขโมยมาจมหายไปด้วย แต่เมื่อควันจางลง เรือพายลำหนึ่งหายไป โรชฟอร์หนีไปได้อีกครั้ง", "story-2-ending-02": "ในสำนักงานนายท่า เรอเนพบสมุดบัญชีของโรชฟอร์ ทุกการขนส่งไปจบที่เดียวกัน ใต้ตราประทับสีแดงของโรชฟอร์ คือป้อมปราการลาโรแชล ที่กองทัพของพระราชากำลังล้อมอยู่", "story-3-opening-01": "เสียงปืนใหญ่คำรามไปทั่วบึงแห่งลาโรแชล เรอเนเข้าร่วมกับเพื่อนทหารเสือในสนามเพลาะ คืบคลานเข้าหากำแพงทีละก้าวในโคลน", "story-3-opening-02": "บนป้อมสูง โรชฟอร์รออยู่ เขาชักดาบเรเปียร์ของเรอเนออกมาและใช้มันทำความเคารพ \"มาเอาคืนสิ เจ้าทหารเสือน้อย\"", "story-3-ending-01": "ป้อมแตกแล้ว โรชฟอร์นอนพ่ายแพ้อยู่แทบเท้าเรอเน และเหล่าทหารเสือชูหมวกขึ้นโห่ร้องยินดี", "story-3-ending-02": "ดาบเรเปียร์ของพ่อกลับมาอยู่ข้างกายเขาอีกครั้ง แล้วผู้ส่งสารบนหลังม้าก็นำจดหมายผนึกครั่งสีแดงมาให้ จากพระราชาเอง การผจญภัยของเรอเนเพิ่งจะเริ่มต้นเท่านั้น"});
   let lang = "en";
   function t(key, vars) {
     let s = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : I18N.en[key];
@@ -1272,6 +1279,8 @@ body {
   const MODES = {
     endless: { title: "Endless", speed: 1, endless: true },
     loose: { title: "Endless: bonus trial", speed: 1, endless: true, bonusStart: true },
+    // Gauntlet: Endless where a story hazard arrives every 25 rows (synced with iOS 0.3).
+    gauntlet: { title: "Gauntlet", speed: 1, endless: true, gauntlet: true },
     // Story stages: 3 rounds each. Round II is +1 speed with a tighter setup; Round III is +2 speed
     // with a twist from an earlier stage. Winning a round continues to the next ("next").
     s11: { title: "1.1 The Courtyard Ambush", base: "s11", round: 1, next: "s11r2", speed: 1, goal: { type: "honor", value: 5000 }, blasts: false },
@@ -1326,14 +1335,14 @@ body {
     s31r2: { base: "s31", round: 2, next: "s31r3", speed: 6, earth: { cols: [0, 1, 2, 3, 4, 10, 11, 12, 13, 14], rows: 15 }, goal: { type: "earth" }, blasts: true },
     s31r3: { base: "s31", round: 3, next: "s32", speed: 7, earth: { cols: [0, 1, 2, 3, 11, 12, 13, 14], rows: 12 }, wind: { warn: 2, dur: 3 }, goal: { type: "earth" }, blasts: true },
     s32: { title: "3.2 Fire and Brimstone", base: "s32", round: 1, next: "s32r2", speed: 6, fire: { spread: 3 }, goal: { type: "rows", value: 25 }, blasts: false },
-    s32r2: { base: "s32", round: 2, next: "s32r3", speed: 7, fire: { spread: 2 }, goal: { type: "rows", value: 30 }, blasts: false },
+    s32r2: { base: "s32", round: 2, next: "s32r3", speed: 7, fire: { spread: 3 }, goal: { type: "rows", value: 30 }, blasts: false },
     s32r3: { base: "s32", round: 3, next: "s33", speed: 8, fire: { spread: 3 }, earth: { cols: [0, 1, 2, 3, 11, 12, 13, 14], rows: 6 }, goal: { type: "rows", value: 30 }, blasts: false },
-    s33: { title: "3.3 Supply Lines", base: "s33", round: 1, next: "s33r2", speed: 6, conveyor: [{ row: 0, dir: 1 }], lockLimit: 40, goal: { type: "multi", value: 5 }, blasts: true },
-    s33r2: { base: "s33", round: 2, next: "s33r3", speed: 7, conveyor: [{ row: 0, dir: 1 }, { row: 1, dir: -1 }], lockLimit: 40, goal: { type: "multi", value: 5 }, blasts: true },
-    s33r3: { base: "s33", round: 3, next: "s34", speed: 8, conveyor: [{ row: 0, dir: 1 }], fire: { spread: 3 }, lockLimit: 45, goal: { type: "multi", value: 6 }, blasts: true },
-    s34: { title: "3.4 The Signal Towers", base: "s34", round: 1, next: "s34r2", speed: 6, beacons: [[2, 5], [12, 11], [7, 17]], lockLimit: 60, goal: { type: "beacons" }, blasts: false },
-    s34r2: { base: "s34", round: 2, next: "s34r3", speed: 7, beacons: [[2, 5], [12, 9], [7, 14], [4, 19]], lockLimit: 70, goal: { type: "beacons" }, blasts: false },
-    s34r3: { base: "s34", round: 3, next: "s35", speed: 8, beacons: [[2, 5], [12, 11], [7, 17]], harpoon: 8, lockLimit: 60, goal: { type: "beacons" }, blasts: false },
+    s33: { title: "3.3 Supply Lines", base: "s33", round: 1, next: "s33r2", speed: 6, conveyor: [{ row: 0, dir: 1 }], lockLimit: 50, goal: { type: "multi", value: 3 }, blasts: true },
+    s33r2: { base: "s33", round: 2, next: "s33r3", speed: 7, conveyor: [{ row: 0, dir: 1 }, { row: 1, dir: -1 }], lockLimit: 55, goal: { type: "multi", value: 3 }, blasts: true },
+    s33r3: { base: "s33", round: 3, next: "s34", speed: 8, conveyor: [{ row: 0, dir: 1 }], fire: { spread: 4 }, lockLimit: 65, goal: { type: "multi", value: 3 }, blasts: true },
+    s34: { title: "3.4 The Signal Towers", base: "s34", round: 1, next: "s34r2", speed: 6, beacons: [[2, 3], [12, 7], [7, 11]], lockLimit: 75, goal: { type: "beacons" }, blasts: false },
+    s34r2: { base: "s34", round: 2, next: "s34r3", speed: 7, beacons: [[2, 3], [12, 6], [7, 10], [4, 14]], lockLimit: 90, goal: { type: "beacons" }, blasts: false },
+    s34r3: { base: "s34", round: 3, next: "s35", speed: 8, beacons: [[2, 3], [12, 7], [7, 11]], harpoon: 8, lockLimit: 90, goal: { type: "beacons" }, blasts: false },
     s35: { title: "3.5 Boss: The Fortress Bastion", base: "s35", round: 1, next: "s35r2", speed: 7, boss: { hp: 4000, mortar: 12, frags: 2 }, goal: { type: "boss" }, blasts: true },
     s35r2: { base: "s35", round: 2, next: "s35r3", speed: 8, boss: { hp: 6000, mortar: 12, frags: 2 }, fire: { spread: 3 }, goal: { type: "boss" }, blasts: true },
     s35r3: { base: "s35", round: 3, next: null, speed: 9, boss: { hp: 10000, mortar: 10, frags: 3 }, goal: { type: "boss" }, blasts: true }
@@ -2033,15 +2042,20 @@ body {
   }
   // Speed level. Endless: start + 1 every 10 rows + 1 per Powder Blast, permanent.
   // Story stages: start + 1 per blast (max +3), only while the guards are scattered. Max 15.
+  // Story stages never go above speed 12 (Musketeer and Captain reached 14-15 in a balance sweep), and
+  // Aspirant never speeds up over time (its note says the speed never changes). Synced with iOS 0.3.
+  const STORY_MAX_SPEED = 12;
   function setLevel() {
     const before = G.level;
-    G.level = Math.min(15, G.mode.speed + (G.mode.endless ? Math.floor(G.rows / 10) + (G.blasts || 0) : (G.rushLevels || 0) + rowSteps() + (G.mode.timeClimb ? Math.floor((G.time || 0) / G.mode.timeClimb) : 0)));
+    const climb = G.mode.timeClimb && G.diff !== "aspirant" ? Math.floor((G.time || 0) / G.mode.timeClimb) : 0;
+    G.level = G.mode.endless ? Math.min(15, G.mode.speed + Math.floor(G.rows / 10) + (G.blasts || 0))
+                             : Math.min(STORY_MAX_SPEED, G.mode.speed + (G.rushLevels || 0) + rowSteps() + climb);
     if (before && G.level > before) { G.chargeT = 20; if (G.state !== "over") sfx("E01"); }
   }
 
   // ---------- hints: each shows once, the first time it matters ----------
   const HINTS = { move: 1, drop: 1, armory: 1, volley: 1, keg: 1, hat: 1, blade: 1, danger: 1, combo: 1, broadside: 1,
-    hz_gate: 1, hz_pennant: 1, hz_wind: 1, hz_crates: 1, hz_tide: 1, hz_ropes: 1, hz_harpoon: 1, hz_earth: 1, hz_fire: 1, hz_conveyor: 1, hz_beacons: 1, hz_boss: 1 }; // text: I18N hint_*
+    hz_gate: 1, hz_pennant: 1, hz_wind: 1, hz_crates: 1, hz_tide: 1, hz_ropes: 1, hz_harpoon: 1, hz_earth: 1, hz_fire: 1, hz_conveyor: 1, hz_beacons: 1, hz_boss: 1, hz_mortar: 1 }; // text: I18N hint_*
   let hintsOn = true, hintSeen = {}, hintQ = [], hintTimer = 0, blastsOn = true;
   // Powder Blasts: each story stage sets its own; Endless follows the player's switch. Old test builds force one value.
   const endlessBlasts = () => (VARIANT && typeof VARIANT.blasts === "boolean" ? VARIANT.blasts : blastsOn);
@@ -2141,7 +2155,7 @@ body {
   function retPick() { const used = new Set(G.reticles || []); const oc = openCols().filter((x) => !used.has(x)); return oc[rnd(oc.length)]; }
   function tideLevel() {
     if (!G.mode.tide) return 0;
-    const ph = ((G.time || 0) % G.mode.tide) / G.mode.tide;
+    const ph = (Math.max(0, (G.time || 0) - (G.tideStart || 0)) % G.mode.tide) / G.mode.tide;
     return 8 * (ph < 0.5 ? ph * 2 : (1 - ph) * 2);
   }
   function placeCrates(n, rows) {
@@ -2182,24 +2196,25 @@ body {
 
   // Fire: a piece that locks on a reticle catches fire; every few locks each burning piece spreads to one neighbour.
   function ignite(inst) { for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === inst) { c.fire = true; c.smoulder = false; } }
+  // The fire creeps: at each spread ONE piece touching the fire catches next (it used to be one per burning
+  // piece, so the fire doubled and 3.2 was unwinnable in beta testing).
+  const FIRE_LIMIT = 25;
   function markSmoulder() {
-    const burning = new Map();
-    for (let y = 0; y < TOT; y++) for (let x = 0; x < COLS; x++) { const c = G.grid[y][x]; if (c && c.fire) { if (!burning.has(c.inst)) burning.set(c.inst, []); burning.get(c.inst).push([x, y]); } }
-    for (const [inst, cells] of burning) {
-      const cand = new Set();
-      for (const [x, y] of cells) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const n = cellAt(x + dx, y + dy);
-        if (n && n.t === "piece" && n.inst !== inst && !n.fire) cand.add(n.inst);
-      }
-      if (!cand.size) continue;
-      const pick = [...cand][rnd(cand.size)];
-      for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === pick && !c.fire) c.smoulder = true;
+    const burningIds = new Set(), cand = new Set();
+    for (let y = 0; y < TOT; y++) for (let x = 0; x < COLS; x++) {
+      const c = G.grid[y][x]; if (!c || !c.fire) continue;
+      burningIds.add(c.inst);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = cellAt(x + dx, y + dy); if (n && n.t === "piece" && !n.fire) cand.add(n.inst); }
     }
+    const list = [...cand].filter((i) => !burningIds.has(i));
+    if (!list.length) return;
+    const pick = list[rnd(list.length)];
+    for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === pick && !c.fire) c.smoulder = true;
   }
   function igniteSmoulder() {
     let n = 0;
     for (const row of G.grid) for (const c of row) if (c && c.smoulder) { c.smoulder = false; c.fire = true; n++; }
-    if (n) { popup(t("fireSpreads"), t("fireCount", { n: countCells((c) => c.fire) }).replace(/^ · /, "")); sfx("D01", { gain: 0.18, rate: 1.3 }); }
+    if (n) { popup(t("fireSpreads"), t("fireCount", { n: Math.min(FIRE_LIMIT, countCells((c) => c.fire)) }).replace(/^ · /, "")); sfx("D01", { gain: 0.18, rate: 1.3 }); }
   }
 
   // Mortar (final boss): marked 3 locks ahead; what it does depends on the difficulty.
@@ -2223,7 +2238,7 @@ body {
     const m = G.mortar;
     G.mortar = null;
     if (!m) return;
-    const hard = G.diff === "musketeer" || G.diff === "captain";
+    const hard = G.diff === "musketeer" || G.diff === "captain" || !!G.mode.gauntlet; // the Gauntlet's mortar cracks and fills, as on Captain
     const holes = [];
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const x = m.x + dx, y = m.y + dy;
@@ -2289,7 +2304,7 @@ body {
     }
     if (M.harpoon) {
       G.harpLeft--;
-      if (G.harpLeft === 2 && G.chains.size < 3) { const oc = openCols().filter((x) => !G.chains.has(x)); G.harpAim = oc[rnd(oc.length)]; }
+      if (G.harpLeft === 2 && G.chains.size < 3) { const oc = harpoonTargets(); G.harpAim = oc.length ? oc[rnd(oc.length)] : null; }
       if (G.harpLeft <= 0) {
         if (G.harpAim != null) {
           G.chains.add(G.harpAim); G.harpoons++; if (G.firstStrike == null) G.firstStrike = G.locks;
@@ -2303,15 +2318,57 @@ body {
       const k = M.fire.spread;
       if (G.fireTick % k === 0) igniteSmoulder();
       else if (G.fireTick % k === k - 1) markSmoulder();
-      if (countCells((c) => c.fire) >= 20) { G.lostReason = "fire"; gameOver(false); return true; }
+      if (countCells((c) => c.fire) >= FIRE_LIMIT) { G.lostReason = "fire"; gameOver(false); return true; }
     }
-    if (G.boss) {
+    const mortarEvery = G.boss ? M.boss.mortar : M.mortar;
+    if (mortarEvery) {
       G.mortarLeft--;
       if (G.mortarLeft === 3) aimMortar();
-      if (G.mortarLeft <= 0) { strikeMortar(); G.mortarHits++; G.mortarLeft = M.boss.mortar; }
+      if (G.mortarLeft <= 0) { strikeMortar(); G.mortarHits = (G.mortarHits || 0) + 1; G.mortarLeft = mortarEvery; }
     }
     gambitTick();
     return false;
+  }
+
+  // ---------- the Gauntlet: Endless with the story hazards ----------
+  // Every 25 rows the next hazard arrives. Aspirant: one at a time. Cadet: the newest 2. Musketeer: the newest 3.
+  // Captain: they pile up. After the mortar the order starts again.
+  const GZ_ROWS = 25, GZ_ORDER = ["wind", "conveyor", "tide", "harpoon", "fire", "gate", "mortar"];
+  function gauntletHazards(tier, style) {
+    if (tier <= 0) return [];
+    const at = (i) => GZ_ORDER[i % GZ_ORDER.length];
+    const range = (k) => { const out = []; for (let i = Math.max(0, tier - k); i < tier; i++) out.push(at(i)); return out; };
+    if (style === "aspirant") return [at(tier - 1)];
+    if (style === "cadet") return range(2);
+    if (style === "musketeer") return range(3);
+    return GZ_ORDER.slice(0, Math.min(tier, GZ_ORDER.length));
+  }
+  function switchHazard(h, on) {
+    const M = G.mode;
+    if (h === "wind") { M.wind = on ? { warn: 2, dur: 3 } : null; G.wind = on ? { phase: "calm", t: 5 + Math.random() * 3, dir: 1, acc: 0 } : null; }
+    else if (h === "conveyor") M.conveyor = on ? [{ row: 0, dir: 1 }] : null;
+    else if (h === "tide") { M.tide = on ? 40 : null; G.tideStart = G.time || 0; }
+    else if (h === "harpoon") { M.harpoon = on ? 8 : null; G.harpLeft = on ? 8 : 0; G.harpAim = null; if (!on) G.chains.clear(); }
+    else if (h === "fire") {
+      M.fire = on ? { spread: 4 } : null; G.fireTick = 0; G.retSurf = null;
+      if (on) { G.reticles = []; for (let i = 0; i < 3; i++) G.reticles.push(retPick()); }
+      else { G.reticles = null; for (const row of G.grid) for (const c of row) if (c) { c.fire = false; c.smoulder = false; } }
+    }
+    else if (h === "gate") { M.gate = on ? 10 : null; G.gateLeft = on ? 10 : 0; if (!on) G.gate = 0; }
+    else if (h === "mortar") { M.mortar = on ? 12 : null; G.mortarLeft = on ? 12 : 0; G.mortarShots = G.mortarShots || 0; if (!on) G.mortar = null; }
+  }
+  function setGauntlet(now) {
+    const before = G.gzActive || [];
+    const gone = before.filter((h) => !now.includes(h)), added = now.filter((h) => !before.includes(h));
+    for (const h of gone) switchHazard(h, false);
+    for (const h of added) switchHazard(h, true);
+    G.gzActive = now;
+    if (!added.length) return;
+    const h = added[added.length - 1];
+    let small = t("gzd_" + h);
+    if (gone.length) small += " · " + t("hazardGone", { names: gone.map((g) => t("gz_" + g)).join(", ") });
+    setTimeout(() => { if (G && G.state !== "over") { popup(t("newHazard", { name: t("gz_" + h) }), small); sfx("C08", { gain: 0.25 }); } }, 1200);
+    hint("hz_" + h);
   }
 
   // Wind gusts: a banner warns ahead, then the falling piece drifts one column every 0.75 s (not during lock delay).
@@ -2334,20 +2391,47 @@ body {
   // Rigging and Ropes: swing a high piece into the next sector.
   const SWING_ROW = 17; // a piece can swing while its lowest square is at this row or higher (the top 8 rows)
   // Where a swing in this direction would put the piece, or null if it can't swing there now.
+  // Ropes (2.4) and harpoon chains (2.5, 3.4 Round III, the Gauntlet) split the board into sections.
+  const swingEnabled = () => !!(G && G.mode && (G.mode.ropes || G.mode.harpoon));
+  function swingSections() {
+    const out = []; let s = null;
+    for (let x = 0; x <= COLS; x++) {
+      const open = x < COLS && !G.walls.has(x) && !(G.chains && G.chains.has(x));
+      if (open && s === null) s = x;
+      if (!open && s !== null) { out.push([s, x - 1]); s = null; }
+    }
+    return out;
+  }
+  const hasSwingSections = () => swingEnabled() && swingSections().length > 1;
+  // Columns a harpoon may chain: every open section left must stay at least 3 wide (random targets left
+  // 1-wide wells that made 3.4 Round III unwinnable in beta testing).
+  function harpoonTargets() {
+    return openCols().filter((c) => {
+      if (G.chains.has(c)) return false;
+      let run = 0;
+      for (let x = 0; x <= COLS; x++) {
+        if (x < COLS && !G.walls.has(x) && !G.chains.has(x) && x !== c) { run++; continue; }
+        if (run > 0 && run < 3) return false;
+        run = 0;
+      }
+      return true;
+    });
+  }
   function swingTarget(dir) {
-    if (!canAct() || !G.mode.ropes) return null;
+    if (!canAct() || !swingEnabled()) return null;
     const p = G.piece, bottom = p.y - p.h + 1;
-    const r = G.mode.ropes, sectors = [[0, r[0] - 1], [r[0] + 1, r[1] - 1], [r[1] + 1, COLS - 1]];
+    const sectors = swingSections();
+    if (sectors.length < 2) return null;
     const cx = p.x + Math.floor(p.w / 2);
     const si = sectors.findIndex(([a, b]) => cx >= a && cx <= b), ti = si + dir;
-    if (bottom < SWING_ROW || si < 0 || ti < 0 || ti > 2) return null;
+    if (bottom < SWING_ROW || si < 0 || ti < 0 || ti >= sectors.length) return null;
     const [a, b] = sectors[ti];
     const nx = Math.round((a + b) / 2 - (p.w - 1) / 2);
     for (const d of [0, -1, 1, -2, 2]) if (!collides(p.m, nx + d, p.y)) return nx + d;
     return null;
   }
   function swing(dir) {
-    if (!canAct() || !G.mode.ropes) return;
+    if (!canAct() || !swingEnabled()) return;
     const x = swingTarget(dir);
     if (x === null) { G.refuse = 0.18; SFX.refuse(); return; }
     G.piece.x = x;
@@ -2369,7 +2453,7 @@ body {
 
   function hzGoal(g) {
     const lim = G.mode.lockLimit ? t("piecesLeft", { n: Math.max(0, G.mode.lockLimit - G.locks) }) : "";
-    const fire = G.mode.fire ? t("fireCount", { n: countCells((c) => c.fire) }) : "";
+    const fire = G.mode.fire ? t("fireCount", { n: Math.min(FIRE_LIMIT, countCells((c) => c.fire)) }) : "";
     const mk = (key, v, frac) => { const s = t(key, v) + lim + fire; return { text: s, short: s, frac: Math.max(0, Math.min(1, frac || 0)) }; };
     switch (g.type) {
       case "gatehits": return mk("goalGate", { a: G.gateHits, b: g.value }, G.gateHits / g.value);
@@ -2720,7 +2804,8 @@ body {
   function newGame(modeId, carry) {
     setScene(modeId);
     lastMode = modeId;
-    const mode = MODES[modeId];
+    // The Gauntlet edits its own copy of the mode as hazards come and go.
+    const mode = MODES[modeId].gauntlet ? Object.assign({}, MODES[modeId]) : MODES[modeId];
     G = {
       mode, modeId,
       grid: Array.from({ length: TOT }, () => Array(COLS).fill(null)),
@@ -2745,6 +2830,7 @@ body {
     }
     hzSetup(mode);
     G.diff = mode.endless ? null : difficulty;
+    G.gauntletStyle = mode.gauntlet ? difficulty : null; G.gzTier = 0; G.gzActive = []; G.tideStart = 0;
     G.lastSteps = 0;
     G.armory = [draw(), draw()];
     G.bonusCount = 0;
@@ -2794,8 +2880,14 @@ body {
     G.fall = 0; G.lockT = 0; G.resets = 0;
     if (collides(p.m, p.x, p.y)) {
       const x0 = p.x, d = SPAWN_TRY.find((k) => !collides(p.m, x0 + k, p.y));
-      if (d === undefined) { G.piece = null; renderArmory(); return gameOver(false); }
-      p.x = x0 + d;
+      if (d === undefined) {
+        // Chains can leave only 3-wide sections: a flat True Blade or Heavy Volley then appears upright.
+        const r = rotMat(m, 1), rh = r.length, rw = r[0].length;
+        const ry = G.gate ? gateY() - 1 : Math.min(TOT - 1, ROWS - 1 + rh - 1), rx0 = 7 - Math.floor(rw / 2);
+        const d2 = SPAWN_TRY.find((k) => !collides(r, rx0 + k, ry));
+        if (d2 === undefined) { G.piece = null; renderArmory(); return gameOver(false); }
+        Object.assign(p, { m: r, w: rw, h: rh, x: rx0 + d2, y: ry, rot: 1 });
+      } else p.x = x0 + d;
     }
     G.piece = p;
     renderArmory();
@@ -2983,6 +3075,18 @@ body {
       if (c.t === "gambit") artFx(c.g === "family-rapier" ? "family-rapier-freed" : c.g + "-break", x, c.g === "family-rapier" ? y + 1.5 : y, 1, c.g === "family-rapier" ? 4 : 1, 1.6);
       if (c.cracked && !c.scar) { c.scar = true; if (!keep.has(y)) keep.set(y, new Set()); keep.get(y).add(x); }
     }
+    // Clearing a row puts out every burning piece in it, including its squares in other rows.
+    const doused = new Set();
+    for (const y of rows) for (let x = 0; x < COLS; x++) { const c = G.grid[y][x]; if (c && c.t === "piece" && (c.fire || c.smoulder)) doused.add(c.inst); }
+    if (doused.size) {
+      let putOut = 0;
+      for (let y = 0; y < TOT; y++) if (!rows.includes(y)) for (let x = 0; x < COLS; x++) {
+        const c = G.grid[y][x]; if (!c || c.t !== "piece" || !doused.has(c.inst)) continue;
+        if (c.fire) putOut++;
+        c.fire = false; c.smoulder = false;
+      }
+      if (putOut) setTimeout(() => { if (G && G.state !== "over") popup(t("fireDoused"), t(putOut === 1 ? "fireDousedSub1" : "fireDousedSub", { n: putOut })); }, 600);
+    }
     if (litNow) { G.lit += litNow; setTimeout(() => { if (G && G.state !== "over") popup(t("beaconLit"), t("beaconSub", { a: G.lit, b: G.beaconsTotal })); }, 350); sfx("B06", { delay: 0.2 }); }
     const tids = new Set(), tableHoles = [];
     for (const y of rows) for (const c of G.grid[y]) if (c && c.t === "table") tids.add(c.tid);
@@ -3022,6 +3126,10 @@ body {
       G.bonusCount = Math.floor(G.rows / 30);
       G.looseT = 30;
       setTimeout(() => { if (G && G.state !== "over") { popup(t("scatterTitle"), t("scatterSub")); SFX.scatter(); } }, 900);
+    }
+    if (G.gauntletStyle && Math.floor(G.rows / GZ_ROWS) > G.gzTier) {
+      G.gzTier = Math.floor(G.rows / GZ_ROWS);
+      setGauntlet(gauntletHazards(G.gzTier, G.gauntletStyle));
     }
     if (checkWin()) return gameOver(true);
     if (hzTurn()) return;
@@ -3319,13 +3427,15 @@ body {
   function gameOver(won) {
     G.state = "over";
     cannonNudge(false);
-    lastResult = { board: G.mode.endless ? "endless" : G.modeId, diff: G.diff || null, won: !!won, score: G.score, rows: G.rows, pieces: G.locks,
+    lastResult = { board: G.mode.gauntlet ? "gauntlet" : G.mode.endless ? "endless" : G.modeId, diff: G.diff || null, won: !!won, score: G.score, rows: G.rows, pieces: G.locks,
       secs: Math.floor(G.time || 0), gambit: G.gambit ? G.gambit.state : null, blasts: blastsActive(), version: SB_VARIANT };
     SFX.end(won);
     let best = null;
-    if (G.modeId === "endless") {
-      const prev = parseInt(store.get(bestKey()) || "0", 10) || 0;
-      if (G.score > prev) store.set(bestKey(), String(G.score));
+    if (G.modeId === "endless" || G.gauntletStyle) {
+      // Gauntlet bests are kept per difficulty (it decides how hazards combine) and per blasts setting.
+      const key = G.gauntletStyle ? "rr-best-gauntlet-" + G.gauntletStyle + (endlessBlasts() ? "" : "-off") : bestKey();
+      const prev = parseInt(store.get(key) || "0", 10) || 0;
+      if (G.score > prev) store.set(key, String(G.score));
       best = Math.max(prev, G.score);
     }
     lastEnd = { won, best };
@@ -3341,7 +3451,7 @@ body {
     if (!lastEnd || !G) return;
     const won = lastEnd.won, mode = G.mode, name = modeName(G.modeId);
     $("endTitle").textContent = won ? t("victory") : t("overrun");
-    $("endSub").textContent = won ? (mode.base && !mode.next ? t("demoDone") : t("cleared", { mode: name })) : (mode.endless ? "" : (G.lostReason === "locks" ? t("lostLocks", { mode: name }) : G.lostReason === "gate" ? t("lostGate", { mode: name }) : G.lostReason === "fire" ? t("lostFire", { mode: name }) : t("lost", { mode: name })));
+    $("endSub").textContent = won ? (mode.base && !mode.next ? t("demoDone") : t("cleared", { mode: name })) : (mode.endless && !mode.gauntlet ? "" : (G.lostReason === "locks" ? t("lostLocks", { mode: name }) : G.lostReason === "gate" ? t("lostGate", { mode: name }) : G.lostReason === "fire" ? t("lostFire", { mode: name }) : t("lost", { mode: name })));
     showHighScore(lastEnd.rank);
     const nexts = won && mode.next ? [].concat(mode.next) : [];
     $("againBtn").classList.toggle("primary", !nexts.length);
@@ -3356,10 +3466,11 @@ body {
     });
     const secs = Math.floor(G.time), mm = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, "0");
     const per = G.rows > 0 ? (G.locks / G.rows).toFixed(1) : t("noneYet");
-    const best = lastEnd.best !== null ? "<dt>" + t("st_best") + "</dt><dd>" + fmt(lastEnd.best) + "</dd>" : "";
+    const best = (lastEnd.best !== null ? "<dt>" + t(G.gauntletStyle ? "bestGauntlet" : "st_best") + "</dt><dd>" + fmt(lastEnd.best) + "</dd>" : "") +
+      (G.gauntletStyle ? "<dt>" + t("hazardsFaced") + "</dt><dd>" + t("beaconSub", { a: Math.min(G.gzTier, GZ_ORDER.length), b: GZ_ORDER.length }) + "</dd>" : "");
     $("endStats").innerHTML =
       "<dt>" + t("st_version") + "</dt><dd>" + (VARIANT ? t("vlabel_" + VARIANT.id) : t("claudeDemo")) + "</dd>" +
-      (G.diff ? "<dt>" + t("st_difficulty") + "</dt><dd>" + diffName(G.diff) + "</dd>" : "") +
+      ((G.diff || G.gauntletStyle) ? "<dt>" + t("st_difficulty") + "</dt><dd>" + diffName(G.diff || G.gauntletStyle) + "</dd>" : "") +
       "<dt>" + t("st_honor") + "</dt><dd>" + fmt(G.score) + "</dd>" + best +
       "<dt>" + t("st_rows") + "</dt><dd>" + G.rows + "</dd>" +
       "<dt>" + t("st_pieces") + "</dt><dd>" + G.locks + "</dd>" +
@@ -3430,7 +3541,7 @@ body {
   let lbLast = null; // { key, id } of the entry just added, for highlighting and renaming
   function lbRecord(won) {
     lbLast = null;
-    if (!G || G.modeId === "loose") return null;
+    if (!G || G.modeId === "loose" || G.mode.gauntlet) return null; // the Gauntlet keeps a local best only
     let key, q;
     if (G.mode.endless) { const b = endlessBlasts() ? "on" : "off"; key = lbKey("endless", b, "-"); q = { kind: "endless", board: b, diff: "-" }; }
     else if (G.mode.base && won) { key = lbKey("story", G.modeId, G.diff); q = { kind: "story", board: G.modeId, diff: G.diff }; }
@@ -4233,7 +4344,7 @@ body {
       if (cell.fire || cell.smoulder || (cell.cracked && cell.t !== "table")) drawCellMarks(px, py, cell);
     }
     if (G.mode) drawHazardsUnder(W, H);
-    if (G.mode && G.mode.ropes) {
+    if (G.mode && hasSwingSections()) {
       const zy = (ROWS - SWING_ROW) * cs + 0.5;
       ctx.save();
       ctx.strokeStyle = "rgba(243, 211, 111, 0.55)"; ctx.lineWidth = Math.max(1, cs * 0.06); ctx.setLineDash([cs * 0.3, cs * 0.25]);
@@ -4337,7 +4448,7 @@ body {
   let hudCache = {};
   function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
   function updateSwing() {
-    const on = !!(G && G.mode && G.mode.ropes && G.state !== "over");
+    const on = !!(G && G.mode && hasSwingSections() && G.state !== "over");
     for (const [id, dir] of [["swingL", -1], ["swingR", 1]]) {
       const b = $(id);
       if (b.hidden === on) b.hidden = !on;
@@ -4352,7 +4463,8 @@ body {
     const gp = goalProgress();
     if (gp) { setText("goalText", looseOn() ? t("scatteredGoal", { s: Math.ceil(G.looseT), goal: gp.short }) : gp.text); $("goalBar").style.width = (gp.frac * 100).toFixed(1) + "%"; }
     else {
-      setText("goalText", looseOn() ? t("scatterLeft", { s: Math.ceil(G.looseT) }) : t("endlessGoal", { rows: G.rows, n: (Math.floor(G.rows / 30) + 1) * 30 }));
+      const gzOn = G.gauntletStyle && G.gzActive.length ? " · " + G.gzActive.map((h) => t("gz_" + h)).join(", ") : "";
+      setText("goalText", looseOn() ? t("scatterLeft", { s: Math.ceil(G.looseT) }) : G.gauntletStyle ? t("gauntletGoal", { rows: G.rows, n: (Math.floor(G.rows / GZ_ROWS) + 1) * GZ_ROWS }) + gzOn : t("endlessGoal", { rows: G.rows, n: (Math.floor(G.rows / 30) + 1) * 30 }));
       $("goalBar").style.width = (looseOn() ? (G.looseT / 30) * 100 : ((G.rows % 30) / 30) * 100) + "%";
     }
     setText("volleyNum", G.gauge >= 100 ? t("ready") : G.gauge + " / 100");
@@ -4463,7 +4575,7 @@ body {
       rotate(e.clientX >= r.left + r.width / 2 ? 1 : -1);
       return;
     }
-    if (g.axis === "y" && dy < -24 && G && G.mode && G.mode.ropes) {
+    if (g.axis === "y" && dy < -24 && swingEnabled()) {
       const r = zone.getBoundingClientRect(), fx = (g.x0 - r.left) / r.width;
       if (fx < 1 / 3) swing(-1); else if (fx > 2 / 3) swing(1);
       return;
@@ -4539,14 +4651,16 @@ body {
     const [ch, kind] = key.split("-");
     storyQ = { files: [ART_BASE + "story/" + key + "-01.jpg", ART_BASE + "story/" + key + "-02.jpg"], i: 0, done };
     $("storyTitle").textContent = t("chap" + ch) + " · " + t(kind === "opening" ? "storyOpening" : "storyEnding");
+    storyQ.key = key;
     $("storyImg").src = storyQ.files[0];
+    $("storyCap").textContent = t("story-" + key + "-01");
     new Image().src = storyQ.files[1];
     $("story").hidden = false;
   }
   function storyStep(skip) {
     if (!storyQ) return;
     storyQ.i++;
-    if (!skip && storyQ.i < storyQ.files.length) { $("storyImg").src = storyQ.files[storyQ.i]; return; }
+    if (!skip && storyQ.i < storyQ.files.length) { $("storyImg").src = storyQ.files[storyQ.i]; $("storyCap").textContent = t("story-" + storyQ.key + "-0" + (storyQ.i + 1)); return; }
     const d = storyQ.done;
     storyQ = null;
     $("story").hidden = true;
@@ -4572,6 +4686,11 @@ body {
   }
   function briefItems(mode) {
     const items = [];
+    if (mode.gauntlet && G && G.gauntletStyle) {
+      items.push(t("gauntletOrder", { n: GZ_ROWS, names: GZ_ORDER.map((h) => t("gz_" + h).toLowerCase()).join(", ") }));
+      items.push(t("gauntletHow_" + G.gauntletStyle));
+      items.push(t("gauntletLose"));
+    }
     if (mode.endless) items.push(t(blastsActive() ? "bf_endlessRules" : "bf_endlessRulesNoBlast"));
     for (const k of HZ_KEYS) if (mode[k]) items.push(t("hint_hz_" + k));
     if (mode.pennant) items.push(t("bf_pennant", { a: mode.pennant.every, b: mode.pennant.smoke }));
@@ -4596,7 +4715,7 @@ body {
     if (!G) return;
     const mode = G.mode;
     $("bfTitle").textContent = modeName(G.modeId);
-    $("bfSub").textContent = (G.diff ? diffName(G.diff) + " · " : "") + t("bf_speed", { n: mode.speed });
+    $("bfSub").textContent = ((G.diff || G.gauntletStyle) ? diffName(G.diff || G.gauntletStyle) + " · " : "") + t("bf_speed", { n: mode.speed });
     $("bfGoal").textContent = briefGoal(mode);
     const ul = $("bfList");
     ul.textContent = "";
