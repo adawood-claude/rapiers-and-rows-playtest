@@ -497,7 +497,7 @@ body {
       <button class="modebtn" data-mode="s11"><span class="tag">1.1</span><span data-i18n="mode_s11">The Courtyard Ambush</span><span class="sub" data-i18n="sub_s11">Open board · reach 5,000 Honor · speed 1 · blasts off</span></button>
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s11">I</button><button class="roundbtn" data-mode="s11r2">II</button><button class="roundbtn" data-mode="s11r3">III</button></div>
       <button class="modebtn" data-mode="s12"><span class="tag">1.2</span><span data-i18n="mode_s12">Overturned Tables</span><span class="sub" id="sub12" data-i18n="sub_s12">Break all 8 tables · speed 2 · blasts on</span></button>
-      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s12">I</button><button class="roundbtn" data-mode="s12r2">II</button><button class="roundbtn" data-mode="s12r3a">III·1</button><button class="roundbtn" data-mode="s12r3b">III·2</button></div>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s12">I</button><button class="roundbtn" data-mode="s12r2">II</button><button class="roundbtn" data-mode="s12r3b">III</button></div>
       <button class="modebtn" data-mode="s13"><span class="tag">1.3</span><span data-i18n="mode_s13">The Wine Cellar Barricade</span><span class="sub" data-i18n="sub_s13">9-column lane · reach 8,000 Honor · speed 3 · blasts off</span></button>
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s13">I</button><button class="roundbtn" data-mode="s13r2">II</button><button class="roundbtn" data-mode="s13r3">III</button></div>
       <button class="modebtn" data-mode="s14"><span class="tag">1.4</span><span data-i18n="mode_s14"></span><span class="sub" data-i18n="sub_s14"></span></button>
@@ -1297,17 +1297,13 @@ body {
       tables: [[0, 0], [4, 0], [8, 0], [12, 0], [2, 2], [6, 2], [10, 2], [13, 2]]
     },
     s12r2: {
-      base: "s12", round: 2, next: ["s12r3a", "s12r3b"], speed: 3, goal: { type: "tables" }, blasts: true,
+      base: "s12", round: 2, next: "s12r3b", speed: 3, goal: { type: "tables" }, blasts: true,
       tables: [[0, 0], [4, 0], [8, 0], [12, 0], [2, 2], [6, 2], [10, 2], [13, 2], [0, 4], [4, 4], [8, 4], [12, 4]]
     },
-    // Round III playtest split. Version 1: all 12 tables, 100 pieces. Version 2: two top-band tables
-    // removed to open shafts to the middle band, 80 pieces. Both start with the Cannon at least half full.
-    s12r3a: {
-      base: "s12", round: 3, ver: 1, next: "s13", speed: 4, goal: { type: "tables" }, blasts: true, lockLimit: 100, gaugeMin: 50,
-      tables: [[0, 0], [4, 0], [8, 0], [12, 0], [2, 2], [6, 2], [10, 2], [13, 2], [0, 4], [4, 4], [8, 4], [12, 4]]
-    },
+    // Round III: the playtest "Version 2" (10 tables, open shafts, 80 pieces); Version 1 was dropped (Ali, 27 Nov 2026).
+    // The id stays s12r3b so its shared leaderboard scores carry over.
     s12r3b: {
-      base: "s12", round: 3, ver: 2, next: "s13", speed: 4, goal: { type: "tables" }, blasts: true, lockLimit: 80, gaugeMin: 50,
+      base: "s12", round: 3, next: "s13", speed: 4, goal: { type: "tables" }, blasts: true, lockLimit: 80, gaugeMin: 50,
       tables: [[0, 0], [4, 0], [8, 0], [12, 0], [2, 2], [6, 2], [10, 2], [13, 2], [0, 4], [12, 4]]
     },
     // 1.3 playtest retune: Powder Blasts on (kegs, Guards Scatter), faster starts, the pace climbs every 90 s, and more Honor to pass.
