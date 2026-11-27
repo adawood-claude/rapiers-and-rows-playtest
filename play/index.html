@@ -1689,7 +1689,8 @@ body {
   }
   // Endless rotates through 4 base tracks as Honor climbs (a new one every 20,000), and the speed picks the tempo:
   // levels 1-5 the original, 6-10 faster, 11-15 fastest. Stack height still picks the arrangement.
-  const END_BASES = ["ali", "p1B", "march", "salt", "siege", "p1D", "p2C", "p1E", "p2E", "p3E"], END_STEP = 20000;
+  // Only Ali's own compositions: the early demo themes (march, salt, siege) left the rotation at his request (Nov 2026).
+  const END_BASES = ["ali", "p1B", "p2A", "p3A", "p1D", "p2B", "p3B", "p1Ca", "p2C", "p3C", "p2D", "p3D", "p1E", "p2E", "p3E"], END_STEP = 20000;
   const THREE_TEMPO = new Set(["p1D", "p1E", "p2C", "p2E", "p3E"]); // normal, f, x
   const ALI_TIERS = { calm: ["aliA-1", "aliB-b", "aliC-b"], tense: ["aliA-11", "aliB-d", "aliC-d"], danger: ["aliA-13", "aliB-c", "aliC-c"] };
   const endlessBase = () => END_BASES[Math.floor((G.score || 0) / END_STEP) % END_BASES.length];
@@ -1700,11 +1701,11 @@ body {
     if (base === "ali") return ALI_TIERS[layer][tier - 1];
     if (base === "p1B") return (tier > 1 ? "p1Bf-" : "p1B-") + (layerIndex(4) + 1);
     if (THREE_TEMPO.has(base)) return base + ["", "f", "x"][tier - 1] + "-1";
-    return base + (tier > 1 ? "2" : "") + "-" + layer;
+    return base + (tier > 1 ? "f" : "") + "-1"; // Ali's other stage pieces: normal, then faster from speed 6
   }
   // Tracks in one group are the same piece at different tempos or arrangements: switching keeps the bar position.
   const musGroup = (f) => { const fam = family(f); return /^(ali[ABC]|charge2)$/.test(fam) ? "ali" : /^p\d/.test(fam) ? fam.replace(/[fx]$/, "") : fam.replace(/2$/, ""); };
-  const END_GROUPS = new Set(["ali", "p1B", "march", "salt", "siege", "p1D", "p2C", "p1E", "p2E", "p3E"]);
+  const END_GROUPS = new Set(END_BASES);
   const ALI_EVENTS = { broadside: "powder2", scatter: "scramble2", charge: "charge2" };
   const BOARD_THEME = { s11: "march", s12: "salt", s13: "siege" };
   function wantedMusic() {
@@ -2676,8 +2677,8 @@ body {
     const w = G.wind;
     // Rain on the piers: always a light drizzle on 2.1, heavier and blown sideways in a gust.
     if (w && sprOk("rain-streaks") && (G.mode.base === "s21" || w.phase === "gust")) {
-      const gust = w.phase === "gust", sx = (now * cs * (gust ? 9 : 1.5) * (gust ? w.dir : 0.3)) % cs, sy = (now * cs * 7) % cs;
-      ctx.globalAlpha = gust ? 0.9 : 0.5;
+      const gust = w.phase === "gust", sx = (now * cs * (gust ? 6 : 1.5) * (gust ? w.dir : 0.3)) % cs, sy = (now * cs * 7) % cs;
+      ctx.globalAlpha = gust ? 0.6 : 0.5; // softer gusts (0.9 hid the board); synced with iOS
       for (let y = -cs; y < H; y += cs) for (let x = -cs; x < W + cs; x += cs) ctx.drawImage(SPR["rain-streaks"], x + sx, y + sy, cs, cs);
       ctx.globalAlpha = 1;
     }
