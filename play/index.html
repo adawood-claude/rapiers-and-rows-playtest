@@ -373,6 +373,24 @@ body {
 .contbtn { width: 100%; padding-block: 14px; font-size: 20px; display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 8px; box-shadow: 0 0 0 3px rgba(243, 211, 111, 0.35); }
 .contbtn small { font-size: 13px; font-weight: 500; opacity: 0.85; }
 .row .btn { flex: 1; }
+/* Menu pages (Nov 2026) */
+.homebtns { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.bigbtn { font-family: var(--display); font-weight: 400; font-size: 22px; padding-block: 13px; }
+.testbtn { display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: 0.8; border-style: dashed; font-weight: 500; }
+.testbtn small { font-size: 12px; color: var(--ink-dim); }
+.pagehead { position: relative; display: flex; align-items: center; justify-content: center; min-height: 36px; }
+.pagehead .backbtn { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+.pagehead h2 { padding: 0 64px; }
+.progressrow { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--brass); }
+.progressrow .note, .progressrow span { margin: 0; color: var(--brass); }
+.testnote { color: var(--brass); }
+.roundbtn.current { background: var(--brass); color: #2a160c; border-color: var(--brass); }
+.roundbtn.locked, .modebtn.locked { opacity: 0.45; cursor: default; }
+.roundbtn.locked::before { content: ""; display: inline-block; width: 9px; height: 11px; margin-right: 4px; vertical-align: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath fill='%23c9b59a' d='M3 6V4a3 3 0 0 1 6 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm1.5 0h3V4a1.5 1.5 0 0 0-3 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.modebtn:disabled .sub::after { content: ""; }
+.qdbtn { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; }
+.qdbtn small { font-size: 13px; font-weight: 400; opacity: 0.85; }
+.dangerlink { color: #e08a8a !important; }
 .help { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; color: var(--ink-dim); }
 .help dt { color: var(--ink); font-weight: 600; }
 .help dd { margin: 0; }
@@ -478,24 +496,32 @@ body {
 </div>
 
 <div class="overlay" id="menu">
-  <div class="card">
+  <!-- Menu pages (Ali, Nov 2026): a short title screen; Story, Endless and Settings one level down. Boards unlock through play. -->
+  <div class="card mpage" data-page="home">
     <h1>Rapiers &amp; Rows</h1>
     <p id="menuNote" data-i18n="menuNote">Playable prototype. Rules follow design doc v2.2, plus Powder Blasts.</p>
-    <div class="langrow">
-      <span class="label" data-i18n="language">Language</span>
-      <div class="seg seg3" role="group" aria-label="Language" data-i18n-aria="language">
-        <button data-lang="en" lang="en">English</button><button data-lang="es" lang="es">Español</button><button data-lang="th" lang="th">ไทย</button>
-      </div>
+    <div class="homebtns">
+      <button class="btn primary bigbtn" data-goto="story" data-i18n="story">Story</button>
+      <button class="btn bigbtn" data-goto="endless" data-i18n="mode_endless">Endless</button>
+      <button class="btn bigbtn" data-goto="settings" data-i18n="settings">Settings</button>
+      <div class="row"><button class="btn lbbtn" id="fbOpen"><span aria-hidden="true">&#9998;</span> <span data-i18n="fbOpen">Feedback</span></button>
+      <button class="btn lbbtn" id="lbOpen"><span aria-hidden="true">&#9819;</span> <span data-i18n="leaderboards">Leaderboards</span></button></div>
+      <button class="btn testbtn" data-goto="allboards"><span data-i18n="selectBoard">Select Board</span><small data-i18n="selectBoardTag">Testing only</small></button>
     </div>
-    <div class="row toprow">
-      <button class="btn lbbtn" id="fbOpen"><span aria-hidden="true">&#9998;</span> <span data-i18n="fbOpen">Feedback</span></button>
-      <button class="btn lbbtn" id="lbOpen"><span aria-hidden="true">&#9819;</span> <span data-i18n="leaderboards">Leaderboards</span></button>
-    </div>
-    <button class="linkbtn" id="menuScoring" data-i18n="bf_scoring">How scoring works</button>
-    <p class="note" id="medalLine"></p>
-    <div class="modes">
-      <button class="modebtn" data-mode="endless"><span class="tag">∞</span><span data-i18n="mode_endless">Endless</span><span class="sub" id="bestLine">Speed rises every 10 rows · bonus every 30</span></button>
-      <button class="modebtn" data-mode="gauntlet"><span class="tag">⚔</span><span data-i18n="mode_gauntlet">Gauntlet</span><span class="sub" data-i18n="sub_gauntlet">Endless with the story's hazards · a new one every 25 rows · uses the Story difficulty</span></button>
+  </div>
+  <div class="card mpage" data-page="story" hidden>
+    <div class="pagehead"><button class="linkbtn backbtn" data-goto="home">&#8249; <span data-i18n="back">Back</span></button><h2 data-i18n="story">Story</h2></div>
+    <p data-i18n="storyAbout">Chase Rochefort from Paris to La Rochelle. Beat each round to unlock the next.</p>
+    <div class="progressrow"><span id="progressLine"></span><span id="medalLine"></span></div>
+    <button class="btn primary contbtn" id="storyContinue"><span id="storyContLabel">Continue</span><small id="storyContNext"></small></button>
+    <button class="btn" data-goto="chapters" data-i18n="chapters">Chapters</button>
+    <button class="btn" id="newQuestBtn" data-i18n="newQuest">New Quest</button>
+    <p class="note" id="storyDiffLine"></p>
+  </div>
+  <div class="card mpage" data-page="chapters" hidden>
+    <div class="pagehead"><button class="linkbtn backbtn" id="boardsBack" data-goto="story">&#8249; <span data-i18n="back">Back</span></button><h2 id="boardsTitle" data-i18n="chapters">Chapters</h2></div>
+    <p class="note testnote" id="allBoardsNote" data-i18n="selectBoardNote" hidden>Testing only: every board is open here.</p>
+    <div class="modes" id="boardList">
       <p class="chap" data-i18n="chap1">Chapter 1: The Paris Tavern Brawls</p>
       <button class="modebtn" data-mode="s11"><span class="tag">1.1</span><span data-i18n="mode_s11">The Courtyard Ambush</span><span class="sub" data-i18n="sub_s11">Open board · reach 5,000 Honor · speed 1 · blasts off</span></button>
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s11">I</button><button class="roundbtn" data-mode="s11r2">II</button><button class="roundbtn" data-mode="s11r3">III</button></div>
@@ -530,6 +556,37 @@ body {
       <button class="modebtn" data-mode="s35"><span class="tag">3.5</span><span data-i18n="mode_s35"></span><span class="sub" data-i18n="sub_s35"></span></button>
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s35">I</button><button class="roundbtn" data-mode="s35r2">II</button><button class="roundbtn" data-mode="s35r3">III</button></div>
     </div>
+  </div>
+  <div class="card mpage" data-page="endless" hidden>
+    <div class="pagehead"><button class="linkbtn backbtn" data-goto="home">&#8249; <span data-i18n="back">Back</span></button><h2 data-i18n="mode_endless">Endless</h2></div>
+    <p data-i18n="endlessModes">Standard or the Gauntlet, at the difficulty you pick here.</p>
+    <div class="styles">
+      <span class="label" data-i18n="difficulty">Difficulty</span>
+      <div class="seg" role="group" aria-label="Story difficulty" data-i18n-aria="storyDifficulty">
+        <button data-diff="aspirant" data-i18n="diff_aspirant">Aspirant</button><button data-diff="cadet" data-i18n="diff_cadet">Cadet</button><button data-diff="musketeer" data-i18n="diff_musketeer">Musketeer</button><button data-diff="captain" data-i18n="diff_captain">Captain</button>
+      </div>
+      <span class="diffnote diffnote2" id="diffNote2"></span>
+    </div>
+    <div class="modes">
+      <button class="modebtn" data-mode="endless"><span class="tag">∞</span><span data-i18n="mode_endless">Endless</span><span class="sub" id="bestLine">Speed rises every 10 rows · bonus every 30</span></button>
+      <button class="modebtn" data-mode="gauntlet"><span class="tag">⚔</span><span data-i18n="mode_gauntlet">Gauntlet</span><span class="sub" data-i18n="sub_gauntlet">Endless with the story's hazards · a new one every 25 rows · uses the Story difficulty</span></button>
+    </div>
+  </div>
+  <div class="card mpage" data-page="settings" hidden>
+    <div class="pagehead"><button class="linkbtn backbtn" data-goto="home">&#8249; <span data-i18n="back">Back</span></button><h2 data-i18n="settings">Settings</h2></div>
+    <div class="langrow">
+      <span class="label" data-i18n="language">Language</span>
+      <div class="seg seg3" role="group" aria-label="Language" data-i18n-aria="language">
+        <button data-lang="en" lang="en">English</button><button data-lang="es" lang="es">Español</button><button data-lang="th" lang="th">ไทย</button>
+      </div>
+    </div>
+    <div class="styles">
+      <span class="label" data-i18n="settings">Settings</span>
+      <div class="seg seg4" role="group" aria-label="Settings" data-i18n-aria="settings">
+        <button data-toggle="sound">Sound on</button><button data-toggle="music">Music on</button><button data-toggle="hints">Hints on</button><button data-toggle="blasts">Endless blasts on</button>
+      </div>
+      <button class="linkbtn" data-reset-hints data-i18n="resetHints">Show all hints again</button>
+    </div>
     <div class="styles">
       <span class="label" data-i18n="storyDifficulty">Story difficulty</span>
       <div class="seg" role="group" aria-label="Story difficulty" data-i18n-aria="storyDifficulty">
@@ -543,13 +600,9 @@ body {
         <button data-style="illustrated" data-i18n="style_illustrated">Illustrated</button><button data-style="engraved" data-i18n="style_engraved">Engraved</button><button data-style="painted" data-i18n="style_painted">Painted</button><button data-style="enamel" data-i18n="style_enamel">Enamel</button><button data-style="plain" data-i18n="style_plain">Plain</button>
       </div>
     </div>
-    <div class="styles">
-      <span class="label" data-i18n="settings">Settings</span>
-      <div class="seg seg4" role="group" aria-label="Settings" data-i18n-aria="settings">
-        <button data-toggle="sound">Sound on</button><button data-toggle="music">Music on</button><button data-toggle="hints">Hints on</button><button data-toggle="blasts">Endless blasts on</button>
-      </div>
-      <button class="linkbtn" data-reset-hints data-i18n="resetHints">Show all hints again</button>
-    </div>
+    <button class="linkbtn" id="menuScoring" data-i18n="bf_scoring">How scoring works</button>
+    <a class="linkbtn" href="../privacy/" target="_blank" rel="noopener" data-i18n="privacy">Privacy policy</a>
+    <button class="linkbtn dangerlink" id="resetStoryBtn" data-i18n="resetStory">Reset story progress</button>
     <dl class="help">
       <dt data-i18n="help_move">Move</dt><dd data-i18n="help_move_d">Drag sideways on the board or the strip below it</dd>
       <dt data-i18n="help_rotate">Rotate</dt><dd data-i18n="help_rotate_d">Tap right half for clockwise, left half for counter-clockwise</dd>
@@ -562,6 +615,23 @@ body {
       <dt data-i18n="help_broadside">Broadside</dt><dd data-i18n="help_broadside_d">Fire the Cannon 3 times to earn one. Tap it, then tap FIRE! as the side cannon passes the rows you want gone</dd>
     </dl>
     <p class="kbd" data-i18n="kbd">Keyboard: ← → move · ↓ ease down · ↑ or X rotate · Z rotate back · Space drop · 1/2 Armory · C cannon · B Broadside · Q/E swing · P pause</p>
+  </div>
+</div>
+
+<div class="overlay" id="questConfirm" hidden>
+  <div class="card">
+    <h2 id="qcTitle"></h2>
+    <p id="qcBody"></p>
+    <div class="row"><button class="btn" id="qcCancel" data-i18n="cancel">Cancel</button><button class="btn primary" id="qcGo"></button></div>
+  </div>
+</div>
+
+<div class="overlay" id="questDiff" hidden>
+  <div class="card">
+    <h2 data-i18n="chooseDifficulty">Choose your difficulty</h2>
+    <div class="modes" id="qdList"></div>
+    <p class="note" data-i18n="changeLater">You can change it any time in Settings.</p>
+    <button class="btn" id="qdCancel" data-i18n="cancel">Cancel</button>
   </div>
 </div>
 
@@ -1242,6 +1312,10 @@ body {
   Object.assign(I18N.en, {"hint_hz_harpoon": "Every few pieces a harpoon chains a column (its target is marked 2 pieces ahead). Pieces can't pass through a chained column, but its squares count as filled when you clear rows, so rows need fewer squares. Clear a row with the Cavalier Hat in it, or hit a chain with the Cannon, to break chains. Near the top, swing a piece over a chain with ◀ ▶ or a flick up.", "hint_hz_fire": "A piece that lands on a target catches fire. Every few pieces the fire spreads to one more piece touching it. Clearing a row puts out every burning piece in it; when the fire counter fills up, you lose.", "hint_hz_beacons": "Beacons float on the board. Clear a beacon's row to light it. To fill the gap under a beacon, drop a piece beside it and slide it underneath before it locks.", "hint_hz_mortar": "The mortar marks a 3×3 area and strikes it 3 pieces later: squares there crack (they need two clears) and gaps fill with rubble.", "harpoonSub": "Pieces can't pass the chain · a Crowned Row or the Cannon breaks it", "sub_s33": "Conveyor row · 3 clears of 2+ rows in 50 pieces · speed 6 · blasts on · 3 rounds", "sub_s34": "Light 3 beacons in 75 pieces · speed 6 · blasts off · 3 rounds", "fireCount": " · burning {n}/{max}", "fireDoused": "Fire doused!", "fireDousedSub1": "1 more burning square put out", "fireDousedSub": "{n} more burning squares put out", "newHazard": "New hazard: {name}", "hazardGone": "{names} gone", "mode_gauntlet": "Gauntlet", "gauntletGoal": "{rows} rows · next hazard at {n}", "gauntletOrder": "Every {n} rows a story hazard joins the board, in this order: {names}.", "gauntletLose": "The run also ends if 35 squares are burning or the portcullis comes down on the stack.", "bestGauntlet": "Best Gauntlet Honor", "hazardsFaced": "Hazards faced", "gauntletHow_aspirant": "Aspirant: one hazard at a time; each new one replaces the last.", "gauntletHow_cadet": "Cadet: the newest 2 hazards are on; the oldest leaves when a new one arrives.", "gauntletHow_musketeer": "Musketeer: the newest 3 hazards are on; the oldest leaves when a new one arrives.", "gauntletHow_captain": "Captain of the Guard: hazards pile up and never leave.", "gz_wind": "Wind gusts", "gz_conveyor": "Conveyor belt", "gz_tide": "Low tide", "gz_harpoon": "Harpoon chains", "gz_fire": "Fire", "gz_gate": "The portcullis", "gz_mortar": "Mortar fire", "gzd_wind": "The banner warns which way pieces will drift", "gzd_conveyor": "The bottom row shifts one square after every piece", "gzd_tide": "Rows cleared underwater score double", "gzd_harpoon": "Pieces can't pass a chain · a Crowned Row or the Cannon breaks it", "gzd_fire": "Clear burning rows to douse them · 35 burning squares ends the run", "gzd_gate": "It drops a row every 30 pieces, 4 rows at most · the Cannon raises it", "hazardCleared": "Hazard Cleared!", "speedMinus1": "Speed -1", "gauntletBeat": "Douse a fire, break a chain or hit the portcullis with the Cannon to clear a hazard: speed drops by 1 (up to 3) until the next hazard arrives.", "gzd_mortar": "The marked area is struck 3 pieces later", "sub_gauntlet": "Endless with the story's hazards · a new one every 25 rows · uses the Story difficulty", "story-1-opening-01": "Paris, 1627. René d'Aubrac, the youngest of the King's Musketeers, carries a sealed letter for the King alone: a spy in La Rochelle warns that someone at court is smuggling royal gunpowder to the rebels. René has barely sat down in the tavern when the Cardinal's Guards fill the doorway, and their captain points straight at him.", "story-1-opening-02": "René bolts into the courtyard with the guards at his heels. From the shadow of an archway, a man in a black cloak watches and smiles. Rochefort, Cardinal Richelieu's most dangerous agent, wants that letter.", "story-1-ending-01": "On the rooftops, Rochefort struck René's blade from his hand: the rapier René's father left him. Now Rochefort gallops out of the stable yard with it at his side, and René's fingers close on empty air.", "story-1-ending-02": "The letter is safe in the King's hands, but Rochefort is gone. Outside the city gate, René finds a map dropped in the mud: the harbour of Calais, with one ship circled in red ink. The chase is on.", "story-2-opening-01": "Rain lashes the docks of Calais. Somewhere among these ships is the one circled on Rochefort's map, and somewhere aboard it hangs René's rapier.", "story-2-opening-02": "A frightened dockhand finally talks. Every night, crates stamped with the royal lilies are loaded onto the Port Authority's ironclad: gunpowder stolen from the King's own arsenal, just as the letter warned. On the gangway above, Rochefort is going aboard.", "story-2-ending-01": "The ironclad burns and slips beneath the harbour, and the stolen powder goes down with it. But when the smoke clears, one rowboat is missing. Rochefort has escaped again.", "story-2-ending-02": "In the harbourmaster's office, René finds Rochefort's ledger. Every shipment ends in the same place, under Rochefort's red seal: the fortress of La Rochelle, where the King's army is laying siege.", "story-3-opening-01": "Cannon thunder across the marshes of La Rochelle. René joins his fellow musketeers in the trenches, creeping toward the walls one muddy yard at a time.", "story-3-opening-02": "High on the bastion, Rochefort waits. He draws René's own rapier and salutes him with it. \"Come and take it back, little musketeer.\"", "story-3-ending-01": "The bastion has fallen. Rochefort lies beaten at René's feet, and the musketeers raise their hats and cheer.", "story-3-ending-02": "His father's rapier is home at his side again. Then a rider brings a letter sealed in red wax, from the King himself. René's adventures are only beginning."});
   Object.assign(I18N.es, {"hint_hz_harpoon": "Cada pocas piezas, un arpón encadena una columna (su objetivo se marca 2 piezas antes). Las piezas no pueden atravesar una columna encadenada, pero sus casillas cuentan como llenas al completar filas, así que las filas necesitan menos casillas. Completa una fila con el Sombrero de caballero o golpea una cadena con el Cañón para romperlas. Cerca de arriba, salta una cadena con ◀ ▶ o deslizando hacia arriba.", "hint_hz_fire": "Una pieza que cae sobre un objetivo se incendia. Cada pocas piezas, el fuego se extiende a otra pieza que lo toque. Completar una fila apaga todas las piezas en llamas que haya en ella; cuando el contador de fuego se llena, pierdes.", "hint_hz_beacons": "Las balizas flotan en el tablero. Completa la fila de una baliza para encenderla. Para llenar el hueco bajo una baliza, deja caer una pieza a su lado y deslízala debajo antes de que se fije.", "hint_hz_mortar": "El mortero marca una zona de 3×3 y la golpea 3 piezas después: las casillas se agrietan (necesitan dos filas completadas) y los huecos se llenan de escombros.", "harpoonSub": "Las piezas no atraviesan la cadena · una Fila coronada o el Cañón la rompe", "sub_s33": "Fila transportadora · 3 combos de 2+ filas en 50 piezas · velocidad 6 · explosiones sí · 3 rondas", "sub_s34": "Enciende 3 balizas en 75 piezas · velocidad 6 · explosiones no · 3 rondas", "fireCount": " · ardiendo {n}/{max}", "fireDoused": "¡Fuego apagado!", "fireDousedSub1": "Se apaga 1 casilla más en llamas", "fireDousedSub": "Se apagan {n} casillas más en llamas", "newHazard": "Nuevo peligro: {name}", "hazardGone": "se va: {names}", "mode_gauntlet": "Desafío", "gauntletGoal": "{rows} filas · siguiente peligro en {n}", "gauntletOrder": "Cada {n} filas se suma al tablero un peligro de la historia, en este orden: {names}.", "gauntletLose": "La partida también termina si arden 35 casillas o si el rastrillo cae sobre la pila.", "bestGauntlet": "Mejor Honor en Desafío", "hazardsFaced": "Peligros afrontados", "gauntletHow_aspirant": "Aspirante: un peligro cada vez; cada nuevo sustituye al anterior.", "gauntletHow_cadet": "Cadete: están activos los 2 peligros más recientes; el más antiguo se va cuando llega uno nuevo.", "gauntletHow_musketeer": "Mosquetero: están activos los 3 peligros más recientes; el más antiguo se va cuando llega uno nuevo.", "gauntletHow_captain": "Capitán de la Guardia: los peligros se acumulan y nunca se van.", "gz_wind": "Ráfagas de viento", "gz_conveyor": "Cinta transportadora", "gz_tide": "Marea baja", "gz_harpoon": "Cadenas de arpón", "gz_fire": "Fuego", "gz_gate": "El rastrillo", "gz_mortar": "Fuego de mortero", "gzd_wind": "El estandarte avisa hacia dónde se desviarán las piezas", "gzd_conveyor": "La fila inferior se mueve una casilla tras cada pieza", "gzd_tide": "Las filas completadas bajo el agua puntúan el doble", "gzd_harpoon": "Las piezas no atraviesan una cadena · una Fila coronada o el Cañón la rompe", "gzd_fire": "Completa las filas en llamas para apagarlas · 35 casillas ardiendo terminan la partida", "gzd_gate": "Baja una fila cada 30 piezas, 4 filas como máximo · el Cañón lo sube", "hazardCleared": "¡Peligro superado!", "speedMinus1": "Velocidad -1", "gauntletBeat": "Apaga un fuego, rompe una cadena o golpea el rastrillo con el Cañón para superar un peligro: la velocidad baja 1 (hasta 3) hasta que llegue el siguiente peligro.", "gzd_mortar": "La zona marcada recibe el golpe 3 piezas después", "sub_gauntlet": "Sin fin con los peligros de la historia · uno nuevo cada 25 filas · usa la dificultad de la historia", "story-1-opening-01": "París, 1627. René d'Aubrac, el más joven de los mosqueteros del Rey, lleva una carta sellada solo para los ojos del Rey: un espía en La Rochelle advierte de que alguien en la corte está pasando pólvora real de contrabando a los rebeldes. Apenas se ha sentado en la taberna cuando los guardias del Cardenal llenan la puerta, y su capitán lo señala directamente.", "story-1-opening-02": "René huye al patio con los guardias pisándole los talones. Desde la sombra de un arco, un hombre con capa negra observa y sonríe. Rochefort, el agente más peligroso del cardenal Richelieu, quiere esa carta.", "story-1-ending-01": "En los tejados, Rochefort le arrancó la espada de la mano: el estoque que le dejó su padre. Ahora Rochefort sale al galope del patio de las caballerizas con él al cinto, y los dedos de René solo atrapan el aire.", "story-1-ending-02": "La carta está a salvo en manos del Rey, pero Rochefort ha desaparecido. A las puertas de la ciudad, René encuentra un mapa caído en el barro: el puerto de Calais, con un barco rodeado en tinta roja. Empieza la persecución.", "story-2-opening-01": "La lluvia azota los muelles de Calais. Entre estos barcos está el que Rochefort rodeó en su mapa, y en algún lugar a bordo cuelga el estoque de René.", "story-2-opening-02": "Un estibador asustado por fin habla. Cada noche cargan en el acorazado de la Autoridad Portuaria cajas marcadas con los lirios reales: pólvora robada del arsenal del propio Rey, tal como advertía la carta. En la pasarela, Rochefort sube a bordo.", "story-2-ending-01": "El acorazado arde y se hunde en el puerto, y la pólvora robada se va con él. Pero cuando se disipa el humo, falta un bote de remos. Rochefort ha vuelto a escapar.", "story-2-ending-02": "En la oficina del capitán del puerto, René encuentra el libro de cuentas de Rochefort. Todos los envíos acaban en el mismo lugar, bajo el sello rojo de Rochefort: la fortaleza de La Rochelle, que el ejército del Rey tiene sitiada.", "story-3-opening-01": "Los cañones retumban sobre las marismas de La Rochelle. René se une a sus compañeros mosqueteros en las trincheras y avanza hacia las murallas palmo a palmo por el barro.", "story-3-opening-02": "En lo alto del bastión, Rochefort espera. Desenvaina el estoque del propio René y lo saluda con él. «Ven a recuperarlo, mosquetero.»", "story-3-ending-01": "El bastión ha caído. Rochefort yace vencido a los pies de René, y los mosqueteros alzan sus sombreros y lo vitorean.", "story-3-ending-02": "El estoque de su padre vuelve a estar a su lado. Entonces llega un jinete con una carta sellada en lacre rojo, del propio Rey. Las aventuras de René no han hecho más que empezar."});
   Object.assign(I18N.th, {"hint_hz_harpoon": "ทุก ๆ ไม่กี่ชิ้น ฉมวกจะล่ามโซ่หนึ่งคอลัมน์ (เป้าหมายจะถูกทำเครื่องหมายล่วงหน้า 2 ชิ้น) ชิ้นส่วนผ่านคอลัมน์ที่ถูกล่ามไม่ได้ แต่ช่องในคอลัมน์นั้นนับว่าเต็มเมื่อเคลียร์แถว แถวจึงต้องการช่องน้อยลง เคลียร์แถวที่มีหมวกคาวาเลียร์ หรือยิงปืนใหญ่ใส่โซ่ เพื่อทำลายโซ่ เมื่ออยู่ใกล้ด้านบน ให้เหวี่ยงชิ้นส่วนข้ามโซ่ด้วย ◀ ▶ หรือปัดขึ้น", "hint_hz_fire": "ชิ้นส่วนที่ตกลงบนเป้าหมายจะติดไฟ ทุก ๆ ไม่กี่ชิ้น ไฟจะลามไปยังอีกหนึ่งชิ้นที่แตะอยู่ การเคลียร์แถวจะดับทุกชิ้นที่ไฟไหม้อยู่ในแถวนั้น ถ้าตัวนับไฟเต็ม คุณแพ้", "hint_hz_beacons": "สัญญาณไฟลอยอยู่บนกระดาน เคลียร์แถวของสัญญาณไฟเพื่อจุดมัน หากต้องการเติมช่องว่างใต้สัญญาณไฟ ให้วางชิ้นส่วนลงข้าง ๆ แล้วเลื่อนเข้าไปข้างใต้ก่อนที่มันจะล็อก", "hint_hz_mortar": "ปืนครกจะทำเครื่องหมายพื้นที่ 3×3 และยิงใส่อีก 3 ชิ้นต่อมา ช่องในพื้นที่นั้นจะแตกร้าว (ต้องเคลียร์สองครั้ง) และช่องว่างจะเต็มไปด้วยเศษหิน", "harpoonSub": "ชิ้นส่วนผ่านโซ่ไม่ได้ · แถวมงกุฎหรือปืนใหญ่ทำลายมันได้", "sub_s33": "แถวสายพาน · เคลียร์ 2 แถวขึ้นไป 3 ครั้งใน 50 ชิ้น · ความเร็ว 6 · เปิดระเบิด · 3 รอบ", "sub_s34": "จุดสัญญาณไฟ 3 ดวงใน 75 ชิ้น · ความเร็ว 6 · ปิดระเบิด · 3 รอบ", "fireCount": " · กำลังไหม้ {n}/{max}", "fireDoused": "ดับไฟแล้ว!", "fireDousedSub1": "ดับช่องที่ไฟไหม้เพิ่มอีก 1 ช่อง", "fireDousedSub": "ดับช่องที่ไฟไหม้เพิ่มอีก {n} ช่อง", "newHazard": "อันตรายใหม่: {name}", "hazardGone": "{names} หายไปแล้ว", "mode_gauntlet": "ด่านทดสอบ", "gauntletGoal": "{rows} แถว · อันตรายถัดไปที่ {n}", "gauntletOrder": "ทุก {n} แถว อันตรายจากเนื้อเรื่องจะเข้ามาบนกระดานตามลำดับนี้: {names}", "gauntletLose": "เกมจะจบเช่นกันหากมีช่องไฟไหม้ 35 ช่อง หรือประตูลูกกรงลงมาทับกองชิ้นส่วน", "bestGauntlet": "เกียรติยศสูงสุดในด่านทดสอบ", "hazardsFaced": "อันตรายที่เผชิญ", "gauntletHow_aspirant": "ผู้ฝึกหัด: ทีละหนึ่งอันตราย อันใหม่จะแทนที่อันเก่า", "gauntletHow_cadet": "นักเรียนทหาร: อันตรายล่าสุด 2 อย่างทำงานอยู่ อันที่เก่าที่สุดจะหายไปเมื่อมีอันใหม่", "gauntletHow_musketeer": "ทหารเสือ: อันตรายล่าสุด 3 อย่างทำงานอยู่ อันที่เก่าที่สุดจะหายไปเมื่อมีอันใหม่", "gauntletHow_captain": "หัวหน้าองครักษ์: อันตรายสะสมเพิ่มขึ้นและไม่หายไปเลย", "gz_wind": "ลมกระโชก", "gz_conveyor": "สายพาน", "gz_tide": "น้ำลง", "gz_harpoon": "โซ่ฉมวก", "gz_fire": "ไฟ", "gz_gate": "ประตูลูกกรง", "gz_mortar": "ปืนครก", "gzd_wind": "ธงจะเตือนว่าชิ้นส่วนจะลอยไปทางไหน", "gzd_conveyor": "แถวล่างสุดเลื่อนหนึ่งช่องหลังทุกชิ้น", "gzd_tide": "แถวที่เคลียร์ใต้น้ำได้คะแนนสองเท่า", "gzd_harpoon": "ชิ้นส่วนผ่านโซ่ไม่ได้ · แถวมงกุฎหรือปืนใหญ่ทำลายมันได้", "gzd_fire": "เคลียร์แถวที่ไฟไหม้เพื่อดับไฟ · ไฟไหม้ 35 ช่องจะจบเกม", "gzd_gate": "ลดลงหนึ่งแถวทุก 30 ชิ้น สูงสุด 4 แถว · ปืนใหญ่ยกมันขึ้นได้", "hazardCleared": "ผ่านอันตรายแล้ว!", "speedMinus1": "ความเร็ว -1", "gauntletBeat": "ดับไฟ ทำลายโซ่ หรือยิงปืนใหญ่ใส่ประตูลูกกรง เพื่อผ่านอันตราย: ความเร็วลดลง 1 (สูงสุด 3) จนกว่าอันตรายถัดไปจะมาถึง", "gzd_mortar": "พื้นที่ที่ทำเครื่องหมายจะถูกยิงในอีก 3 ชิ้น", "sub_gauntlet": "โหมดไม่รู้จบพร้อมอันตรายจากเนื้อเรื่อง · อันตรายใหม่ทุก 25 แถว · ใช้ระดับความยากของเนื้อเรื่อง", "story-1-opening-01": "ปารีส ค.ศ. 1627 เรอเน โดบรัก ทหารเสือที่อายุน้อยที่สุดของพระราชา พกจดหมายผนึกที่มีไว้ให้พระราชาทรงอ่านเพียงพระองค์เดียว สายลับในลาโรแชลเตือนว่ามีคนในราชสำนักลักลอบส่งดินปืนหลวงให้พวกกบฏ เขาเพิ่งนั่งลงในโรงเตี๊ยมได้ไม่นาน ทหารองครักษ์ของพระคาร์ดินัลก็เต็มประตู และหัวหน้าของพวกเขาชี้มาที่เขาตรง ๆ", "story-1-opening-02": "เรอเนพุ่งออกไปที่ลานกว้าง โดยมีทหารองครักษ์ไล่ตามติด ๆ จากเงามืดใต้ซุ้มประตู ชายในเสื้อคลุมสีดำเฝ้ามองและยิ้ม โรชฟอร์ สายลับที่อันตรายที่สุดของพระคาร์ดินัลริเชอลิเยอ ต้องการจดหมายฉบับนั้น", "story-1-ending-01": "บนหลังคา โรชฟอร์ฟันดาบหลุดจากมือเรอเน ดาบเรเปียร์ที่พ่อของเรอเนทิ้งไว้ให้ ตอนนี้โรชฟอร์ควบม้าออกจากลานคอกม้าโดยมีดาบเล่มนั้นอยู่ข้างกาย และนิ้วของเรอเนคว้าได้เพียงอากาศ", "story-1-ending-02": "จดหมายถึงพระหัตถ์ของพระราชาอย่างปลอดภัย แต่โรชฟอร์หายไปแล้ว นอกประตูเมือง เรอเนพบแผนที่ที่ตกอยู่ในโคลน เป็นท่าเรือกาเลส์ มีเรือลำหนึ่งวงไว้ด้วยหมึกแดง การไล่ล่าเริ่มขึ้นแล้ว", "story-2-opening-01": "ฝนสาดกระหน่ำท่าเรือกาเลส์ ที่ไหนสักแห่งในหมู่เรือเหล่านี้คือลำที่วงไว้บนแผนที่ของโรชฟอร์ และที่ไหนสักแห่งบนเรือลำนั้นคือดาบเรเปียร์ของเรอเน", "story-2-opening-02": "กรรมกรท่าเรือที่หวาดกลัวยอมพูดในที่สุด ทุกคืน ลังที่ประทับตราดอกลิลลี่หลวงถูกขนขึ้นเรือหุ้มเกราะของการท่าเรือ เป็นดินปืนที่ขโมยมาจากคลังแสงของพระราชาเอง ตรงตามที่จดหมายเตือนไว้ บนสะพานขึ้นเรือ โรชฟอร์กำลังก้าวขึ้นไป", "story-2-ending-01": "เรือหุ้มเกราะลุกไหม้และจมลงใต้ท่าเรือ ดินปืนที่ขโมยมาจมหายไปด้วย แต่เมื่อควันจางลง เรือพายลำหนึ่งหายไป โรชฟอร์หนีไปได้อีกครั้ง", "story-2-ending-02": "ในสำนักงานนายท่า เรอเนพบสมุดบัญชีของโรชฟอร์ ทุกการขนส่งไปจบที่เดียวกัน ใต้ตราประทับสีแดงของโรชฟอร์ คือป้อมปราการลาโรแชล ที่กองทัพของพระราชากำลังล้อมอยู่", "story-3-opening-01": "เสียงปืนใหญ่คำรามไปทั่วบึงแห่งลาโรแชล เรอเนเข้าร่วมกับเพื่อนทหารเสือในสนามเพลาะ คืบคลานเข้าหากำแพงทีละก้าวในโคลน", "story-3-opening-02": "บนป้อมสูง โรชฟอร์รออยู่ เขาชักดาบเรเปียร์ของเรอเนออกมาและใช้มันทำความเคารพ \"มาเอาคืนสิ เจ้าทหารเสือน้อย\"", "story-3-ending-01": "ป้อมแตกแล้ว โรชฟอร์นอนพ่ายแพ้อยู่แทบเท้าเรอเน และเหล่าทหารเสือชูหมวกขึ้นโห่ร้องยินดี", "story-3-ending-02": "ดาบเรเปียร์ของพ่อกลับมาอยู่ข้างกายเขาอีกครั้ง แล้วผู้ส่งสารบนหลังม้าก็นำจดหมายผนึกครั่งสีแดงมาให้ จากพระราชาเอง การผจญภัยของเรอเนเพิ่งจะเริ่มต้นเท่านั้น"});
+  // Menu pages and story unlocks (Nov 2026), same wording as the iOS app.
+  Object.assign(I18N.en, {"storyAbout": "Chase Rochefort from Paris to La Rochelle. Beat each round to unlock the next.", "beginQuest": "Begin the Quest", "newQuest": "New Quest", "chapters": "Chapters", "progressLine": "{n} of 45 boards unlocked", "newQuestTitle": "Start a new quest?", "newQuestWipe": "This clears your story progress and Gambit Medals. You'll start again at 1.1.", "newQuestGo": "Start New Quest", "chooseDifficulty": "Choose your difficulty", "changeLater": "You can change it any time in Settings.", "locked": "Locked", "selectBoard": "Select Board", "selectBoardTag": "Testing only", "privacy": "Privacy policy", "resetStory": "Reset story progress", "resetStoryTitle": "Reset story progress?", "resetStoryBody": "Every board except 1.1 Round I will be locked again, and your Gambit Medals cleared. Endless and Gauntlet bests are kept.", "reset": "Reset", "endlessModes": "Standard or the Gauntlet, at the difficulty you pick here.", "difficulty": "Difficulty", "selectBoardNote": "Testing only: every board is open here. In the app this page appears only in TestFlight builds."});
+  Object.assign(I18N.es, {"storyAbout": "Persigue a Rochefort de París a La Rochelle. Supera cada ronda para desbloquear la siguiente.", "beginQuest": "Comenzar la aventura", "newQuest": "Nueva aventura", "chapters": "Capítulos", "progressLine": "{n} de 45 tableros desbloqueados", "newQuestTitle": "¿Empezar una nueva aventura?", "newQuestWipe": "Se borrarán tu progreso en la historia y tus medallas de gambito. Empezarás de nuevo en el 1.1.", "newQuestGo": "Empezar nueva aventura", "chooseDifficulty": "Elige la dificultad", "changeLater": "Puedes cambiarla cuando quieras en Ajustes.", "locked": "Bloqueado", "selectBoard": "Elegir tablero", "selectBoardTag": "Solo para pruebas", "privacy": "Política de privacidad", "resetStory": "Reiniciar el progreso de la historia", "resetStoryTitle": "¿Reiniciar el progreso de la historia?", "resetStoryBody": "Todos los tableros salvo el 1.1 Ronda I volverán a bloquearse y se borrarán tus medallas de gambito. Se conservan tus récords de Sin fin y Desafío.", "reset": "Reiniciar", "endlessModes": "Estándar o el Desafío, con la dificultad que elijas aquí.", "difficulty": "Dificultad", "selectBoardNote": "Solo para pruebas: aquí todos los tableros están abiertos. En la app, esta página solo aparece en las versiones de TestFlight."});
+  Object.assign(I18N.th, {"storyAbout": "ไล่ตามโรชฟอร์ตจากปารีสไปจนถึงลาโรแชล ชนะแต่ละรอบเพื่อปลดล็อกรอบถัดไป", "beginQuest": "เริ่มการผจญภัย", "newQuest": "การผจญภัยครั้งใหม่", "chapters": "บท", "progressLine": "ปลดล็อกแล้ว {n} จาก 45 กระดาน", "newQuestTitle": "เริ่มการผจญภัยครั้งใหม่หรือไม่", "newQuestWipe": "ความคืบหน้าในเนื้อเรื่องและเหรียญแกมบิตจะถูกล้าง คุณจะเริ่มใหม่ที่ 1.1", "newQuestGo": "เริ่มการผจญภัยครั้งใหม่", "chooseDifficulty": "เลือกระดับความยาก", "changeLater": "เปลี่ยนได้ทุกเมื่อในการตั้งค่า", "locked": "ล็อกอยู่", "selectBoard": "เลือกกระดาน", "selectBoardTag": "สำหรับทดสอบเท่านั้น", "privacy": "นโยบายความเป็นส่วนตัว", "resetStory": "รีเซ็ตความคืบหน้าเนื้อเรื่อง", "resetStoryTitle": "รีเซ็ตความคืบหน้าเนื้อเรื่องหรือไม่", "resetStoryBody": "ทุกกระดานยกเว้น 1.1 รอบที่ 1 จะถูกล็อกอีกครั้ง และเหรียญแกมบิตจะถูกล้าง สถิติสูงสุดของโหมดไม่รู้จบและด่านทดสอบยังคงอยู่", "reset": "รีเซ็ต", "endlessModes": "แบบมาตรฐานหรือด่านทดสอบ ตามระดับความยากที่คุณเลือกที่นี่", "difficulty": "ระดับความยาก", "selectBoardNote": "สำหรับทดสอบเท่านั้น: ทุกกระดานเปิดอยู่ที่นี่ ในแอป หน้านี้จะแสดงเฉพาะในเวอร์ชัน TestFlight"});
   // Story passages for Round I briefings (synced with iOS, 27 Nov 2026).
   Object.assign(I18N.en, {"intro_s12": "René crashes back through the tavern. The guards throw the tables over to bar his way, and he'll have to break through every one.", "intro_s13": "The only way out is down. In the wine cellar the guards have walled off the passage, and the stairs behind René fill with boots.", "intro_s14": "René reaches the city gate just as the portcullis starts to fall. One cannon shot at a time, he has to keep it open long enough to slip through.", "intro_s15": "On the rooftops, Rochefort is waiting with his blade drawn. Strike where his red pennant flies, and watch for the smoke he throws to blind you.", "intro_s22": "The dockhand points René to a warehouse stacked with crates of stolen powder. Every crate he smashes is one less barrel for Rochefort's buyers.", "intro_s23": "The ironclad cannot sail until the tide comes in. While the water is low, René works his way along the quay toward her.", "intro_s24": "René slips aboard and climbs into the rigging, swinging from rope to rope. He only has to hold on until the crew gives up the search.", "intro_s25": "Rochefort has seen him. The ironclad's harpoons chain the deck, and only great blows will sink her before she reaches open sea.", "intro_s32": "The enemy battery answers with fire. Flames leap from gun to gun, and René must keep clearing the line before the whole position burns.", "intro_s33": "Powder and shot roll into the fortress along the supply lines. Cut them off quickly, before the next cart gets through.", "intro_s34": "The King's fleet waits offshore for a signal. Light every beacon on the towers to call them in.", "intro_s35": "The final assault. Somewhere above the walls, Rochefort holds the bastion and René's family rapier. This time he will not escape."});
   Object.assign(I18N.es, {"intro_s12": "René vuelve a cruzar la taberna a toda prisa. Los guardias vuelcan las mesas para cerrarle el paso, y tendrá que romperlas todas.", "intro_s13": "La única salida está abajo. En la bodega, los guardias han tapiado el pasillo, y la escalera a espaldas de René se llena de botas.", "intro_s14": "René llega a la puerta de la ciudad justo cuando empieza a caer el rastrillo. Disparo a disparo, debe mantenerlo abierto el tiempo suficiente para escapar.", "intro_s15": "En los tejados, Rochefort espera con la espada desenvainada. Ataca donde ondea su banderín rojo y cuidado con el humo que lanza para cegarte.", "intro_s22": "El estibador señala a René un almacén repleto de cajas de pólvora robada. Cada caja que destroza es un barril menos para los compradores de Rochefort.", "intro_s23": "El acorazado no puede zarpar hasta que suba la marea. Mientras el agua está baja, René avanza por el muelle hacia él.", "intro_s24": "René sube a bordo a escondidas y trepa por el aparejo, balanceándose de cuerda en cuerda. Solo tiene que aguantar hasta que la tripulación deje de buscarlo.", "intro_s25": "Rochefort lo ha visto. Los arpones del acorazado encadenan la cubierta, y solo golpes enormes lo hundirán antes de que llegue a mar abierto.", "intro_s32": "La batería enemiga responde con fuego. Las llamas saltan de cañón en cañón, y René debe seguir despejando la línea antes de que arda toda la posición.", "intro_s33": "La pólvora y la munición entran en la fortaleza por las líneas de suministro. Córtalas deprisa, antes de que pase la siguiente carreta.", "intro_s34": "La flota del Rey espera mar adentro una señal. Enciende todas las balizas de las torres para llamarla.", "intro_s35": "El asalto final. En algún lugar sobre las murallas, Rochefort defiende el bastión con el estoque de la familia de René. Esta vez no escapará."});
@@ -2150,6 +2224,8 @@ body {
     store.set("rr-difficulty", d);
     document.querySelectorAll("[data-diff]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.diff === d)));
     $("diffNote").textContent = t("diffNote_" + d);
+    $("diffNote2").textContent = t("diffNote_" + d);
+    if ($("storyDiffLine")) $("storyDiffLine").textContent = t("storyDifficulty") + ": " + t("diff_" + d);
   }
   document.querySelectorAll("[data-diff]").forEach((b) => b.addEventListener("click", () => setDifficulty(b.dataset.diff)));
   // Speed levels earned by clearing rows in a story stage, by difficulty.
@@ -2832,6 +2908,10 @@ body {
   function newGame(modeId, carry) {
     setScene(modeId);
     lastMode = modeId;
+    // The controls line under the board shows for a player's first three games, and not at all with hints off.
+    const played = parseInt(store.get("rr-games-played") || "0", 10) || 0;
+    $("stripText").style.visibility = hintsOn && played < 3 ? "" : "hidden";
+    store.set("rr-games-played", String(played + 1));
     // The Gauntlet edits its own copy of the mode as hazards come and go.
     const mode = MODES[modeId].gauntlet ? Object.assign({}, MODES[modeId]) : MODES[modeId];
     G = {
@@ -3470,6 +3550,7 @@ body {
       if (G.score > prev) store.set(key, String(G.score));
       best = Math.max(prev, G.score);
     }
+    if (won && G.mode.base && !G.testStart) recordStoryWin(G.modeId);
     lastEnd = { won, best };
     lastEnd.rank = lbRecord(won);
     renderEnd();
@@ -4814,8 +4895,85 @@ body {
     }
     e.stopImmediatePropagation();
   }, true);
-  function hideAll() { $("brief").hidden = true; $("scoring").hidden = true; briefDone = null; $("fb").hidden = true; $("story").hidden = true; storyQ = null; $("menu").hidden = true; $("pause").hidden = true; $("end").hidden = true; $("boards").hidden = true; }
-  function showMenu() { if (G) { G.paused = true; G.state = "over"; } hideAll(); $("menu").hidden = false; setMenuScene(); updateBest(); }
+  function hideAll() { $("questConfirm").hidden = true; $("questDiff").hidden = true; $("brief").hidden = true; $("scoring").hidden = true; briefDone = null; $("fb").hidden = true; $("story").hidden = true; storyQ = null; $("menu").hidden = true; $("pause").hidden = true; $("end").hidden = true; $("boards").hidden = true; }
+  function showMenu() { if (G) { G.paused = true; G.state = "over"; } hideAll(); $("menu").hidden = false; setMenuScene(); updateBest(); showPage(menuPage); }
+
+  // ---------- menu pages and story unlocks (Ali, Nov 2026) ----------
+  // Beating a round opens the next round; a stage's last round opens Round I of the next stage. Progress is the
+  // furthest board unlocked in campaign order (the order of the round buttons on the Chapters page).
+  const ORDER = Array.from(document.querySelectorAll("#boardList .roundbtn")).map((b) => b.dataset.mode);
+  let menuPage = "home", boardsAll = false;
+  const furthest = () => Math.min(ORDER.length - 1, Math.max(0, parseInt(store.get("rr-story-furthest") || "0", 10) || 0));
+  const isUnlocked = (id) => { const i = ORDER.indexOf(id); return i < 0 || i <= furthest(); };
+  function storyMedals() { try { return JSON.parse(store.get("rr-medals") || "[]"); } catch (e) { return []; } }
+  const hasProgress = () => furthest() > 0 || storyMedals().length > 0;
+  function recordStoryWin(id) {
+    const nx = [].concat(MODES[id].next || []);
+    let f = furthest();
+    for (const n of nx) { const i = ORDER.indexOf(n); if (i > f) f = i; }
+    if (f !== furthest()) store.set("rr-story-furthest", String(f));
+  }
+  function clearStory() { store.set("rr-story-furthest", "0"); store.set("rr-medals", "[]"); updateMedals(); }
+  function showPage(pg) {
+    menuPage = pg;
+    const real = pg === "allboards" ? "chapters" : pg;
+    if (pg === "chapters" || pg === "allboards") boardsAll = pg === "allboards";
+    document.querySelectorAll("#menu .mpage").forEach((c) => { c.hidden = c.dataset.page !== real; });
+    if (real === "chapters") renderBoards();
+    if (real === "story") renderStoryMenu();
+    const card = document.querySelector('#menu .mpage[data-page="' + real + '"]');
+    if (card) card.scrollTop = 0;
+  }
+  function renderStoryMenu() {
+    const f = furthest();
+    $("progressLine").textContent = t("progressLine", { n: f + 1 });
+    $("storyContLabel").textContent = hasProgress() ? t("continue") : t("beginQuest");
+    $("storyContNext").textContent = modeName(ORDER[f]);
+  }
+  function renderBoards() {
+    $("boardsTitle").textContent = boardsAll ? t("selectBoard") : t("chapters");
+    $("boardsBack").dataset.goto = boardsAll ? "home" : "story";
+    $("allBoardsNote").hidden = !boardsAll;
+    document.querySelectorAll("#boardList .roundbtn").forEach((b) => {
+      const open = boardsAll || isUnlocked(b.dataset.mode);
+      b.disabled = !open;
+      b.classList.toggle("locked", !open);
+      b.classList.toggle("current", !boardsAll && b.dataset.mode === ORDER[furthest()]);
+    });
+    document.querySelectorAll("#boardList .modebtn").forEach((b) => {
+      const open = boardsAll || isUnlocked(b.dataset.mode);
+      b.disabled = !open;
+      b.classList.toggle("locked", !open);
+    });
+  }
+  document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => showPage(b.dataset.goto)));
+  $("storyContinue").addEventListener("click", () => newGame(ORDER[furthest()]));
+  function questConfirm(title, body, go, action) {
+    $("qcTitle").textContent = title; $("qcBody").textContent = body; $("qcGo").textContent = go;
+    $("questConfirm").hidden = false;
+    $("qcGo").onclick = () => { $("questConfirm").hidden = true; action(); };
+  }
+  $("qcCancel").addEventListener("click", () => { $("questConfirm").hidden = true; });
+  function pickQuestDifficulty() {
+    const list = $("qdList");
+    list.innerHTML = "";
+    for (const d of DIFFS) {
+      const b = document.createElement("button");
+      b.className = "btn qdbtn" + (d === difficulty ? " primary" : "");
+      const n = document.createElement("b"); n.textContent = t("diff_" + d);
+      const s = document.createElement("small"); s.textContent = t("diffNote_" + d);
+      b.append(n, s);
+      b.addEventListener("click", () => { $("questDiff").hidden = true; clearStory(); storySeen.clear(); setDifficulty(d); newGame(ORDER[0]); });
+      list.appendChild(b);
+    }
+    $("questDiff").hidden = false;
+  }
+  $("qdCancel").addEventListener("click", () => { $("questDiff").hidden = true; });
+  $("newQuestBtn").addEventListener("click", () => {
+    if (hasProgress()) questConfirm(t("newQuestTitle"), t("newQuestWipe"), t("newQuestGo"), pickQuestDifficulty);
+    else pickQuestDifficulty();
+  });
+  $("resetStoryBtn").addEventListener("click", () => questConfirm(t("resetStoryTitle"), t("resetStoryBody"), t("reset"), () => { clearStory(); renderStoryMenu(); }));
   function updateBest() {
     const b = parseInt(store.get(bestKey()) || "0", 10) || 0;
     $("bestLine").textContent = t("bestLine", { state: endlessBlasts() ? t("on") : t("off") }) + (b ? t("bestPart", { n: fmt(b) }) : "");
@@ -4852,6 +5010,9 @@ body {
     document.querySelectorAll(".slot").forEach((el) => { el.dataset.next = t("next"); });
     if (VARIANT) $("menuNote").textContent = t("vlabel_" + VARIANT.id) + ". " + t("vnote_" + VARIANT.id);
     $("diffNote").textContent = t("diffNote_" + difficulty);
+    $("diffNote2").textContent = t("diffNote_" + difficulty);
+    $("storyDiffLine").textContent = t("storyDifficulty") + ": " + t("diff_" + difficulty);
+    renderStoryMenu();
     syncToggles();
     updateBest();
     updateMedals();
