@@ -147,15 +147,14 @@ body {
 }
 #board { display: block; border-radius: 2px; }
 .swingbtn {
-  position: absolute; top: 50%; margin-top: -19px; width: 38px; height: 38px; border-radius: 50%;
+  position: absolute; top: 9%; width: 44px; height: 44px; border-radius: 50%; pointer-events: none;
   border: 2px solid var(--brass); background: rgba(30, 18, 10, 0.82); color: var(--brass);
   font-size: 18px; line-height: 1; cursor: pointer; z-index: 3; opacity: 0.35; transition: opacity 0.15s, transform 0.15s;
 }
 .swingbtn.ok { opacity: 1; box-shadow: 0 0 0 3px rgba(243, 211, 111, 0.3); }
 .swingbtn:active { transform: scale(0.92); }
-#swingL { left: 2px; }
-#swingR { right: 2px; }
-#strip.swinging { padding: 0 44px; box-sizing: border-box; }
+#swingL { left: 8px; }
+#swingR { right: 8px; }
 #boardWrap.glass {
   background: transparent;
   box-shadow: inset 0 0 0 5px rgba(58, 34, 22, 0.92), inset 0 0 0 6px #7a5232, 0 0 0 1px #160c08;
@@ -513,9 +512,12 @@ body {
       <div id="boardWrap">
         <canvas id="board" aria-label="Game board" data-i18n-aria="board"></canvas>
         <div id="popup"><div class="big" id="popBig"></div><div class="small" id="popSmall"></div></div>
+        <!-- Swing buttons at the top of the board, beside the swing zone. They don't take pointer events: a tap on
+             one swings (see endGesture) and a drag that starts on one still moves the piece. -->
+        <button class="swingbtn" id="swingL" hidden tabindex="-1" aria-label="Swing left" data-i18n-aria="sw_left">&#9664;</button>
+        <button class="swingbtn" id="swingR" hidden tabindex="-1" aria-label="Swing right" data-i18n-aria="sw_right">&#9654;</button>
       </div>
-      <!-- Swing buttons sit at the ends of the strip: on the board's top corners they swallowed drags that began where new pieces appear. -->
-      <div id="strip"><button class="swingbtn" id="swingL" hidden aria-label="Swing left" data-i18n-aria="sw_left">&#9664;</button><span id="stripText" data-i18n="strip">Drag here to move · flick down to drop</span><span id="hint" class="hint" data-tip="Tip" hidden></span><button class="swingbtn" id="swingR" hidden aria-label="Swing right" data-i18n-aria="sw_right">&#9654;</button></div>
+      <div id="strip"><span id="stripText" data-i18n="strip">Drag here to move · flick down to drop</span><span id="hint" class="hint" data-tip="Tip" hidden></span></div>
     </div>
   </main>
 
@@ -798,7 +800,7 @@ body {
     <dl class="help">
       <dt data-i18n="help_cannon">Cannon</dt><dd data-i18n="help_cannon_d">When the gauge is full, tap it to fire a cannonball into the top 4 cells of 3 columns</dd>
       <dt data-i18n="help_kegs">Kegs</dt><dd data-i18n="help_kegs_d">Point a musket's muzzle straight at a powder keg to blow a 3×3 hole</dd>
-      <dt data-i18n="help_swing">Swing</dt><dd data-i18n="help_swing_d">On rope and harpoon boards, while a piece is in the top 8 rows, tap ◀ ▶ under the board or flick up on the left or right third to swing it across</dd>
+      <dt data-i18n="help_swing">Swing</dt><dd data-i18n="help_swing_d">On rope and harpoon boards, while a piece is in the top 8 rows, tap ◀ ▶ at the top of the board or flick up on the left or right third to swing it across</dd>
       <dt data-i18n="help_gambit">Gambits</dt><dd data-i18n="help_gambit_d">Each boss phase has an optional challenge; win it for a Gambit Medal</dd>
       <dt data-i18n="help_broadside">Broadside</dt><dd data-i18n="help_broadside_d">Fire the Cannon 3 times to earn one. Tap it, then tap FIRE! as the side cannon passes the rows you want gone</dd>
     </dl>
@@ -930,7 +932,7 @@ body {
       hint_hz_wind: "A banner warns of each gust. The wind pushes the falling piece sideways; drag against it.",
       hint_hz_crates: "Crates break when their row clears, or when you hard-drop a piece straight onto them (+100 each).",
       hint_hz_tide: "Rows cleared while fully under the tide score double and charge the Cannon faster.",
-      hint_hz_ropes: "Ropes split the board into three sections, and a piece can't be dragged across a rope. While a piece is in the swing zone (the top 8 rows), tap ◀ or ▶ under the board (or flick up on the left or right third, or press Q / E) to swing it into the next section.",
+      hint_hz_ropes: "Ropes split the board into three sections, and a piece can't be dragged across a rope. While a piece is in the swing zone (the top 8 rows), tap ◀ or ▶ at the top of the board (or flick up on the left or right third, or press Q / E) to swing it into the next section.",
       hint_hz_harpoon: "Harpoons chain columns: nothing can enter them, but their empty squares count as filled. A Crowned Row or a cannonball breaks chains.",
       hint_hz_earth: "Earthworks fill the sides. Clear their rows to open up the trench.",
       hint_hz_fire: "A piece that lands on a target catches fire and spreads to a neighbour. Clear burning rows; 20 burning squares and you lose.",
@@ -951,7 +953,7 @@ body {
       mortarAim: "Mortar!", mortarAimSub: "Strikes the marked area in 3 pieces", mortarHit: "Mortar strike!", mortarCrack: "Squares cracked",
       beaconLit: "Beacon lit!", beaconSub: "{a} of {b}",
       lostGate: "{mode} lost. The portcullis came down on the stack.", lostFire: "{mode} lost. The fire spread out of control.",
-      help_swing: "Swing", help_swing_d: "On rope and harpoon boards, while a piece is in the top 8 rows, tap ◀ ▶ under the board or flick up on the left or right third to swing it across",
+      help_swing: "Swing", help_swing_d: "On rope and harpoon boards, while a piece is in the top 8 rows, tap ◀ ▶ at the top of the board or flick up on the left or right third to swing it across",
       p13: "Cursed Fragment",
       fbOpen: "Feedback",
       sendFeedback: "Send feedback",
@@ -1105,7 +1107,7 @@ body {
       hint_hz_wind: "Un aviso anuncia cada ráfaga. El viento empuja la pieza hacia un lado; arrástrala en contra.",
       hint_hz_crates: "Las cajas se rompen al completar su fila o al soltar una pieza de golpe justo encima (+100 cada una).",
       hint_hz_tide: "Las filas completadas mientras están bajo la marea puntúan el doble y cargan antes el Cañón.",
-      hint_hz_ropes: "Las cuerdas dividen el tablero en tres secciones y una pieza no se puede arrastrar a través de una cuerda. Mientras la pieza esté en la zona de balanceo (las 8 filas de arriba), toca ◀ o ▶ bajo el tablero (o desliza hacia arriba en el tercio izquierdo o derecho, o pulsa Q / E) para balancearla a la sección de al lado.",
+      hint_hz_ropes: "Las cuerdas dividen el tablero en tres secciones y una pieza no se puede arrastrar a través de una cuerda. Mientras la pieza esté en la zona de balanceo (las 8 filas de arriba), toca ◀ o ▶ arriba del tablero (o desliza hacia arriba en el tercio izquierdo o derecho, o pulsa Q / E) para balancearla a la sección de al lado.",
       hint_hz_harpoon: "Los arpones encadenan columnas: nada puede entrar, pero sus casillas vacías cuentan como llenas. Una Fila coronada o un cañonazo rompen las cadenas.",
       hint_hz_earth: "Los terraplenes llenan los lados. Completa sus filas para abrir la trinchera.",
       hint_hz_fire: "Una pieza que cae sobre una diana se incendia y prende a una vecina. Completa las filas en llamas; con 20 casillas ardiendo pierdes.",
@@ -1126,7 +1128,7 @@ body {
       mortarAim: "¡Mortero!", mortarAimSub: "Impacta en la zona marcada dentro de 3 piezas", mortarHit: "¡Impacto de mortero!", mortarCrack: "Casillas agrietadas",
       beaconLit: "¡Faro encendido!", beaconSub: "{a} de {b}",
       lostGate: "{mode}: perdido. El rastrillo cayó sobre la pila.", lostFire: "{mode}: perdido. El fuego se descontroló.",
-      help_swing: "Balanceo", help_swing_d: "En los tableros con cuerdas o arpones, mientras la pieza esté en las 8 filas de arriba, toca ◀ ▶ bajo el tablero o desliza hacia arriba en el tercio izquierdo o derecho para pasarla al otro lado",
+      help_swing: "Balanceo", help_swing_d: "En los tableros con cuerdas o arpones, mientras la pieza esté en las 8 filas de arriba, toca ◀ ▶ arriba del tablero o desliza hacia arriba en el tercio izquierdo o derecho para pasarla al otro lado",
       p13: "Fragmento maldito",
       fbOpen: "Comentarios",
       sendFeedback: "Enviar comentarios",
@@ -1280,7 +1282,7 @@ body {
       hint_hz_wind: "จะมีป้ายเตือนก่อนลมกระโชกทุกครั้ง ลมจะผลักชิ้นที่กำลังตกไปด้านข้าง ให้ลากต้านไว้",
       hint_hz_crates: "ลังจะแตกเมื่อเคลียร์แถวของมัน หรือเมื่อปล่อยชิ้นลงทับตรงๆ (+100 ต่อใบ)",
       hint_hz_tide: "แถวที่เคลียร์ขณะจมใต้น้ำทั้งแถวได้คะแนนสองเท่าและเติมปืนใหญ่เร็วขึ้น",
-      hint_hz_ropes: "เชือกแบ่งกระดานออกเป็นสามช่อง และลากชิ้นข้ามเชือกไม่ได้ ขณะชิ้นอยู่ในโซนเหวี่ยง (8 แถวบนสุด) แตะ ◀ หรือ ▶ ใต้กระดาน (หรือปัดขึ้นที่ส่วนซ้ายหรือขวา หรือกด Q / E) เพื่อเหวี่ยงไปยังช่องข้างๆ",
+      hint_hz_ropes: "เชือกแบ่งกระดานออกเป็นสามช่อง และลากชิ้นข้ามเชือกไม่ได้ ขณะชิ้นอยู่ในโซนเหวี่ยง (8 แถวบนสุด) แตะ ◀ หรือ ▶ ที่ด้านบนของกระดาน (หรือปัดขึ้นที่ส่วนซ้ายหรือขวา หรือกด Q / E) เพื่อเหวี่ยงไปยังช่องข้างๆ",
       hint_hz_harpoon: "ฉมวกล่ามคอลัมน์ด้วยโซ่ ชิ้นใดก็เข้าไปไม่ได้ แต่ช่องว่างในคอลัมน์นั้นนับว่าเต็ม แถวมงกุฎหรือลูกปืนใหญ่ทำลายโซ่ได้",
       hint_hz_earth: "คันดินเต็มสองข้างกระดาน เคลียร์แถวของมันเพื่อเปิดสนามเพลาะ",
       hint_hz_fire: "ชิ้นที่ตกลงบนเป้าจะติดไฟและลามไปยังชิ้นข้างเคียง เคลียร์แถวที่ไหม้ ถ้าไฟไหม้ถึง 20 ช่องคุณแพ้",
@@ -1301,7 +1303,7 @@ body {
       mortarAim: "ปืนครก!", mortarAimSub: "จะตกในพื้นที่ที่ทำเครื่องหมายในอีก 3 ชิ้น", mortarHit: "ปืนครกถล่ม!", mortarCrack: "ช่องร้าวแล้ว",
       beaconLit: "จุดไฟหอแล้ว!", beaconSub: "{a} จาก {b}",
       lostGate: "แพ้ {mode} ประตูเหล็กลงมาถึงกองชิ้นส่วน", lostFire: "แพ้ {mode} ไฟลุกลามจนควบคุมไม่ได้",
-      help_swing: "เหวี่ยง", help_swing_d: "บนกระดานที่มีเชือกหรือฉมวก ขณะชิ้นอยู่ใน 8 แถวบนสุด แตะ ◀ ▶ ใต้กระดาน หรือปัดขึ้นที่ส่วนซ้ายหรือขวาเพื่อเหวี่ยงข้ามไป",
+      help_swing: "เหวี่ยง", help_swing_d: "บนกระดานที่มีเชือกหรือฉมวก ขณะชิ้นอยู่ใน 8 แถวบนสุด แตะ ◀ ▶ ที่ด้านบนของกระดาน หรือปัดขึ้นที่ส่วนซ้ายหรือขวาเพื่อเหวี่ยงข้ามไป",
       p13: "เศษต้องสาป",
       fbOpen: "ความคิดเห็น",
       sendFeedback: "ส่งความคิดเห็น",
@@ -4650,7 +4652,7 @@ body {
       if (b.hidden === on) b.hidden = !on;
       if (on) b.classList.toggle("ok", swingTarget(dir) !== null);
     }
-    $("strip").classList.toggle("swinging", on);
+
   }
   function updateHUD() {
     updateSwing();
@@ -4785,6 +4787,12 @@ body {
     const g = gest; gest = null;
     const now = performance.now(), dx = e.clientX - g.x0, dy = e.clientY - g.y0;
     if (!g.axis && Math.hypot(dx, dy) < 12 && now - g.t0 < 350) {
+      // A tap on a swing button swings (the buttons let pointer events through so drags starting on them still work).
+      for (const [id, dir] of [["swingL", -1], ["swingR", 1]]) {
+        const b = $(id); if (b.hidden) continue;
+        const r = b.getBoundingClientRect(), pad = 6;
+        if (e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad) { swing(dir); return; }
+      }
       // A tap that began on a piece which has since locked was meant for that piece, not the next one.
       if (g.inst != null && (!G.piece || G.piece.inst !== g.inst)) return;
       const r = zone.getBoundingClientRect();
