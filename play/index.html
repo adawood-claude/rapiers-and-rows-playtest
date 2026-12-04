@@ -814,7 +814,6 @@ body {
     <h2 id="endTitle">Overrun</h2>
     <p id="endSub"></p>
     <dl class="stats" id="endStats"></dl>
-    <p class="note" data-i18n="endNote">Playtest check: at speed 1, a typical player should need about 6 locks or fewer per row cleared. The best possible is about 4.</p>
     <div class="hs" id="hsBox" hidden>
       <p class="hsline" id="hsLine"></p>
       <div class="hsrow"><input id="hsName" maxlength="14" autocomplete="nickname" aria-label="Your name" data-i18n-aria="yourName"><button class="btn" id="hsSave" data-i18n="save">Save</button></div>
@@ -939,10 +938,10 @@ body {
       hint_hz_conveyor: "The bottom row is a conveyor: it shifts one column after every piece.",
       hint_hz_beacons: "Beacons float on the board. Clear a beacon's row to light it.",
       hint_hz_boss: "Clears of 2+ rows wound Rochefort. A single-row clear lets him parry with cursed fragments. Watch the mortar's target.", hint_slow: "Slower is better here: let each piece fall on its own, pick the best Armory piece and plan before you move.",
-      goalGate: "Gate hits · {a} of {b}", goalPennant: "Pennant strikes · {a} of {b}", goalCrates: "Crates broken · {a} of {b}",
+      goalGate: "Gate hits · {a} of {b}", goalPennant: "Pennant strikes · {a} of {b}", penAppears: "Rochefort shows his colours!", penAppearsSub: "Strike the red pennant", goalPennantSoon: "Rochefort hides · pennant in {n}", bf_pennantLate: "No pennant at first: Rochefort shows it after {n} pieces. Hold off the portcullis until then.", goalCrates: "Crates broken · {a} of {b}",
       goalSurvive: "Survive · {t} left", goalBig: "Clears of 4+ rows · {a} of {b}", goalEarth: "Earthwork rows cleared · {a} of {b}",
       goalRows: "Rows · {a} of {b}", goalMulti: "Clears of 2+ rows · {a} of {b}", goalBeacons: "Beacons lit · {a} of {b}",
-      goalBoss: "Rochefort · {hp} of {max} health", fireCount: " · burning {n}/20",
+      goalBoss: "Rochefort · {hp} of {max} health", fireCount: " · burning {n}/{max}",
       gateLowers: "The portcullis drops!", gateLowersSub: "One row lower", gateHit: "Gate hit!", gateHitSub: "Raised 3 rows · hit {a} of {b}", gateRaised: "Raised 3 rows",
       smoke: "Smoke!", smokeSub: "The next 2 pieces are hidden", smokeName: "Smoke",
       touche: "Touché!", toucheSub: "Strike {a} of {b}", gustWarn: "Gust {a} in {s}s", gust: "Gust {a}",
@@ -1114,10 +1113,10 @@ body {
       hint_hz_conveyor: "La fila inferior es una cinta: se desplaza una columna después de cada pieza.",
       hint_hz_beacons: "Los faros flotan en el tablero. Completa la fila de un faro para encenderlo.",
       hint_hz_boss: "Los despejes de 2+ filas hieren a Rochefort. Con una sola fila, él para el golpe y lanza fragmentos malditos. Vigila la diana del mortero.", hint_slow: "Aquí, más despacio es mejor: deja caer cada pieza sola, elige la mejor de la Armería y planea antes de moverla.",
-      goalGate: "Impactos en el rastrillo · {a} de {b}", goalPennant: "Golpes bajo el banderín · {a} de {b}", goalCrates: "Cajas rotas · {a} de {b}",
+      goalGate: "Impactos en el rastrillo · {a} de {b}", goalPennant: "Golpes bajo el banderín · {a} de {b}", penAppears: "¡Rochefort muestra sus colores!", penAppearsSub: "Golpea el banderín rojo", goalPennantSoon: "Rochefort se oculta · banderín en {n}", bf_pennantLate: "Al principio no hay banderín: Rochefort lo muestra tras {n} piezas. Resiste al rastrillo hasta entonces.", goalCrates: "Cajas rotas · {a} de {b}",
       goalSurvive: "Sobrevive · quedan {t}", goalBig: "Despejes de 4+ filas · {a} de {b}", goalEarth: "Filas de terraplén despejadas · {a} de {b}",
       goalRows: "Filas · {a} de {b}", goalMulti: "Despejes de 2+ filas · {a} de {b}", goalBeacons: "Faros encendidos · {a} de {b}",
-      goalBoss: "Rochefort · {hp} de {max} de salud", fireCount: " · ardiendo {n}/20",
+      goalBoss: "Rochefort · {hp} de {max} de salud", fireCount: " · ardiendo {n}/{max}",
       gateLowers: "¡Baja el rastrillo!", gateLowersSub: "Una fila más abajo", gateHit: "¡Impacto en el rastrillo!", gateHitSub: "Sube 3 filas · impacto {a} de {b}", gateRaised: "Sube 3 filas",
       smoke: "¡Humo!", smokeSub: "Las 2 piezas siguientes están ocultas", smokeName: "Humo",
       touche: "¡Touché!", toucheSub: "Golpe {a} de {b}", gustWarn: "Ráfaga {a} en {s} s", gust: "Ráfaga {a}",
@@ -1289,10 +1288,10 @@ body {
       hint_hz_conveyor: "แถวล่างสุดเป็นสายพาน เลื่อนไปหนึ่งคอลัมน์หลังวางทุกชิ้น",
       hint_hz_beacons: "หอสัญญาณลอยอยู่บนกระดาน เคลียร์แถวของหอเพื่อจุดไฟ",
       hint_hz_boss: "การเคลียร์ 2 แถวขึ้นไปทำให้โรชฟอร์บาดเจ็บ ถ้าเคลียร์แถวเดียวเขาจะปัดป้องและขว้างเศษต้องสาปลงมา ระวังเป้าของปืนครก", hint_slow: "ด่านนี้ยิ่งช้ายิ่งดี ปล่อยให้ชิ้นตกเอง เลือกชิ้นที่ดีที่สุดในคลังอาวุธ และวางแผนก่อนขยับ",
-      goalGate: "ยิงโดนประตู · {a} จาก {b}", goalPennant: "โจมตีใต้ธง · {a} จาก {b}", goalCrates: "ลังที่แตก · {a} จาก {b}",
+      goalGate: "ยิงโดนประตู · {a} จาก {b}", goalPennant: "โจมตีใต้ธง · {a} จาก {b}", penAppears: "โรชฟอร์ชูธงแล้ว!", penAppearsSub: "โจมตีธงแดง", goalPennantSoon: "โรชฟอร์ซ่อนตัว · ธงมาใน {n}", bf_pennantLate: "ตอนแรกยังไม่มีธง: โรชฟอร์จะชูธงหลังจาก {n} ชิ้น ต้านประตูเหล็กไว้จนถึงตอนนั้น", goalCrates: "ลังที่แตก · {a} จาก {b}",
       goalSurvive: "อยู่รอด · เหลือ {t}", goalBig: "เคลียร์ 4 แถวขึ้นไป · {a} จาก {b}", goalEarth: "แถวคันดินที่เคลียร์ · {a} จาก {b}",
       goalRows: "แถว · {a} จาก {b}", goalMulti: "เคลียร์ 2 แถวขึ้นไป · {a} จาก {b}", goalBeacons: "หอที่จุดไฟแล้ว · {a} จาก {b}",
-      goalBoss: "โรชฟอร์ · พลังชีวิต {hp} จาก {max}", fireCount: " · กำลังไหม้ {n}/20",
+      goalBoss: "โรชฟอร์ · พลังชีวิต {hp} จาก {max}", fireCount: " · กำลังไหม้ {n}/{max}",
       gateLowers: "ประตูเหล็กเลื่อนลง!", gateLowersSub: "ต่ำลงหนึ่งแถว", gateHit: "ยิงโดนประตู!", gateHitSub: "ยกขึ้น 3 แถว · ครั้งที่ {a} จาก {b}", gateRaised: "ยกขึ้น 3 แถว",
       smoke: "ควัน!", smokeSub: "ซ่อน 2 ชิ้นถัดไป", smokeName: "ควัน",
       touche: "ถูกเป้า!", toucheSub: "ครั้งที่ {a} จาก {b}", gustWarn: "ลมกระโชก {a} ใน {s} วิ", gust: "ลมกระโชก {a}",
@@ -1447,7 +1446,7 @@ body {
     s14r3: { base: "s14", round: 3, next: "s15", speed: 4, gate: 8, walls: [0, 1, 13, 14], goal: { type: "gatehits", value: 4 }, blasts: false },
     s15: { title: "1.5 Boss: Rochefort's Duel", base: "s15", round: 1, next: "s15r2", speed: 3, pennant: { w: 2, every: 8, smoke: 6 }, goal: { type: "pennant", value: 3 }, blasts: true },
     s15r2: { base: "s15", round: 2, next: "s15r3", speed: 4, pennant: { w: 2, every: 6, smoke: 5 }, goal: { type: "pennant", value: 3 }, blasts: true },
-    s15r3: { base: "s15", round: 3, next: "s21", speed: 5, gate: 10, pennant: { w: 3, every: 8, smoke: 4 }, goal: { type: "pennant", value: 1 }, blasts: true },
+    s15r3: { base: "s15", round: 3, next: "s21", speed: 5, gate: 14, pennant: { w: 3, every: 8, smoke: 4, appear: 25 }, goal: { type: "pennant", value: 1 }, blasts: true },
     s21: { title: "2.1 Slippery Piers", base: "s21", round: 1, next: "s21r2", speed: 4, wind: { warn: 2, dur: 3 }, goal: { type: "honor", value: 12000 }, blasts: false },
     s21r2: { base: "s21", round: 2, next: "s21r3", speed: 5, wind: { warn: 1.5, dur: 4 }, goal: { type: "honor", value: 15000 }, blasts: false },
     s21r3: { base: "s21", round: 3, next: "s22", speed: 6, wind: { warn: 2, dur: 3 }, tables: [[1, 0], [6, 0], [11, 0], [3, 2], [9, 2]], goal: { type: "honor", value: 18000 }, blasts: false },
@@ -2359,7 +2358,7 @@ body {
     if (mode.beacons) mode.beacons.forEach(([x, y], i) => { G.grid[y][x] = { t: "beacon", id: i + 1 }; });
     G.beaconsTotal = mode.beacons ? mode.beacons.length : 0; G.lit = 0;
     G.pen = null;
-    if (mode.pennant) { const c = penPick(null); G.pen = { col: c, w: mode.pennant.w || 1, next: penPick(c), left: mode.pennant.every, smokeLeft: mode.pennant.smoke, hits: 0 }; }
+    if (mode.pennant && !mode.pennant.appear) { const c = penPick(null); G.pen = { col: c, w: mode.pennant.w || 1, next: penPick(c), left: mode.pennant.every, smokeLeft: mode.pennant.smoke, hits: 0 }; }
     G.smokeN = 0;
     G.wind = mode.wind ? { phase: "calm", t: 5 + Math.random() * 3, dir: 1, acc: 0 } : null;
     G.chains = new Set(); G.harpLeft = mode.harpoon || 0; G.harpAim = null;
@@ -2489,7 +2488,11 @@ body {
       }
       if (G.gate && stackTop() >= gateY() - 1) { G.lostReason = "gate"; gameOver(false); return true; }
     }
-    if (M.pennant) {
+    if (M.pennant && !G.pen && M.pennant.appear && G.locks >= M.pennant.appear) {
+      // Round III: Rochefort shows his pennant only after the portcullis has had time to close in.
+      const c = penPick(null); G.pen = { col: c, w: M.pennant.w || 1, next: penPick(c), left: M.pennant.every, smokeLeft: M.pennant.smoke, hits: 0 };
+      popup(t("penAppears"), t("penAppearsSub")); sfx("D05", { rate: 1.2 }); FX.shake = Math.max(FX.shake, 0.2);
+    } else if (M.pennant && G.pen) {
       if (penProgress() === 0) G.pen.left--;
       if (G.pen.left <= 0) { G.pen.col = G.pen.next; G.pen.next = penPick(G.pen.col); G.pen.left = M.pennant.every; }
       if (--G.pen.smokeLeft <= 0) { G.pen.smokeLeft = M.pennant.smoke; G.smokeN = 2; G.smokes++; popup(t("smoke"), t("smokeSub")); sfx("D05", { rate: 0.8 }); }
@@ -2665,7 +2668,8 @@ body {
     const mk = (key, v, frac) => { const s = t(key, v) + lim + fire; return { text: s, short: s, frac: Math.max(0, Math.min(1, frac || 0)) }; };
     switch (g.type) {
       case "gatehits": return mk("goalGate", { a: G.gateHits, b: g.value }, G.gateHits / g.value);
-      case "pennant": return mk("goalPennant", { a: G.pen.hits, b: g.value }, G.pen.hits / g.value);
+      case "pennant": if (!G.pen) return mk("goalPennantSoon", { n: Math.max(0, (G.mode.pennant.appear || 0) - G.locks) }, 0);
+        return mk("goalPennant", { a: G.pen.hits, b: g.value }, G.pen.hits / g.value);
       case "crates": { const left = cratesLeft(); return mk("goalCrates", { a: G.cratesTotal - left, b: G.cratesTotal }, (G.cratesTotal - left) / G.cratesTotal); }
       case "survive": { const s = Math.max(0, Math.ceil(g.value - G.time)); return mk("goalSurvive", { t: Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }, G.time / g.value); }
       case "big": return mk("goalBig", { a: G.bigClears, b: g.value }, G.bigClears / g.value);
@@ -2680,7 +2684,7 @@ body {
   function hzWin(g) {
     switch (g.type) {
       case "gatehits": return G.gateHits >= g.value;
-      case "pennant": return G.pen.hits >= g.value;
+      case "pennant": return !!G.pen && G.pen.hits >= g.value;
       case "crates": return cratesLeft() === 0;
       case "survive": return G.time >= g.value;
       case "big": return G.bigClears >= g.value;
@@ -2983,7 +2987,7 @@ body {
         if (!gambitLeft()) gambitDone(true);
         else if ((gb.id === "buckler" && G.smokes > 0) || (gb.id === "reins" && G.gateDrops > 0) || (gb.id === "spikegun" && G.harpoons >= 2) || (gb.id === "spikepowder" && G.mortarHits > 0)) gambitDone(false);
         break;
-      case "firstblood": if (G.pen.hits > 0) gambitDone(G.locks <= 16); else if (G.locks >= 16) gambitDone(false); break;
+      case "firstblood": if (G.pen && G.pen.hits > 0) gambitDone(G.locks <= 16); else if (G.locks >= 16) gambitDone(false); break;
       case "cutline": if (G.firstStrike != null) { if (G.chainBreaks > 0) gambitDone(true); else if (G.locks >= G.firstStrike + 4) gambitDone(false); } break;
       case "bowchaser": if (G.firedCannon) gambitDone(true); else if (G.harpoons >= 3) gambitDone(false); break;
       case "douse":
@@ -4980,7 +4984,7 @@ body {
     }
     if (mode.endless) items.push(t(blastsActive() ? "bf_endlessRules" : "bf_endlessRulesNoBlast"));
     for (const k of HZ_KEYS) if (mode[k]) items.push(t("hint_hz_" + k));
-    if (mode.pennant) items.push(t("bf_pennant", { a: mode.pennant.every, b: mode.pennant.smoke }));
+    if (mode.pennant) { if (mode.pennant.appear) items.push(t("bf_pennantLate", { n: mode.pennant.appear })); items.push(t("bf_pennant", { a: mode.pennant.every, b: mode.pennant.smoke })); }
     if (mode.ropes) { items.push(t("bf_ropesSpawn")); items.push(t("bf_ropesRows")); }
     if (mode.walls && mode.walls.length) items.push(t("bf_walls", { n: COLS - mode.walls.length }));
     if (mode.rubble) items.push(t("bf_rubble"));
