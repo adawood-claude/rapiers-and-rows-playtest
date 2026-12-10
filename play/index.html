@@ -4808,7 +4808,7 @@ body {
   const tapSlop = () => Math.max(18, cs * 0.6);
   zone.addEventListener("pointerdown", (e) => {
     if (!G || G.paused || G.state === "over") return;
-    zone.setPointerCapture(e.pointerId);
+    try { zone.setPointerCapture(e.pointerId); } catch (_) { /* no live pointer (synthetic events) */ }
     // inst: the piece this touch began on. If it locks mid-touch, the rest of the touch can slide the next
     // piece but never drops or turns it (a finger still dragging down used to drop the new piece too).
     gests.set(e.pointerId, { x0: e.clientX, y0: e.clientY, t0: performance.now(), axis: null, cols: 0, rows: 0, samples: [{ y: e.clientY, t: performance.now() }],
@@ -4846,7 +4846,12 @@ body {
     gests.delete(e.pointerId);
     const now = performance.now(), dx = e.clientX - g.x0, dy = e.clientY - g.y0;
     // A quick touch that moved nothing is a tap even if the finger slid a little (hurried taps drift).
-    const isTap = !g.moved && Math.hypot(dx, dy) < tapSlop() && now - g.t0 < TAP_TIME;
+    let ref = g.samples[0];
+    for (const s of g.samples) if (now - s.t <= 90) { ref = s; break; }
+    const v = (e.clientY - ref.y) / Math.max(1, now - ref.t);
+    // A short, fast flick down is a drop even under the tap slop (an Apple Pencil flick often moves 12–20 px).
+    const downFlick = !g.moved && dy > 12 && dy > Math.abs(dx) * 1.5 && v > 0.7;
+    const isTap = !downFlick && !g.moved && Math.hypot(dx, dy) < tapSlop() && now - g.t0 < TAP_TIME;
     const swingFlick = g.axis === "y" && dy < -24 && swingEnabled();
     if (isTap) {
       // A tap on a swing button swings (the buttons let pointer events through so drags starting on them still work).
@@ -4870,10 +4875,7 @@ body {
     }
     // Only drop the piece this touch was steering: a flick that began on a piece which locked mid-flick
     // used to hard-drop the next piece the moment the finger lifted.
-    if (g.axis === "y" && dy > 24 && !g.noDrop && G.piece && G.piece.inst === g.inst) {
-      let ref = g.samples[0];
-      for (const s of g.samples) if (now - s.t <= 90) { ref = s; break; }
-      const v = (e.clientY - ref.y) / Math.max(1, now - ref.t);
+    if (((g.axis === "y" && dy > 24) || downFlick) && !g.noDrop && G.piece && G.piece.inst === g.inst) {
       if (v > 0.7) hardDrop();
     }
   }
