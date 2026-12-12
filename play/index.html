@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}</style>
+<style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}.falsepiece { position: relative; }
+.falsepiece::after { content: ""; position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #8fb0ff, #2a4fb8 70%); box-shadow: 0 0 0 2px rgba(20, 24, 40, 0.8); }
+</style>
 <script>window.RR_VARIANT = {"id": "play", "label": "Latest", "short": "Latest version", "note": "Powder Blasts are set per story stage, and you can switch them on or off for Endless in Settings."}; window.RR_AUDIO_BASE = "../audio/"; window.RR_ART_BASE = "../art/";</script>
 <title>Rapiers &amp; Rows Latest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -614,6 +616,17 @@ body {
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s54">I</button></div>
       <button class="modebtn" data-mode="s55"><span class="tag">5.5</span><span data-i18n="mode_s55"></span><span class="sub" data-i18n="sub_s55"></span></button>
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s55">I</button></div>
+      <p class="chap" data-i18n="chap6">Chapter 6: London Fog</p>
+      <button class="modebtn" data-mode="s61"><span class="tag">6.1</span><span data-i18n="mode_s61"></span><span class="sub" data-i18n="sub_s61"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s61">I</button></div>
+      <button class="modebtn" data-mode="s62"><span class="tag">6.2</span><span data-i18n="mode_s62"></span><span class="sub" data-i18n="sub_s62"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s62">I</button></div>
+      <button class="modebtn" data-mode="s63"><span class="tag">6.3</span><span data-i18n="mode_s63"></span><span class="sub" data-i18n="sub_s63"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s63">I</button></div>
+      <button class="modebtn" data-mode="s64"><span class="tag">6.4</span><span data-i18n="mode_s64"></span><span class="sub" data-i18n="sub_s64"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s64">I</button></div>
+      <button class="modebtn" data-mode="s65"><span class="tag">6.5</span><span data-i18n="mode_s65"></span><span class="sub" data-i18n="sub_s65"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s65">I</button></div>
     </div>
   </div>
   <div class="card mpage" data-page="endless" hidden>
@@ -1404,6 +1417,10 @@ body {
   Object.assign(I18N.en, {"mode_s51": "The Inn at Chantilly", "mode_s52": "Rutted Roads", "mode_s53": "The River Ferry", "mode_s54": "Storm in the Channel", "mode_s55": "The Smugglers' Fleet", "sub_s51": "Break 12 tables in 85 pieces · speed 6 · blasts on", "sub_s52": "Clear 18 rows through the mud in 110 pieces · speed 6 · blasts off", "sub_s53": "Reach 15,000 Honor with the tide · speed 7 · blasts off", "sub_s54": "Clear 22 rows on a rolling deck · speed 7 · blasts off", "sub_s55": "Boss · sink 3 ships in 90 pieces on a rolling deck · speed 7 · blasts on", "bfg_ships": "Sink all {n} smugglers' ships by clearing a row each one sits in.", "goalShips": "Ships sunk · {a} of {b}", "hint_hz_mud": "Mud patches sit in the bottom rows. A piece that comes to rest on mud locks at once, with no time to slide, so line it up before it lands. Mud clears with its row.", "hint_hz_roll": "Every few pieces the ship rolls: loose squares slide one column downhill. An arrow at the top shows which way the next roll will go, two pieces ahead.", "hint_hz_ships": "Milady's ships ride on the board, three squares wide and two tall. Clear a row a ship sits in to sink it. Ships count as filled squares and don't slide when the deck rolls.", "bf_roll": "The deck rolls every {n} pieces; its direction shows {w} pieces ahead.", "rollWarn": "The deck is about to roll", "rollWarnLeft": "Squares will slide left", "rollWarnRight": "Squares will slide right", "rollNow": "The deck rolls!", "shipSunk": "Ship sunk!", "shipSunkSub": "{a} of {b}", "story-5-opening-01": "The road north is mud and rain. At an inn in Chantilly, René and Athos find Porthos holding court in a magnificent gold baldric. At the next table, a dozen hired swords are drinking to Milady's health. They have been sent to stop the musketeers.", "story-5-opening-02": "Steel flashes across the tavern. \"Ride on!\" Porthos roars, heaving a table into the doorway. \"I'll hold them here and catch you at the harbour!\" René hesitates, then spurs his horse into the rain after Athos.", "story-5-ending-01": "Three smugglers' ships lie broken on the rocks. The battered sloop limps on through the storm with Porthos bailing and singing. At dawn the white cliffs of Dover rise out of the mist.", "story-5-ending-02": "On the quay, a gentleman in sober dark clothes is waiting. \"Lord de Winter,\" he says. \"Milady is my late brother's wife, and I know what she is.\" Behind him, a slender musketeer steps out of the fog. Aramis, sent ahead by the Queen herself, smiles. \"You took your time.\"", "intro_s52": "The rain has turned the road into deep mud. Every hoofbeat sticks fast, and Milady's courier is pulling further ahead.", "intro_s53": "At the river, the ferry is half sunk and the water is rising. Across it lies the road to the coast; behind them come more of Milady's riders.", "intro_s54": "Night, and a gale in the Channel. The smuggler's sloop rolls so hard that nothing on deck stays where it's put.", "intro_s55": "Three dark ships slide out of the storm to trap the sloop: Milady's smuggling fleet. Porthos, soaked and grinning, is aboard. Sink them one by one."});
   Object.assign(I18N.es, {"mode_s51": "La posada de Chantilly", "mode_s52": "Caminos embarrados", "mode_s53": "El transbordador del río", "mode_s54": "Tormenta en el Canal", "mode_s55": "La flota de contrabandistas", "sub_s51": "Rompe 12 mesas en 85 piezas · velocidad 6 · explosiones sí", "sub_s52": "Limpia 18 filas entre el barro en 110 piezas · velocidad 6 · sin explosiones", "sub_s53": "Llega a 15.000 de Honor con la marea · velocidad 7 · sin explosiones", "sub_s54": "Limpia 22 filas en una cubierta que se balancea · velocidad 7 · sin explosiones", "sub_s55": "Jefe · hunde 3 barcos en 90 piezas en una cubierta que se balancea · velocidad 7 · explosiones sí", "bfg_ships": "Hunde los {n} barcos contrabandistas limpiando una fila en la que esté cada uno.", "goalShips": "Barcos hundidos · {a} de {b}", "hint_hz_mud": "Hay charcos de barro en las filas de abajo. Una pieza que se apoya en el barro se fija al instante, sin tiempo para deslizarla, así que colócala antes de que caiga. El barro se limpia con su fila.", "hint_hz_roll": "Cada pocas piezas el barco se balancea: las casillas sueltas se deslizan una columna cuesta abajo. Una flecha arriba muestra hacia dónde irá el próximo balanceo, dos piezas antes.", "hint_hz_ships": "Los barcos de Milady flotan en el tablero, de tres casillas de ancho y dos de alto. Limpia una fila en la que esté un barco para hundirlo. Los barcos cuentan como casillas llenas y no se deslizan cuando la cubierta se balancea.", "bf_roll": "La cubierta se balancea cada {n} piezas; su dirección se ve {w} piezas antes.", "rollWarn": "La cubierta va a balancearse", "rollWarnLeft": "Las casillas se deslizarán a la izquierda", "rollWarnRight": "Las casillas se deslizarán a la derecha", "rollNow": "¡La cubierta se balancea!", "shipSunk": "¡Barco hundido!", "shipSunkSub": "{a} de {b}", "story-5-opening-01": "El camino al norte es barro y lluvia. En una posada de Chantilly, René y Athos encuentran a Porthos presumiendo de un magnífico tahalí dorado. En la mesa de al lado, una docena de espadachines a sueldo brindan a la salud de Milady. Los han enviado para detener a los mosqueteros.", "story-5-opening-02": "El acero relampaguea en la posada. «¡Seguid!», ruge Porthos, lanzando una mesa contra la puerta. «¡Yo los entretengo aquí y os alcanzo en el puerto!» René duda, y luego espolea su caballo bajo la lluvia tras Athos.", "story-5-ending-01": "Tres barcos contrabandistas yacen destrozados en las rocas. La maltrecha balandra sigue adelante entre la tormenta, con Porthos achicando agua y cantando. Al amanecer, los acantilados blancos de Dover surgen de la niebla.", "story-5-ending-02": "En el muelle espera un caballero de ropas oscuras y sobrias. «Lord de Winter», se presenta. «Milady es la viuda de mi difunto hermano, y sé lo que es.» Tras él, un mosquetero esbelto sale de la niebla. Aramis, enviado por delante por la propia Reina, sonríe. «Os habéis hecho esperar.»", "intro_s52": "La lluvia ha convertido el camino en un lodazal. Cada casco se queda atascado, y el correo de Milady se aleja cada vez más.", "intro_s53": "En el río, el transbordador está medio hundido y el agua no deja de subir. Al otro lado está el camino a la costa; detrás llegan más jinetes de Milady.", "intro_s54": "De noche, un temporal en el Canal. La balandra del contrabandista se balancea tanto que nada en cubierta se queda donde lo dejan.", "intro_s55": "Tres barcos oscuros surgen de la tormenta para atrapar la balandra: la flota de contrabando de Milady. Porthos, empapado y sonriente, está a bordo. Húndelos uno a uno."});
   Object.assign(I18N.th, {"mode_s51": "โรงเตี๊ยมที่ชองตียี", "mode_s52": "ถนนโคลนลึก", "mode_s53": "แพข้ามแม่น้ำ", "mode_s54": "พายุในช่องแคบ", "mode_s55": "กองเรือลักลอบ", "sub_s51": "ทำลายโต๊ะ 12 ตัวใน 85 ชิ้น · ความเร็ว 6 · เปิดระเบิด", "sub_s52": "เคลียร์ 18 แถวฝ่าโคลนใน 110 ชิ้น · ความเร็ว 6 · ปิดระเบิด", "sub_s53": "ทำเกียรติให้ถึง 15,000 ท่ามกลางน้ำขึ้นน้ำลง · ความเร็ว 7 · ปิดระเบิด", "sub_s54": "เคลียร์ 22 แถวบนดาดฟ้าที่โคลงเคลง · ความเร็ว 7 · ปิดระเบิด", "sub_s55": "บอส · จมเรือ 3 ลำใน 90 ชิ้นบนดาดฟ้าที่โคลงเคลง · ความเร็ว 7 · เปิดระเบิด", "bfg_ships": "จมเรือลักลอบทั้ง {n} ลำโดยเคลียร์แถวที่เรือแต่ละลำอยู่", "goalShips": "เรือที่จมแล้ว · {a} จาก {b}", "hint_hz_mud": "มีแอ่งโคลนอยู่ในแถวล่าง ชิ้นที่ลงมาวางบนโคลนจะล็อกทันที ไม่มีเวลาเลื่อน จึงต้องเล็งให้ตรงก่อนลง โคลนหายไปพร้อมแถวของมัน", "hint_hz_roll": "ทุก ๆ ไม่กี่ชิ้น เรือจะโคลง ช่องที่หลวมจะไถลลงไปหนึ่งคอลัมน์ ลูกศรด้านบนบอกทิศทางของการโคลงครั้งถัดไปล่วงหน้าสองชิ้น", "hint_hz_ships": "เรือของมิลาดีลอยอยู่บนกระดาน กว้างสามช่องและสูงสองช่อง เคลียร์แถวที่เรืออยู่เพื่อจมมัน เรือนับเป็นช่องที่เต็มแล้ว และไม่ไถลเมื่อดาดฟ้าโคลง", "bf_roll": "ดาดฟ้าจะโคลงทุก {n} ชิ้น และบอกทิศทางล่วงหน้า {w} ชิ้น", "rollWarn": "ดาดฟ้ากำลังจะโคลง", "rollWarnLeft": "ช่องจะไถลไปทางซ้าย", "rollWarnRight": "ช่องจะไถลไปทางขวา", "rollNow": "ดาดฟ้าโคลง!", "shipSunk": "จมเรือได้แล้ว!", "shipSunkSub": "{a} จาก {b}", "story-5-opening-01": "เส้นทางขึ้นเหนือมีแต่โคลนและฝน ที่โรงเตี๊ยมในเมืองชองตียี เรอเนกับอาโทสพบปอร์โทสกำลังอวดสายสะพายดาบสีทองอร่าม โต๊ะข้าง ๆ มีนักดาบรับจ้างโหลหนึ่งกำลังดื่มอวยพรให้มิลาดี พวกมันถูกส่งมาหยุดเหล่าทหารเสือ", "story-5-opening-02": "ประกายเหล็กวาบไปทั่วโรงเตี๊ยม \"ไปต่อเลย!\" ปอร์โทสคำราม พลางทุ่มโต๊ะขวางประตู \"ข้าจะยันพวกมันไว้ที่นี่ แล้วไปตามพวกเจ้าที่ท่าเรือ!\" เรอเนลังเลครู่หนึ่ง แล้วกระตุ้นม้าฝ่าสายฝนตามอาโทสไป", "story-5-ending-01": "เรือลักลอบสามลำแหลกอยู่บนโขดหิน เรือใบที่บอบช้ำแล่นกะเผลกฝ่าพายุต่อไป โดยมีปอร์โทสวิดน้ำไปร้องเพลงไป ยามรุ่งสาง หน้าผาขาวแห่งโดเวอร์โผล่ขึ้นจากหมอก", "story-5-ending-02": "บนท่าเรือ สุภาพบุรุษในชุดสีเข้มเรียบง่ายยืนรออยู่ \"ลอร์ดเดอวินเทอร์\" เขาแนะนำตัว \"มิลาดีเป็นภรรยาม่ายของพี่ชายผู้ล่วงลับของข้า และข้ารู้ว่านางเป็นคนอย่างไร\" ด้านหลังเขา ทหารเสือร่างเพรียวก้าวออกมาจากหมอก อารามิส ที่พระราชินีทรงส่งล่วงหน้ามา ยิ้ม \"มาช้าจริงนะ\"", "intro_s52": "ฝนทำให้ถนนกลายเป็นโคลนลึก กีบม้าทุกก้าวติดหนึบ และคนส่งสารของมิลาดีก็ทิ้งห่างออกไปเรื่อย ๆ", "intro_s53": "ที่แม่น้ำ แพข้ามฟากจมไปครึ่งลำและน้ำกำลังขึ้น ฝั่งตรงข้ามคือถนนสู่ชายฝั่ง ด้านหลังคือพลม้าของมิลาดีที่ตามมาอีกหลายคน", "intro_s54": "กลางคืน พายุกระหน่ำในช่องแคบ เรือใบของพวกลักลอบโคลงเคลงจนไม่มีอะไรบนดาดฟ้าอยู่กับที่", "intro_s55": "เรือมืดสามลำโผล่ออกมาจากพายุเพื่อดักเรือใบ นั่นคือกองเรือลักลอบของมิลาดี ปอร์โทสอยู่บนเรือ ตัวเปียกโชกแต่ยิ้มกว้าง จมพวกมันทีละลำ"});
+  // Chapter 6 (E3-01 skeleton, synced with iOS).
+  Object.assign(I18N.en, {"mode_s61": "The Wapping Docks", "mode_s62": "Buckingham's House", "mode_s63": "The Tower of London", "mode_s64": "The Frost Fair", "mode_s65": "Milady on the Ice", "sub_s61": "Clear 18 rows in the fog · speed 7 · blasts off", "sub_s62": "Break 13 marching guards in 85 pieces · speed 7 · blasts off", "sub_s63": "Hit the portcullis 3 times in the fog · speed 7 · blasts off", "sub_s64": "Clear 16 rows through the ice in 90 pieces · speed 7 · blasts off", "sub_s65": "Boss · 5,000 health · false pieces · 90 pieces · speed 8 · blasts on", "bfg_bossMilady": "Bring Milady's {n} health down to zero. Only clears of 2 or more rows hurt her.", "goalBossMilady": "Milady · {hp} of {max} health", "hint_hz_bossMilady": "Clears of 2+ rows wound Milady. A single-row clear lets her parry with a cursed fragment. Watch the Armory: she marks a false piece with her blue seal.", "hint_hz_fog": "Fog hides everything above the lowest rows. Only the falling piece and its landing glow show through, so remember the shape of your stack.", "hint_hz_ice": "Frozen squares take two clears to break: the first clear cracks the ice and leaves it in place, the second breaks it.", "hint_hz_false": "Milady slips false pieces into your Armory. A slot marked with her blue seal deals a different piece from the one it shows, so pick the other one.", "bf_fog": "Only the lowest {n} rows can be seen.", "bf_false": "Every {n} pieces Milady marks a false piece in the Armory.", "falsePiece": "A trick!", "falsePieceSub": "Milady swapped that piece", "falsePieceA11y": "marked false by Milady", "story-6-opening-01": "London, 1628. In the Duke of Buckingham's house, the musketeers count the studs on his ribbon: ten. Two have been cut away with a lady's scissors. Buckingham turns white. \"She danced with me last night,\" he whispers. \"The lady in blue.\"", "story-6-opening-02": "By candlelight, Aramis breaks Milady's cipher. The two stolen studs are bound for Paris, to be laid before the Cardinal as proof of the Queen's \"treason\". Her courier leaves at dawn, from the frost fair on the frozen Thames.", "story-6-ending-01": "On the ice, René finally faces Milady. She smiles like an old friend and fights like a viper. When the ice cracks, she leaps for a waiting boat, and the two stolen studs fall glittering at René's feet.", "story-6-ending-02": "Buckingham's jeweller works through the night to make the set whole again. At sunrise the musketeers take ship for France with all twelve studs. On the far bank, a figure in a dark blue cloak watches them go.", "intro_s62": "Buckingham's house is full of hired guards marching their rounds like clockwork. The musketeers have to slip through between turns.", "intro_s63": "The courier's trail leads into the Tower of London, where the fog is thickest and the gates drop without warning.", "intro_s64": "The frost fair glitters on the frozen Thames, and every stall and skating crowd is slick with ice. Milady's courier is somewhere among them.", "intro_s65": "Milady waits in the middle of the frozen river, smiling. She knows every trick, and she'll slip false pieces into René's way."});
+  Object.assign(I18N.es, {"mode_s61": "Los muelles de Wapping", "mode_s62": "La casa de Buckingham", "mode_s63": "La Torre de Londres", "mode_s64": "La feria del hielo", "mode_s65": "Milady sobre el hielo", "sub_s61": "Limpia 18 filas en la niebla · velocidad 7 · sin explosiones", "sub_s62": "Derrota a 13 guardias en marcha en 85 piezas · velocidad 7 · sin explosiones", "sub_s63": "Acierta 3 veces al rastrillo en la niebla · velocidad 7 · sin explosiones", "sub_s64": "Limpia 16 filas entre el hielo en 90 piezas · velocidad 7 · sin explosiones", "sub_s65": "Jefa · 5.000 de salud · piezas falsas · 90 piezas · velocidad 8 · explosiones sí", "bfg_bossMilady": "Baja a cero los {n} puntos de salud de Milady. Solo la dañan las limpiezas de 2 o más filas.", "goalBossMilady": "Milady · {hp} de {max} de salud", "hint_hz_bossMilady": "Las limpiezas de 2 o más filas hieren a Milady. Limpiar una sola fila le deja parar con un fragmento maldito. Vigila el Arsenal: marca una pieza falsa con su sello azul.", "hint_hz_fog": "La niebla oculta todo lo que está por encima de las filas más bajas. Solo se ven la pieza que cae y el brillo donde aterrizará, así que recuerda la forma de tu pila.", "hint_hz_ice": "Las casillas heladas necesitan dos limpiezas: la primera agrieta el hielo y lo deja en su sitio, la segunda lo rompe.", "hint_hz_false": "Milady cuela piezas falsas en tu Arsenal. Una casilla marcada con su sello azul te da una pieza distinta de la que muestra, así que elige la otra.", "bf_fog": "Solo se ven las {n} filas más bajas.", "bf_false": "Cada {n} piezas Milady marca una pieza falsa en el Arsenal.", "falsePiece": "¡Una trampa!", "falsePieceSub": "Milady cambió esa pieza", "falsePieceA11y": "marcada como falsa por Milady", "story-6-opening-01": "Londres, 1628. En la casa del duque de Buckingham, los mosqueteros cuentan los herretes de su lazo: diez. Dos han sido cortados con unas tijeras de dama. Buckingham palidece. «Bailó conmigo anoche», susurra. «La dama de azul.»", "story-6-opening-02": "A la luz de las velas, Aramis descifra el código de Milady. Los dos herretes robados van camino de París, para ponerlos ante el Cardenal como prueba de la «traición» de la Reina. Su correo parte al alba, desde la feria del hielo sobre el Támesis helado.", "story-6-ending-01": "Sobre el hielo, René por fin se enfrenta a Milady. Ella sonríe como una vieja amiga y lucha como una víbora. Cuando el hielo se agrieta, salta a un bote que la espera, y los dos herretes robados caen brillando a los pies de René.", "story-6-ending-02": "El joyero de Buckingham trabaja toda la noche para completar de nuevo el juego. Al amanecer, los mosqueteros embarcan hacia Francia con los doce herretes. En la orilla opuesta, una figura con capa azul oscuro los ve partir.", "intro_s62": "La casa de Buckingham está llena de guardias a sueldo que hacen sus rondas como un reloj. Los mosqueteros tienen que colarse entre turno y turno.", "intro_s63": "El rastro del correo lleva a la Torre de Londres, donde la niebla es más espesa y las rejas caen sin aviso.", "intro_s64": "La feria del hielo brilla sobre el Támesis helado, y cada puesto y cada grupo de patinadores resbala sobre el hielo. El correo de Milady está en algún lugar entre ellos.", "intro_s65": "Milady espera en medio del río helado, sonriendo. Conoce todos los trucos, y colará piezas falsas en el camino de René."});
+  Object.assign(I18N.th, {"mode_s61": "ท่าเรือวัปปิง", "mode_s62": "คฤหาสน์บักกิงแฮม", "mode_s63": "หอคอยแห่งลอนดอน", "mode_s64": "งานรื่นเริงบนน้ำแข็ง", "mode_s65": "มิลาดีบนน้ำแข็ง", "sub_s61": "เคลียร์ 18 แถวในหมอก · ความเร็ว 7 · ปิดระเบิด", "sub_s62": "ทำลายทหารเดินแถว 13 นายใน 85 ชิ้น · ความเร็ว 7 · ปิดระเบิด", "sub_s63": "ยิงโดนประตูลูกกรง 3 ครั้งในหมอก · ความเร็ว 7 · ปิดระเบิด", "sub_s64": "เคลียร์ 16 แถวฝ่าน้ำแข็งใน 90 ชิ้น · ความเร็ว 7 · ปิดระเบิด", "sub_s65": "บอส · พลังชีวิต 5,000 · ชิ้นปลอม · 90 ชิ้น · ความเร็ว 8 · เปิดระเบิด", "bfg_bossMilady": "ลดพลังชีวิต {n} ของมิลาดีให้เหลือศูนย์ เฉพาะการเคลียร์ตั้งแต่ 2 แถวขึ้นไปเท่านั้นที่ทำร้ายนางได้", "goalBossMilady": "มิลาดี · พลังชีวิต {hp} จาก {max}", "hint_hz_bossMilady": "การเคลียร์ตั้งแต่ 2 แถวขึ้นไปทำร้ายมิลาดี การเคลียร์แถวเดียวทำให้นางปัดป้องด้วยเศษคำสาป จับตาคลังอาวุธ นางจะประทับตราสีน้ำเงินบนชิ้นปลอม", "hint_hz_fog": "หมอกบดบังทุกอย่างเหนือแถวล่าง ๆ มองเห็นได้เพียงชิ้นที่กำลังตกและแสงตรงจุดที่จะลง จึงต้องจำรูปทรงกองของคุณไว้", "hint_hz_ice": "ช่องน้ำแข็งต้องเคลียร์สองครั้ง ครั้งแรกทำให้น้ำแข็งแตกร้าวแต่ยังอยู่ที่เดิม ครั้งที่สองจึงแตกออก", "hint_hz_false": "มิลาดีแอบใส่ชิ้นปลอมในคลังอาวุธของคุณ ช่องที่มีตราสีน้ำเงินของนางจะให้ชิ้นที่ต่างจากที่แสดง จึงควรเลือกอีกช่อง", "bf_fog": "มองเห็นได้เฉพาะ {n} แถวล่างสุด", "bf_false": "ทุก {n} ชิ้น มิลาดีจะทำเครื่องหมายชิ้นปลอมในคลังอาวุธ", "falsePiece": "โดนหลอก!", "falsePieceSub": "มิลาดีสลับชิ้นนั้นแล้ว", "falsePieceA11y": "มิลาดีทำเครื่องหมายว่าเป็นชิ้นปลอม", "story-6-opening-01": "ลอนดอน ค.ศ. 1628 ในคฤหาสน์ของท่านดยุกแห่งบักกิงแฮม เหล่าทหารเสือนับเข็มกลัดบนแถบริบบิ้นของเขาได้สิบเม็ด สองเม็ดถูกตัดออกไปด้วยกรรไกรของสตรี บักกิงแฮมหน้าซีด \"เมื่อคืนนางเต้นรำกับข้า\" เขากระซิบ \"หญิงในชุดสีฟ้า\"", "story-6-opening-02": "ใต้แสงเทียน อารามิสถอดรหัสลับของมิลาดีได้ เข็มกลัดสองเม็ดที่ถูกขโมยกำลังถูกส่งไปปารีส เพื่อวางต่อหน้าพระคาร์ดินัลเป็นหลักฐาน \"การทรยศ\" ของพระราชินี คนส่งสารของนางจะออกเดินทางตอนรุ่งสาง จากงานรื่นเริงบนน้ำแข็งกลางแม่น้ำเทมส์ที่แข็งตัว", "story-6-ending-01": "บนน้ำแข็ง ในที่สุดเรอเนก็ได้เผชิญหน้ากับมิลาดี นางยิ้มเหมือนเพื่อนเก่าแต่สู้เหมือนอสรพิษ เมื่อน้ำแข็งแตก นางกระโดดขึ้นเรือที่รออยู่ และเข็มกลัดสองเม็ดที่ถูกขโมยก็ตกลงแวววาวแทบเท้าเรอเน", "story-6-ending-02": "ช่างเพชรของบักกิงแฮมทำงานตลอดคืนเพื่อทำให้ชุดเข็มกลัดกลับมาครบอีกครั้ง ยามรุ่งอรุณ เหล่าทหารเสือลงเรือกลับฝรั่งเศสพร้อมเข็มกลัดครบสิบสองเม็ด บนฝั่งไกล ร่างในเสื้อคลุมสีน้ำเงินเข้มเฝ้ามองพวกเขาจากไป", "intro_s62": "คฤหาสน์ของบักกิงแฮมเต็มไปด้วยยามรับจ้างที่เดินตรวจเป็นจังหวะเหมือนนาฬิกา เหล่าทหารเสือต้องลอบผ่านไปในช่วงเปลี่ยนเวร", "intro_s63": "รอยของคนส่งสารนำเข้าไปในหอคอยแห่งลอนดอน ที่ซึ่งหมอกหนาที่สุดและประตูลูกกรงตกลงมาโดยไม่มีสัญญาณเตือน", "intro_s64": "งานรื่นเริงบนน้ำแข็งระยิบระยับอยู่บนแม่น้ำเทมส์ที่แข็งตัว ทุกแผงร้านและฝูงคนเล่นสเกตลื่นไถลไปบนน้ำแข็ง คนส่งสารของมิลาดีอยู่ที่ไหนสักแห่งในหมู่พวกเขา", "intro_s65": "มิลาดีรออยู่กลางแม่น้ำที่แข็งตัว พร้อมรอยยิ้ม นางรู้ทุกกลเม็ด และจะแอบใส่ชิ้นปลอมขวางทางเรอเน"});
   let lang = "en";
   function t(key, vars) {
     let s = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : I18N.en[key];
@@ -1518,7 +1535,13 @@ body {
     s52: { base: "s52", round: 1, next: "s53", speed: 6, mud: { n: 30, rows: 5 }, lockLimit: 110, goal: { type: "rows", value: 18 }, blasts: false },
     s53: { base: "s53", round: 1, next: "s54", speed: 7, tide: 30, goal: { type: "honor", value: 15000 }, blasts: false },
     s54: { base: "s54", round: 1, next: "s55", speed: 7, roll: { every: 5, warn: 2 }, goal: { type: "rows", value: 22 }, blasts: false },
-    s55: { base: "s55", round: 1, next: null, speed: 7, ships: [[1, 4], [11, 7], [6, 11]], roll: { every: 6, warn: 2 }, lockLimit: 90, goal: { type: "ships" }, blasts: true }
+    s55: { base: "s55", round: 1, next: "s61", speed: 7, ships: [[1, 4], [11, 7], [6, 11]], roll: { every: 6, warn: 2 }, lockLimit: 90, goal: { type: "ships" }, blasts: true },
+    // Chapter 6 · London Fog.
+    s61: { base: "s61", round: 1, next: "s62", speed: 7, fog: { rows: 6 }, goal: { type: "rows", value: 18 }, blasts: false },
+    s62: { base: "s62", round: 1, next: "s63", speed: 7, lockLimit: 85, guards: [[[0, 0, 4, 1], [2, 10, 5, -1], [4, 4, 4, 1]]], goal: { type: "guards" }, blasts: false },
+    s63: { base: "s63", round: 1, next: "s64", speed: 7, gate: 10, gaugeMin: 50, fog: { rows: 7 }, goal: { type: "gatehits", value: 3 }, blasts: false },
+    s64: { base: "s64", round: 1, next: "s65", speed: 7, ice: { n: 26, rows: 5 }, lockLimit: 90, goal: { type: "rows", value: 16 }, blasts: false },
+    s65: { base: "s65", round: 1, next: null, speed: 8, boss: { hp: 5000, mortar: 0, frags: 1 }, falseEvery: 3, lockLimit: 90, goal: { type: "boss" }, blasts: true }
   };
   // Stage 1.2 redesign trial: 4 tables, all in the bottom 2 rows, with gaps 2-3 squares wide.
 
@@ -1834,7 +1857,8 @@ body {
     s31: ["p3A-1"], s32: ["p3B-1"], s33: ["p3C-1"], s34: ["p3D-1"],
     // Chapters 4–10: temporary music (Act I pieces) until Ali scores them.
     s41: ["p2A-1"], s42: ["p3B-1"], s43: ["p1Ca-1"], s44: ["p2D-1"],
-    s51: ["p1B-1"], s52: ["p2B-1"], s53: ["p2C-1"], s54: ["p3C-1"]
+    s51: ["p1B-1"], s52: ["p2B-1"], s53: ["p2C-1"], s54: ["p3C-1"],
+    s61: ["p3A-1"], s62: ["p2B-1"], s63: ["p1D-1"], s64: ["p3D-1"]
   };
   function layerIndex(n) {
     const top = G && G.top != null ? G.top : 0, cuts = n >= 4 ? [7, 12, 18] : [10, 18];
@@ -1847,9 +1871,9 @@ body {
   const ALI_ORDER = ["aliA-1", "aliA-11", "aliA-13"];
   const ALI_HOME = { s14: "aliA-11", s21: "aliA-1", s22: "aliA-11", s23: "aliA-13", s24: "aliA-1", s31: "aliA-11", s32: "aliA-13", s33: "aliA-1", s34: "aliA-11" };
   const ALI_BOSS = { 1: "aliA-11", 2: "aliA-13", 3: "aliB-c" };
-  const BOSS_STAGES = new Set(["s15", "s25", "s35", "s45", "s55"]);
+  const BOSS_STAGES = new Set(["s15", "s25", "s35", "s45", "s55", "s65"]);
   // Each boss has its own piece: Phases I and II at the normal tempo, Phase III at the faster one.
-  const BOSS_PIECES = { s15: "p1E", s25: "p2E", s35: "p3E", s45: "p1E", s55: "p2E" };
+  const BOSS_PIECES = { s15: "p1E", s25: "p2E", s35: "p3E", s45: "p1E", s55: "p2E", s65: "p3E" };
   function storyLayer(mode, tier) {
     if (BOSS_PIECES[mode.base]) return BOSS_PIECES[mode.base] + (mode.round >= 3 ? "f" : "") + "-1";
     if (BOSS_STAGES.has(mode.base)) return ALI_BOSS[mode.round] || "aliA-13";
@@ -2413,6 +2437,9 @@ body {
     G.rollLeft = mode.roll ? mode.roll.every : 0; G.rollDir = Math.random() < 0.5 ? -1 : 1;
     if (mode.ships) mode.ships.forEach(([x, y], i) => { for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 3; dx++) G.grid[y + dy][x + dx] = { t: "ship", tid: 100 + i, tx: dx, ty: dy }; });
     G.shipsTotal = mode.ships ? mode.ships.length : 0;
+    // Chapter 6: ice (two clears to break) and Milady's false pieces.
+    if (mode.ice) { placeCrates(mode.ice.n, mode.ice.rows, "ice"); for (const row of G.grid) for (const c of row) if (c && c.t === "ice") c.cracked = true; }
+    G.falseSlot = null; G.falseLeft = mode.falseEvery || 0; G.tricks = 0;
     G.pen = null;
     if (mode.pennant && !mode.pennant.appear) { const c = penPick(null); G.pen = { col: c, w: mode.pennant.w || 1, next: penPick(c), left: mode.pennant.every, smokeLeft: mode.pennant.smoke, hits: 0 }; }
     G.smokeN = 0;
@@ -2497,8 +2524,12 @@ body {
     }
     popup(t("rollNow"), ""); sfx("C06", { rate: 0.8 }); FX.shake = Math.max(FX.shake, 0.3);
   }
-  const HZ_HINTS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss", "guards", "candles", "mud", "roll", "ships"];
-  function hzHints(mode) { for (const k of HZ_HINTS) if (mode[k]) hint("hz_" + k); }
+  const isMilady = (mode) => ["s65", "s105"].includes(mode && mode.base);
+  const bossFrame = () => (isMilady(G && G.mode) ? "milady-health-frame" : "rochefort-health-frame");
+  // Candlelight or fog hides this square (the falling piece and its glow are drawn regardless).
+  const isVeiled = (x, y) => (G.mode.fog && y >= G.mode.fog.rows) || !isLit(x, y);
+  const HZ_HINTS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss", "guards", "candles", "mud", "roll", "ships", "fog", "ice", "falseEvery"];
+  function hzHints(mode) { for (const k of HZ_HINTS) if (mode[k]) hint("hz_" + (k === "falseEvery" ? "false" : k === "boss" && isMilady(mode) ? "bossMilady" : k)); }
 
   // Fire: a piece that locks on a reticle catches fire; every few locks each burning piece spreads to one neighbour.
   function ignite(inst) { for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === inst) { c.fire = true; c.smoulder = false; } }
@@ -2603,6 +2634,7 @@ body {
   function hzTurn() {
     const M = G.mode;
     if (M.guards) marchGuards();
+    if (M.falseEvery && --G.falseLeft <= 0) { G.falseSlot = rnd(2); G.falseLeft = M.falseEvery; }
     if (M.roll) {
       G.rollLeft--;
       if (G.rollLeft === M.roll.warn) popup(t("rollWarn"), t(G.rollDir < 0 ? "rollWarnLeft" : "rollWarnRight"));
@@ -2816,7 +2848,7 @@ body {
       case "rows": return mk("goalRows", { a: Math.min(G.rows, g.value), b: g.value }, G.rows / g.value);
       case "multi": return mk("goalMulti", { a: G.multiClears, b: g.value }, G.multiClears / g.value);
       case "beacons": return mk("goalBeacons", { a: G.lit, b: G.beaconsTotal }, G.lit / G.beaconsTotal);
-      case "boss": return mk("goalBoss", { hp: fmt(G.boss.hp), max: fmt(G.boss.max) }, 1 - G.boss.hp / G.boss.max);
+      case "boss": return mk(isMilady(G.mode) ? "goalBossMilady" : "goalBoss", { hp: fmt(G.boss.hp), max: fmt(G.boss.max) }, 1 - G.boss.hp / G.boss.max);
       case "guards": { const broken = G.guardsTotal - guardsToBreak(); return mk("goalGuards", { a: broken, b: G.guardsTotal }, broken / G.guardsTotal); }
       case "ships": { const sunk = G.shipsTotal - shipsLeft(); return mk("goalShips", { a: sunk, b: G.shipsTotal }, sunk / G.shipsTotal); }
     }
@@ -3044,7 +3076,7 @@ body {
   }
   // Rochefort's health in the frame from the art pack: portrait and right end kept, middle stretched.
   function drawBossBar(W) {
-    const im = SPR["rochefort-health-frame"], iw = im.naturalWidth, ih = im.naturalHeight;
+    const im = SPR[bossFrame()], iw = im.naturalWidth, ih = im.naturalHeight;
     const h = Math.min(cs * 1.3, W / 9), y = (G.gate || 0) * cs + cs * 0.15, lw = ih * 1.05, rw = ih * 0.5;
     const L = h * lw / ih, R = h * rw / ih;
     const fx0 = L - h * 0.04, fx1 = W - R + h * 0.06, frac = Math.max(0, G.boss.hp / G.boss.max);
@@ -3234,8 +3266,13 @@ body {
   function spawn() {
     const forced = G.forced && G.forced.length ? G.forced.shift() : 0;
     const slot = G.choice;
-    const id = forced || G.armory[slot];
-    if (!forced) { G.armory[slot] = draw(); G.choice = 0; }
+    let id = forced || G.armory[slot];
+    if (!forced) {
+      G.armory[slot] = draw(); G.choice = 0;
+      // Milady's trick (Chapter 6): the marked slot deals a different piece from the one it showed.
+      if (G.falseSlot === slot) { const o = BAG.filter((b) => b !== id); id = o[rnd(o.length)]; G.tricks++; popup(t("falsePiece"), t("falsePieceSub")); sfx("D05", { rate: 1.3 }); }
+    }
+    G.falseSlot = null;
     const m = matOf(id), h = m.length, w = m[0].length;
     const p = { id, m, w, h, x: 7 - Math.floor(w / 2), y: G.gate ? gateY() - 1 : ROWS - 1 + h - 1, inst: G.inst++, rot: 0 };
     if (G.smokeN > 0) { p.smoked = true; G.smokeN--; }
@@ -4548,12 +4585,13 @@ body {
   const SPR = {};
   ["guard-march", "guard-march-break", "candle-lit", "candle-out", // Chapter 4 (A4-01)
     "mud-cell", "deck-roll-indicator", "smuggler-ship", "smuggler-ship-sinking", // Chapter 5
+    "fog-veil", "ice-cell", "ice-cracked", "false-piece-mark", // Chapter 6
     "buckler-idle", "buckler-break", "reins-idle", "reins-break", "gun-carriage-idle", "gun-carriage-break", "royal-barrel-idle", "royal-barrel-break",
     "family-rapier-pinned", "family-rapier-freed", "armory-smoke", "barrel-wall-cap", "barrel-wall-middle", "beacon-lit", "beacon-unlit", "cargo-bale-cracked", "cargo-bale-intact",
     "chain-break", "chain-middle", "conveyor-arrow", "conveyor-middle", "crate-anchor", "crate-fish", "crate-skull", "cursed-fragment",
     "earthwork-earth", "earthwork-gabion", "earthwork-sandbag", "earthwork-top", "fire-counter-icon", "fire-reticle", "fire-smoulder",
     "flames-01", "flames-02", "flames-03", "flames-04", "harpoon-head", "mortar-impact", "mortar-target", "pennant-active", "pennant-next",
-    "portcullis-bars", "portcullis-bottom", "rain-streaks", "rochefort-health-frame", "rope-wall", "stable-gate-bars", "stable-gate-bottom",
+    "portcullis-bars", "portcullis-bottom", "rain-streaks", "rochefort-health-frame", "milady-health-frame", "rope-wall", "stable-gate-bars", "stable-gate-bottom",
     "table-cracked", "tide-gauge", "tide-surface", "tide-water", "warehouse-wall-cap", "warehouse-wall-middle", "wind-banner-left"
   ].forEach((n) => { const im = new Image(); im.src = ART_BASE + "sp/" + n + ".webp"; SPR[n] = im; });
   const sprOk = (n) => SPR[n] && SPR[n].complete && SPR[n].naturalWidth > 0;
@@ -4567,7 +4605,8 @@ body {
   const SCENE_FOR = { endless: "roof", loose: "roof", s11: "courtyard", s12: "tavern", s13: "cellar", s14: "courtyard", s15: "roof",
     s21: "courtyard", s22: "cellar", s23: "courtyard", s24: "roof", s25: "tavern", s31: "courtyard", s32: "tavern", s33: "cellar", s34: "roof", s35: "courtyard",
     s41: "courtyard", s42: "tavern", s43: "cellar", s44: "roof", s45: "tavern",
-    s51: "tavern", s52: "courtyard", s53: "courtyard", s54: "roof", s55: "tavern" };
+    s51: "tavern", s52: "courtyard", s53: "courtyard", s54: "roof", s55: "tavern",
+    s61: "courtyard", s62: "tavern", s63: "courtyard", s64: "roof", s65: "roof" };
   function setMenuScene() {
     $("scene").style.backgroundImage = "url(" + ART_BASE + "bg/1-5b-paris-roofs.jpg)";
     for (const c of ["dusk", "night", "storm"]) $("scene").classList.remove(c);
@@ -4621,6 +4660,15 @@ body {
       c.fillStyle = "#a3241f"; rr(c, px + s * 0.08, py + s * 0.08, s * 0.84, s * 0.84, s * 0.12); c.fill();
       c.fillStyle = "#f3e7c9"; c.fillRect(px + s * 0.44, py + s * 0.18, s * 0.12, s * 0.64); c.fillRect(px + s * 0.22, py + s * 0.4, s * 0.56, s * 0.12);
       c.strokeStyle = "#2a160c"; c.lineWidth = Math.max(1.5, s * 0.07); rr(c, px + s * 0.08, py + s * 0.08, s * 0.84, s * 0.84, s * 0.12); c.stroke();
+      return;
+    }
+    if (cell.t === "ice") {
+      const n = cell.scar ? "ice-cracked" : "ice-cell";
+      if (sprOk(n)) { c.drawImage(SPR[n], px, py, s, s); return; }
+      c.fillStyle = "rgba(191, 227, 242, 0.85)"; rr(c, px + s * 0.04, py + s * 0.04, s * 0.92, s * 0.92, s * 0.1); c.fill();
+      c.fillStyle = "rgba(255, 255, 255, 0.8)"; c.beginPath(); c.ellipse(px + s * 0.29, py + s * 0.19, s * 0.15, s * 0.07, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "#5b8fa8"; c.lineWidth = Math.max(1.5, s * 0.06); rr(c, px + s * 0.04, py + s * 0.04, s * 0.92, s * 0.92, s * 0.1); c.stroke();
+      if (cell.scar) { c.strokeStyle = "#fff"; c.lineWidth = Math.max(1.5, s * 0.08); c.beginPath(); c.moveTo(px + s * 0.2, py + s * 0.25); c.lineTo(px + s * 0.5, py + s * 0.5); c.lineTo(px + s * 0.82, py + s * 0.3); c.moveTo(px + s * 0.5, py + s * 0.5); c.lineTo(px + s * 0.42, py + s * 0.85); c.stroke(); }
       return;
     }
     if (cell.t === "mud") {
@@ -4803,7 +4851,7 @@ body {
       const nb = { l: same(cell, cellAt(x - 1, y)), r: same(cell, cellAt(x + 1, y)), u: same(cell, cellAt(x, y + 1)), d: same(cell, cellAt(x, y - 1)) };
       if (cell.t === "piece") drawCellCached(ctx, px, py, cs, cell, nb);
       else drawObstacle(ctx, px, py, cs, cell, nb);
-      if (cell.fire || cell.smoulder || (cell.cracked && cell.t !== "table")) drawCellMarks(px, py, cell);
+      if (cell.fire || cell.smoulder || (cell.cracked && cell.t !== "table" && cell.t !== "ice")) drawCellMarks(px, py, cell);
     }
     if (G.mode) drawHazardsUnder(W, H);
     // The rolling deck: an arrow at the top shows which way the next roll goes (drawn for left; mirrored for right).
@@ -4819,9 +4867,10 @@ body {
       ctx.restore();
     }
     // Candlelight: squares no burning candle reaches are veiled (the falling piece and its glow are drawn on top).
-    if (G.mode && G.mode.candles) {
-      ctx.fillStyle = "rgba(10, 14, 24, 0.86)";
-      for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!isLit(x, y)) ctx.fillRect(x * cs, (ROWS - 1 - y) * cs, cs, cs);
+    if (G.mode && (G.mode.candles || G.mode.fog)) {
+      // Fog (Chapter 6) veils everything above its lowest rows in grey-green.
+      ctx.fillStyle = G.mode.fog ? "rgba(92, 104, 96, 0.9)" : "rgba(10, 14, 24, 0.86)";
+      for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (isVeiled(x, y)) ctx.fillRect(x * cs, (ROWS - 1 - y) * cs, cs, cs);
     }
     if (G.mode && hasSwingSections()) {
       const zy = (ROWS - swingRowNow()) * cs + 0.5;
@@ -4890,7 +4939,8 @@ body {
       ctx.font = boardFont(0.65); ctx.textAlign = "left";
       ctx.strokeText(label, cs * 1.3, y0 + cs * 0.8); ctx.fillText(label, cs * 1.3, y0 + cs * 0.8);
     }
-    if (G.boss && sprOk("rochefort-health-frame")) drawBossBar(W);
+    // Milady's boards use her frame (Chapter 10 art); until it ships, the goal line shows her health alone.
+    if (G.boss && sprOk(bossFrame())) drawBossBar(W);
     if (G.gambit) {
       // Gambit badge, top right: the challenge's object (or a medal), gold when won, greyed when missed.
       const gb = G.gambit, sz = cs * 1.5, x0 = W - sz - cs * 0.2, y0 = (G.gate || 0) * cs + cs * 0.2 + (G.boss ? Math.min(cs * 1.3, W / 9) + cs * 0.2 : 0);
@@ -4998,7 +5048,8 @@ body {
       }
       el.querySelector(".name").textContent = pieceName(id);
       el.classList.toggle("chosen", G.choice === i);
-      el.setAttribute("aria-label", t("armorySlotPiece", { n: i + 1, piece: pieceName(id) }) + (G.choice === i ? t("deploysNext") : ""));
+      el.classList.toggle("falsepiece", G.falseSlot === i);
+      el.setAttribute("aria-label", t("armorySlotPiece", { n: i + 1, piece: pieceName(id) }) + (G.choice === i ? t("deploysNext") : "") + (G.falseSlot === i ? ", " + t("falsePieceA11y") : ""));
     }
   }
   function choose(i) { if (!G || G.state === "over") return; if (G.choice !== i) sfx("A10"); G.choice = i; renderArmory(); }
@@ -5196,7 +5247,7 @@ body {
   $("storyNext").addEventListener("click", () => storyStep(false));
   $("storySkip").addEventListener("click", () => storyStep(true));
   // ---------- board briefing and the scoring card ----------
-  const HZ_KEYS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss", "guards", "candles", "mud", "roll", "ships"];
+  const HZ_KEYS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss", "guards", "candles", "mud", "roll", "ships", "fog", "ice", "falseEvery"];
   const briefedEndless = new Set();
   let briefDone = null;
   function briefGoal(mode) {
@@ -5211,6 +5262,7 @@ body {
     }[g.type];
     if (g.type === "guards" && mode.guards.length > 1) return t("bfg_guardsWaves", { n, w: mode.guards.length });
     const tt = g.type === "survive" ? Math.floor(g.value / 60) + ":" + String(g.value % 60).padStart(2, "0") : "";
+    if (g.type === "boss" && isMilady(mode)) return t("bfg_bossMilady", { n });
     return t("bfg_" + g.type + (g.type === "pennant" && g.value === 1 ? "1" : ""), { n, t: tt, w: mode.pennant ? mode.pennant.w || 1 : 1 });
   }
   function briefItems(mode) {
@@ -5222,11 +5274,13 @@ body {
       items.push(t("gauntletLose"));
     }
     if (mode.endless) items.push(t(blastsActive() ? "bf_endlessRules" : "bf_endlessRulesNoBlast"));
-    for (const k of HZ_KEYS) if (mode[k]) items.push(t("hint_hz_" + k));
+    for (const k of HZ_KEYS) if (mode[k]) items.push(t("hint_hz_" + (k === "falseEvery" ? "false" : k === "boss" && isMilady(mode) ? "bossMilady" : k)));
     if (mode.pennant) { if (mode.pennant.appear) items.push(t("bf_pennantLate", { n: mode.pennant.appear })); items.push(t("bf_pennant", { a: mode.pennant.every, b: mode.pennant.smoke })); }
     if (mode.ropes) { items.push(t("bf_ropesSpawn")); items.push(t("bf_ropesRows")); }
     if (mode.candles) items.push(t("bf_candles", { n: mode.candles.burn }));
     if (mode.roll) items.push(t("bf_roll", { n: mode.roll.every, w: mode.roll.warn }));
+    if (mode.fog) items.push(t("bf_fog", { n: mode.fog.rows }));
+    if (mode.falseEvery) items.push(t("bf_false", { n: mode.falseEvery }));
     if (mode.walls && mode.walls.length) items.push(t("bf_walls", { n: COLS - mode.walls.length }));
     if (mode.rubble) items.push(t("bf_rubble"));
     if (mode.lockLimit) items.push(t("bf_locks", { n: mode.lockLimit }));
