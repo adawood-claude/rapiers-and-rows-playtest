@@ -2215,8 +2215,10 @@ body {
       if (G.walls.has(x)) continue;
       ys.sort((a, b) => b - a);
       for (const r of ys) {
-        for (let y = r; y < TOT - 1; y++) G.grid[y][x] = G.grid[y + 1][x];
-        G.grid[TOT - 1][x] = null;
+        // Squares above the hole drop into it, but a ship (Chapter 5) holds its place and its 3 x 2 shape.
+        let y = r;
+        while (y < TOT - 1 && !(G.grid[y + 1][x] && G.grid[y + 1][x].t === "ship")) { G.grid[y][x] = G.grid[y + 1][x]; y++; }
+        G.grid[y][x] = null;
       }
     }
   }
@@ -3469,7 +3471,12 @@ body {
     for (const y of rows) for (const c of G.grid[y]) if (c && (c.t === "table" || c.t === "ship")) { tids.add(c.tid); if (c.t === "ship") sunk.add(c.tid); }
     // A ship sinks when a row it sits in is cleared, like a table breaking (Chapter 5).
     if (sunk.size) {
-      for (const id of sunk) { const sp = G.mode.ships[id - 100]; if (sp) artFx("smuggler-ship-sinking", sp[0] + 1, sp[1] + 0.5, 3, 2, 1.6); }
+      // The effect goes where the ship is now (clears below it bring it down).
+      for (const id of sunk) {
+        let x0 = COLS, y0 = TOT;
+        for (let y = 0; y < TOT; y++) for (let x = 0; x < COLS; x++) { const c = G.grid[y][x]; if (c && c.t === "ship" && c.tid === id) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); } }
+        if (x0 < COLS) artFx("smuggler-ship-sinking", x0 + 1, y0 + 0.5, 3, 2, 1.6);
+      }
       const a = G.shipsTotal - shipsLeft() + sunk.size, b = G.shipsTotal;
       setTimeout(() => { if (G && G.state !== "over") popup(t("shipSunk"), t("shipSunkSub", { a, b })); }, 350);
       sfx("C05", { delay: 0.2 });
@@ -4213,6 +4220,8 @@ body {
       }
       // A new lowest row gives back the lock-delay resets (a piece slid off a ledge gets its full delay).
       if (G.piece.y < G.lowestY) { G.lowestY = G.piece.y; G.resets = 0; }
+      // Mud: landing on it locks the piece on the same tick, before any more input.
+      if (G.mode.mud && grounded() && touchesMud(G.piece)) { lock(); return; }
     } else {
       G.fall = 0;
       // Mud (Chapter 5): a piece that comes to rest on it locks at once, with no time to slide.
