@@ -2441,7 +2441,14 @@ body {
   // on the same rows. A new spot needs w open columns, clear of the old spot by a column.
   function penW() { return (G.mode.pennant && G.mode.pennant.w) || 1; }
   function penStarts() { const w = penW(), o = new Set(openCols()), out = []; for (let c = 0; c + w <= COLS; c++) { let ok = true; for (let i = 0; i < w; i++) if (!o.has(c + i)) ok = false; if (ok) out.push(c); } return out; }
-  function penPick(not) { const w = penW(), st = penStarts(); const a = not == null ? st : st.filter((c) => c + w < not || c > not + w); return a.length ? a[rnd(a.length)] : (not == null ? 0 : not); }
+  function penPick(not) {
+    const w = penW(), all = penStarts();
+    // A marked avalanche column stays clear of the pennant until the rubble lands (Chapter 8).
+    const free = G.avalAim != null ? all.filter((c) => G.avalAim < c || G.avalAim >= c + w) : all, st = free.length ? free : all;
+    const away = (l) => l.filter((c) => c + w < not || c > not + w);
+    const a = not == null ? st : (away(st).length ? away(st) : away(all));
+    return a.length ? a[rnd(a.length)] : (not == null ? 0 : not);
+  }
   function uprightBlade(x, ys) {
     const c0 = cellAt(x, ys[0]); if (!c0 || c0.t !== "piece" || c0.pid !== 5) return false;
     return ys.every((y) => { const c = cellAt(x, y); return c && c.t === "piece" && c.pid === 5 && c.inst === c0.inst; });
@@ -2605,16 +2612,20 @@ body {
     for (const x of cols) if (x !== skip) { const y = surfaceY(x); if (y < ROWS) { G.grid[y][x] = { t: "snow", v: rnd(3) }; n++; } }
     if (n) { popup(t("snowfall"), t("snowfallSub")); sfx("A02", { rate: 0.6 }); }
   }
-  // Avalanche targets: open columns not under the pennant, with room for the rubble (any open column if none has room).
+  // Avalanche targets: open columns not under the pennant or its next spot, preferring room for all the rubble with
+  // 4 rows to spare, then room for all of it, then for some. Never a full column; none if no column has room.
   function avalancheTargets() {
     const amt = G.mode.avalanche.amount || 3, pc = new Set();
-    if (G.pen) for (let i = 0; i < G.pen.w; i++) pc.add(G.pen.col + i);
-    const open = openCols().filter((x) => !pc.has(x)), roomy = open.filter((x) => surfaceY(x) + amt <= ROWS - 4);
-    return roomy.length ? roomy : open;
+    if (G.pen) for (let i = 0; i < G.pen.w; i++) { pc.add(G.pen.col + i); pc.add(G.pen.next + i); }
+    const open = openCols().filter((x) => !pc.has(x));
+    for (const lim of [ROWS - 4, ROWS, ROWS + amt - 1]) { const ok = open.filter((x) => surfaceY(x) + amt <= lim); if (ok.length) return ok; }
+    return [];
   }
   function pourAvalanche(x, amount) {
     let y = surfaceY(x);
-    for (let n = 0; n < amount && y < ROWS; n++, y++) G.grid[y][x] = { t: "rock", v: rnd(3) };
+    let n = 0;
+    for (; n < amount && y < ROWS; n++, y++) G.grid[y][x] = { t: "rock", v: rnd(3) };
+    if (!n) return;
     popup(t("avalanche"), t("avalancheSub")); sfx("D05", { rate: 0.7 }); FX.shake = Math.max(FX.shake, 0.4);
   }
   const HZ_HINTS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss", "guards", "candles", "mud", "roll", "ships", "fog", "ice", "falseEvery", "clock", "dancers", "studs", "snow", "avalanche"];
@@ -3065,19 +3076,6 @@ body {
       ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke(); ctx.restore();
       if (sprOk("harpoon-head")) ctx.drawImage(SPR["harpoon-head"], px - cs * 1.1, cs * 1.6, cs * 2.2, cs * 2.2);
       ctx.fillStyle = "rgba(220, 60, 60, 0.95)"; ctx.font = boardFont(0.7); ctx.textAlign = "center"; ctx.fillText(String(G.harpLeft), px, cs * 1.4);
-    }
-    // Avalanche (Chapter 8): a pale band down the marked column, the warning flag at its top and the pieces left.
-    if (G.avalAim != null) {
-      const x0 = G.avalAim * cs, px = x0 + cs / 2;
-      ctx.fillStyle = "rgba(255, 255, 255, " + (0.12 + 0.08 * Math.sin(now * 6)).toFixed(3) + ")"; ctx.fillRect(x0, 0, cs, H);
-      const sz = cs * 1.1, sy = cs * 0.05;
-      if (sprOk("avalanche-warning")) ctx.drawImage(SPR["avalanche-warning"], px - sz / 2, sy, sz, sz);
-      else {
-        ctx.save(); ctx.fillStyle = "#c8323c"; ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1.5, sz * 0.06);
-        ctx.beginPath(); ctx.moveTo(px - sz * 0.38, sy + sz * 0.18); ctx.lineTo(px, sy + sz * 0.56); ctx.lineTo(px + sz * 0.38, sy + sz * 0.18); ctx.lineTo(px + sz * 0.38, sy + sz * 0.42);
-        ctx.lineTo(px, sy + sz * 0.82); ctx.lineTo(px - sz * 0.38, sy + sz * 0.42); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-      }
-      ctx.fillStyle = "rgba(255, 255, 255, 0.95)"; ctx.font = boardFont(0.7); ctx.textAlign = "center"; ctx.fillText(String(G.avalLeft), px, cs * 1.75);
     }
     if (G.reticles) for (const x of G.reticles) {
       const y = surfaceY(x);
@@ -5031,6 +5029,20 @@ body {
         ctx.lineTo(sz * 0.38, sz * 0.12); ctx.lineTo(-sz * 0.05, sz * 0.12); ctx.lineTo(-sz * 0.05, sz * 0.3); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
+    }
+    // Avalanche (Chapter 8), drawn before the squares so it never hides one: a pale band down the marked column, the warning flag at its top and the pieces left.
+    if (G.mode && G.avalAim != null) {
+      const now = performance.now() / 1000;
+      const x0 = G.avalAim * cs, px = x0 + cs / 2;
+      ctx.fillStyle = "rgba(255, 255, 255, " + (0.12 + 0.08 * Math.sin(now * 6)).toFixed(3) + ")"; ctx.fillRect(x0, 0, cs, H);
+      const sz = cs * 1.1, sy = cs * 0.05;
+      if (sprOk("avalanche-warning")) ctx.drawImage(SPR["avalanche-warning"], px - sz / 2, sy, sz, sz);
+      else {
+        ctx.save(); ctx.fillStyle = "#c8323c"; ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1.5, sz * 0.06);
+        ctx.beginPath(); ctx.moveTo(px - sz * 0.38, sy + sz * 0.18); ctx.lineTo(px, sy + sz * 0.56); ctx.lineTo(px + sz * 0.38, sy + sz * 0.18); ctx.lineTo(px + sz * 0.38, sy + sz * 0.42);
+        ctx.lineTo(px, sy + sz * 0.82); ctx.lineTo(px - sz * 0.38, sy + sz * 0.42); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+      ctx.fillStyle = "rgba(255, 255, 255, 0.95)"; ctx.font = boardFont(0.7); ctx.textAlign = "center"; ctx.fillText(String(G.avalLeft), px, cs * 1.75);
     }
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const cell = G.grid[y][x];
