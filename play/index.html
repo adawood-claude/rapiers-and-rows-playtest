@@ -592,6 +592,17 @@ body {
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s34">I</button><button class="roundbtn" data-mode="s34r2">II</button><button class="roundbtn" data-mode="s34r3">III</button></div>
       <button class="modebtn" data-mode="s35"><span class="tag">3.5</span><span data-i18n="mode_s35"></span><span class="sub" data-i18n="sub_s35"></span></button>
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s35">I</button><button class="roundbtn" data-mode="s35r2">II</button><button class="roundbtn" data-mode="s35r3">III</button></div>
+      <p class="chap" data-i18n="chap4">Chapter 4: The Louvre by Candlelight</p>
+      <button class="modebtn" data-mode="s41"><span class="tag">4.1</span><span data-i18n="mode_s41"></span><span class="sub" data-i18n="sub_s41"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s41">I</button></div>
+      <button class="modebtn" data-mode="s42"><span class="tag">4.2</span><span data-i18n="mode_s42"></span><span class="sub" data-i18n="sub_s42"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s42">I</button></div>
+      <button class="modebtn" data-mode="s43"><span class="tag">4.3</span><span data-i18n="mode_s43"></span><span class="sub" data-i18n="sub_s43"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s43">I</button></div>
+      <button class="modebtn" data-mode="s44"><span class="tag">4.4</span><span data-i18n="mode_s44"></span><span class="sub" data-i18n="sub_s44"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s44">I</button></div>
+      <button class="modebtn" data-mode="s45"><span class="tag">4.5</span><span data-i18n="mode_s45"></span><span class="sub" data-i18n="sub_s45"></span></button>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s45">I</button></div>
     </div>
   </div>
   <div class="card mpage" data-page="endless" hidden>
@@ -1367,13 +1378,17 @@ body {
   Object.assign(I18N.es, {"endlessSub": "Estándar y el Desafío", "settingsSub": "Sonido, música, dificultad", "feedbackSub": "Cuéntanos qué te parece", "leaderboardsSubWeb": "Mejores puntuaciones"});
   Object.assign(I18N.th, {"endlessSub": "แบบมาตรฐานและด่านทดสอบ", "settingsSub": "เสียง ดนตรี ระดับความยาก", "feedbackSub": "บอกเราว่าคุณคิดอย่างไร", "leaderboardsSubWeb": "คะแนนสูงสุด"});
   // Menu pages and story unlocks (Nov 2026), same wording as the iOS app.
-  Object.assign(I18N.en, {"storyAbout": "Chase Rochefort from Paris to La Rochelle. Beat each round to unlock the next.", "beginQuest": "Begin the Quest", "newQuest": "New Quest", "chapters": "Chapters", "progressLine": "{n} of 45 boards unlocked", "newQuestTitle": "Start a new quest?", "newQuestWipe": "This clears your story progress and Gambit Medals. You'll start again at 1.1.", "newQuestGo": "Start New Quest", "chooseDifficulty": "Choose your difficulty", "changeLater": "You can change it any time in Settings.", "locked": "Locked", "selectBoard": "Select Board", "selectBoardTag": "Testing only", "privacy": "Privacy policy", "resetStory": "Reset story progress", "resetStoryTitle": "Reset story progress?", "resetStoryBody": "Every board except 1.1 Round I will be locked again, and your Gambit Medals cleared. Endless and Gauntlet bests are kept.", "reset": "Reset", "endlessModes": "Standard or the Gauntlet, at the difficulty you pick here.", "difficulty": "Difficulty", "selectBoardNote": "Testing only: every board is open here. In the app this page appears only in TestFlight builds."});
-  Object.assign(I18N.es, {"storyAbout": "Persigue a Rochefort de París a La Rochelle. Supera cada ronda para desbloquear la siguiente.", "beginQuest": "Comenzar la aventura", "newQuest": "Nueva aventura", "chapters": "Capítulos", "progressLine": "{n} de 45 tableros desbloqueados", "newQuestTitle": "¿Empezar una nueva aventura?", "newQuestWipe": "Se borrarán tu progreso en la historia y tus medallas de gambito. Empezarás de nuevo en el 1.1.", "newQuestGo": "Empezar nueva aventura", "chooseDifficulty": "Elige la dificultad", "changeLater": "Puedes cambiarla cuando quieras en Ajustes.", "locked": "Bloqueado", "selectBoard": "Elegir tablero", "selectBoardTag": "Solo para pruebas", "privacy": "Política de privacidad", "resetStory": "Reiniciar el progreso de la historia", "resetStoryTitle": "¿Reiniciar el progreso de la historia?", "resetStoryBody": "Todos los tableros salvo el 1.1 Ronda I volverán a bloquearse y se borrarán tus medallas de gambito. Se conservan tus récords de Sin fin y Desafío.", "reset": "Reiniciar", "endlessModes": "Estándar o el Desafío, con la dificultad que elijas aquí.", "difficulty": "Dificultad", "selectBoardNote": "Solo para pruebas: aquí todos los tableros están abiertos. En la app, esta página solo aparece en las versiones de TestFlight."});
-  Object.assign(I18N.th, {"storyAbout": "ไล่ตามโรชฟอร์ตจากปารีสไปจนถึงลาโรแชล ชนะแต่ละรอบเพื่อปลดล็อกรอบถัดไป", "beginQuest": "เริ่มการผจญภัย", "newQuest": "การผจญภัยครั้งใหม่", "chapters": "บท", "progressLine": "ปลดล็อกแล้ว {n} จาก 45 กระดาน", "newQuestTitle": "เริ่มการผจญภัยครั้งใหม่หรือไม่", "newQuestWipe": "ความคืบหน้าในเนื้อเรื่องและเหรียญแกมบิตจะถูกล้าง คุณจะเริ่มใหม่ที่ 1.1", "newQuestGo": "เริ่มการผจญภัยครั้งใหม่", "chooseDifficulty": "เลือกระดับความยาก", "changeLater": "เปลี่ยนได้ทุกเมื่อในการตั้งค่า", "locked": "ล็อกอยู่", "selectBoard": "เลือกกระดาน", "selectBoardTag": "สำหรับทดสอบเท่านั้น", "privacy": "นโยบายความเป็นส่วนตัว", "resetStory": "รีเซ็ตความคืบหน้าเนื้อเรื่อง", "resetStoryTitle": "รีเซ็ตความคืบหน้าเนื้อเรื่องหรือไม่", "resetStoryBody": "ทุกกระดานยกเว้น 1.1 รอบที่ 1 จะถูกล็อกอีกครั้ง และเหรียญแกมบิตจะถูกล้าง สถิติสูงสุดของโหมดไม่รู้จบและด่านทดสอบยังคงอยู่", "reset": "รีเซ็ต", "endlessModes": "แบบมาตรฐานหรือด่านทดสอบ ตามระดับความยากที่คุณเลือกที่นี่", "difficulty": "ระดับความยาก", "selectBoardNote": "สำหรับทดสอบเท่านั้น: ทุกกระดานเปิดอยู่ที่นี่ ในแอป หน้านี้จะแสดงเฉพาะในเวอร์ชัน TestFlight"});
+  Object.assign(I18N.en, {"storyAbout": "Chase Rochefort from Paris to La Rochelle. Beat each round to unlock the next.", "beginQuest": "Begin the Quest", "newQuest": "New Quest", "chapters": "Chapters", "progressLine": "{n} of {total} boards unlocked", "newQuestTitle": "Start a new quest?", "newQuestWipe": "This clears your story progress and Gambit Medals. You'll start again at 1.1.", "newQuestGo": "Start New Quest", "chooseDifficulty": "Choose your difficulty", "changeLater": "You can change it any time in Settings.", "locked": "Locked", "selectBoard": "Select Board", "selectBoardTag": "Testing only", "privacy": "Privacy policy", "resetStory": "Reset story progress", "resetStoryTitle": "Reset story progress?", "resetStoryBody": "Every board except 1.1 Round I will be locked again, and your Gambit Medals cleared. Endless and Gauntlet bests are kept.", "reset": "Reset", "endlessModes": "Standard or the Gauntlet, at the difficulty you pick here.", "difficulty": "Difficulty", "selectBoardNote": "Testing only: every board is open here. In the app this page appears only in TestFlight builds."});
+  Object.assign(I18N.es, {"storyAbout": "Persigue a Rochefort de París a La Rochelle. Supera cada ronda para desbloquear la siguiente.", "beginQuest": "Comenzar la aventura", "newQuest": "Nueva aventura", "chapters": "Capítulos", "progressLine": "{n} de {total} tableros desbloqueados", "newQuestTitle": "¿Empezar una nueva aventura?", "newQuestWipe": "Se borrarán tu progreso en la historia y tus medallas de gambito. Empezarás de nuevo en el 1.1.", "newQuestGo": "Empezar nueva aventura", "chooseDifficulty": "Elige la dificultad", "changeLater": "Puedes cambiarla cuando quieras en Ajustes.", "locked": "Bloqueado", "selectBoard": "Elegir tablero", "selectBoardTag": "Solo para pruebas", "privacy": "Política de privacidad", "resetStory": "Reiniciar el progreso de la historia", "resetStoryTitle": "¿Reiniciar el progreso de la historia?", "resetStoryBody": "Todos los tableros salvo el 1.1 Ronda I volverán a bloquearse y se borrarán tus medallas de gambito. Se conservan tus récords de Sin fin y Desafío.", "reset": "Reiniciar", "endlessModes": "Estándar o el Desafío, con la dificultad que elijas aquí.", "difficulty": "Dificultad", "selectBoardNote": "Solo para pruebas: aquí todos los tableros están abiertos. En la app, esta página solo aparece en las versiones de TestFlight."});
+  Object.assign(I18N.th, {"storyAbout": "ไล่ตามโรชฟอร์ตจากปารีสไปจนถึงลาโรแชล ชนะแต่ละรอบเพื่อปลดล็อกรอบถัดไป", "beginQuest": "เริ่มการผจญภัย", "newQuest": "การผจญภัยครั้งใหม่", "chapters": "บท", "progressLine": "ปลดล็อกแล้ว {n} จาก {total} กระดาน", "newQuestTitle": "เริ่มการผจญภัยครั้งใหม่หรือไม่", "newQuestWipe": "ความคืบหน้าในเนื้อเรื่องและเหรียญแกมบิตจะถูกล้าง คุณจะเริ่มใหม่ที่ 1.1", "newQuestGo": "เริ่มการผจญภัยครั้งใหม่", "chooseDifficulty": "เลือกระดับความยาก", "changeLater": "เปลี่ยนได้ทุกเมื่อในการตั้งค่า", "locked": "ล็อกอยู่", "selectBoard": "เลือกกระดาน", "selectBoardTag": "สำหรับทดสอบเท่านั้น", "privacy": "นโยบายความเป็นส่วนตัว", "resetStory": "รีเซ็ตความคืบหน้าเนื้อเรื่อง", "resetStoryTitle": "รีเซ็ตความคืบหน้าเนื้อเรื่องหรือไม่", "resetStoryBody": "ทุกกระดานยกเว้น 1.1 รอบที่ 1 จะถูกล็อกอีกครั้ง และเหรียญแกมบิตจะถูกล้าง สถิติสูงสุดของโหมดไม่รู้จบและด่านทดสอบยังคงอยู่", "reset": "รีเซ็ต", "endlessModes": "แบบมาตรฐานหรือด่านทดสอบ ตามระดับความยากที่คุณเลือกที่นี่", "difficulty": "ระดับความยาก", "selectBoardNote": "สำหรับทดสอบเท่านั้น: ทุกกระดานเปิดอยู่ที่นี่ ในแอป หน้านี้จะแสดงเฉพาะในเวอร์ชัน TestFlight"});
   // Story passages for Round I briefings (synced with iOS, 27 Nov 2026).
   Object.assign(I18N.en, {"intro_s12": "René crashes back through the tavern. The guards throw the tables over to bar his way, and he'll have to break through every one.", "intro_s13": "The only way out is down. In the wine cellar the guards have walled off the passage, and the stairs behind René fill with boots.", "intro_s14": "René reaches the city gate just as the portcullis starts to fall. One cannon shot at a time, he has to keep it open long enough to slip through.", "intro_s15": "On the rooftops, Rochefort is waiting with his blade drawn. Strike where his red pennant flies, and watch for the smoke he throws to blind you.", "intro_s22": "The dockhand points René to a warehouse stacked with crates of stolen powder. Every crate he smashes is one less barrel for Rochefort's buyers.", "intro_s23": "The galleon cannot sail until the tide comes in. While the water is low, René works his way along the quay toward her.", "intro_s24": "René slips aboard and climbs into the rigging, swinging from rope to rope. He only has to hold on until the crew gives up the search.", "intro_s25": "Rochefort has seen him. The galleon's harpoons chain the deck, and only great blows will sink her before she reaches open sea.", "intro_s32": "The enemy battery answers with fire. Flames leap from gun to gun, and René must keep clearing the line before the whole position burns.", "intro_s33": "Powder and shot roll into the fortress along the supply lines. Cut them off quickly, before the next cart gets through.", "intro_s34": "The King's fleet waits offshore for a signal. Light every beacon on the towers to call them in.", "intro_s35": "The final assault. Somewhere above the walls, Rochefort holds the bastion and René's family rapier. This time he will not escape."});
   Object.assign(I18N.es, {"intro_s12": "René vuelve a cruzar la taberna a toda prisa. Los guardias vuelcan las mesas para cerrarle el paso, y tendrá que romperlas todas.", "intro_s13": "La única salida está abajo. En la bodega, los guardias han tapiado el pasillo, y la escalera a espaldas de René se llena de botas.", "intro_s14": "René llega a la puerta de la ciudad justo cuando empieza a caer el rastrillo. Disparo a disparo, debe mantenerlo abierto el tiempo suficiente para escapar.", "intro_s15": "En los tejados, Rochefort espera con la espada desenvainada. Ataca donde ondea su banderín rojo y cuidado con el humo que lanza para cegarte.", "intro_s22": "El estibador señala a René un almacén repleto de cajas de pólvora robada. Cada caja que destroza es un barril menos para los compradores de Rochefort.", "intro_s23": "El galeón no puede zarpar hasta que suba la marea. Mientras el agua está baja, René avanza por el muelle hacia él.", "intro_s24": "René sube a bordo a escondidas y trepa por el aparejo, balanceándose de cuerda en cuerda. Solo tiene que aguantar hasta que la tripulación deje de buscarlo.", "intro_s25": "Rochefort lo ha visto. Los arpones del galeón encadenan la cubierta, y solo golpes enormes lo hundirán antes de que llegue a mar abierto.", "intro_s32": "La batería enemiga responde con fuego. Las llamas saltan de cañón en cañón, y René debe seguir despejando la línea antes de que arda toda la posición.", "intro_s33": "La pólvora y la munición entran en la fortaleza por las líneas de suministro. Córtalas deprisa, antes de que pase la siguiente carreta.", "intro_s34": "La flota del Rey espera mar adentro una señal. Enciende todas las balizas de las torres para llamarla.", "intro_s35": "El asalto final. En algún lugar sobre las murallas, Rochefort defiende el bastión con el estoque de la familia de René. Esta vez no escapará."});
   Object.assign(I18N.th, {"intro_s12": "เรอเนพุ่งกลับเข้าไปในโรงเตี๊ยม ทหารองครักษ์พลิกโต๊ะขวางทาง และเขาต้องทำลายให้หมดทุกตัว", "intro_s13": "ทางออกเดียวคือลงไปข้างล่าง ในห้องเก็บไวน์ ทหารองครักษ์ปิดทางเดินไว้ และบันไดด้านหลังเรอเนเต็มไปด้วยเสียงรองเท้าบูท", "intro_s14": "เรอเนมาถึงประตูเมืองพอดีกับที่ประตูลูกกรงเริ่มเลื่อนลง เขาต้องยิงปืนใหญ่ทีละนัดเพื่อยันมันไว้ให้นานพอจะลอดออกไปได้", "intro_s15": "บนหลังคา โรชฟอร์รออยู่พร้อมดาบในมือ จู่โจมตรงที่ธงสีแดงของเขาโบกสะบัด และระวังควันที่เขาขว้างมาเพื่อบังตา", "intro_s22": "กรรมกรท่าเรือชี้ให้เรอเนไปที่โกดังที่มีลังดินปืนที่ขโมยมาซ้อนกันเต็ม ทุกลังที่เขาทุบคือดินปืนที่ลูกค้าของโรชฟอร์จะไม่ได้รับ", "intro_s23": "เรือใบกาเลียนออกเดินทางไม่ได้จนกว่าน้ำจะขึ้น ระหว่างที่น้ำยังลง เรอเนค่อย ๆ ไล่ไปตามท่าเรือเข้าหามัน", "intro_s24": "เรอเนแอบขึ้นเรือและปีนขึ้นไปบนเสากระโดง เหวี่ยงตัวจากเชือกหนึ่งไปอีกเชือก เขาแค่ต้องเกาะไว้จนกว่าลูกเรือจะเลิกค้นหา", "intro_s25": "โรชฟอร์เห็นเขาแล้ว ฉมวกของเรือใบกาเลียนล่ามโซ่ไว้ทั่วดาดฟ้า และมีเพียงการโจมตีครั้งใหญ่เท่านั้นที่จะจมมันได้ก่อนออกสู่ทะเลเปิด", "intro_s32": "ฐานปืนใหญ่ของศัตรูตอบโต้ด้วยไฟ เปลวไฟกระโดดจากปืนกระบอกหนึ่งไปอีกกระบอก และเรอเนต้องเคลียร์แนวไว้ก่อนที่ทั้งที่มั่นจะลุกไหม้", "intro_s33": "ดินปืนและกระสุนไหลเข้าสู่ป้อมตามเส้นทางเสบียง ตัดมันให้เร็ว ก่อนที่เกวียนเล่มต่อไปจะผ่านเข้าไปได้", "intro_s34": "กองเรือของพระราชารอสัญญาณอยู่นอกชายฝั่ง จุดสัญญาณไฟบนหอทุกดวงเพื่อเรียกพวกเขาเข้ามา", "intro_s35": "การบุกครั้งสุดท้าย ที่ไหนสักแห่งเหนือกำแพง โรชฟอร์ยึดป้อมไว้พร้อมดาบเรเปียร์ประจำตระกูลของเรอเน คราวนี้เขาจะหนีไม่พ้น"});
+  // Chapter 4 (E3-01 skeleton, synced with iOS): titles, rules and story text.
+  Object.assign(I18N.en, {"chap4": "Chapter 4: The Louvre by Candlelight", "chap5": "Chapter 5: The Road to the Channel", "chap6": "Chapter 6: London Fog", "chap7": "Chapter 7: The Queen's Ball", "chap8": "Chapter 8: The Alpine Pass", "chap9": "Chapter 9: Venice and the Inland Sea", "chap10": "Chapter 10: The Day of the Dupes", "mode_s41": "The Duel at the Carmes", "mode_s42": "The Louvre Corridors", "mode_s43": "The Queen's Chambers", "mode_s44": "Rooftops of the Marais", "mode_s45": "Jussac, Captain of the Guards", "sub_s41": "Break 11 marching guards in 90 pieces · speed 5 · blasts off", "sub_s42": "Clear 20 rows by candlelight · speed 5 · blasts off", "sub_s43": "Clear 16 rows by candlelight in a narrow room · speed 6 · blasts off", "sub_s44": "Break 8 marching guards in the wind in 80 pieces · speed 6 · blasts off", "sub_s45": "Boss · break 2 waves of formations in 100 pieces · speed 6 · blasts on", "bfg_guards": "Break all {n} marching guards by clearing the rows they stand in.", "bfg_guardsWaves": "Break {w} waves of marching guards ({n} in all) by clearing the rows they stand in.", "goalGuards": "Guards broken · {a} of {b}", "hint_hz_guards": "Lines of guards march one square after every piece and turn around when they bump into something. Block them with pieces, then fill their row to break them. A guard counts as a filled square.", "hint_hz_candles": "The board is dark except near lit candles. Each candle burns down and goes out; clear its row to relight it. The falling piece and its landing glow are always visible.", "bf_candles": "Each candle goes out after {n} pieces unless its row is cleared.", "candleRelit": "Candle relit!", "candleOut": "A candle goes out", "candleOutSub": "Clear its row to relight it", "guardsWave": "Fresh guards!", "guardsWaveSub": "Wave {a} of {b}", "story-4-opening-01": "Paris, winter 1628. A red-sealed letter calls René to the Louvre at midnight. Queen Anne's twelve diamond studs, the King's own gift, have vanished from her jewel case. And the King has asked her to wear them at the city's great ball, twelve days from now.", "story-4-opening-02": "Behind the Carmes-Déchaux convent, René finds a lone musketeer facing five of the Cardinal's Guards. He draws without a second thought. When the dust settles, the stranger sheathes his sword and bows. \"Athos,\" he says. \"I owe you one, young d'Aubrac.\"", "story-4-ending-01": "Captain Jussac lies beaten among the guttering candles. In his coat René finds a perfumed note in a woman's hand, sealed with a fleur-de-lis. Athos goes pale. \"I know that seal,\" he says quietly. \"Milady de Winter.\"", "story-4-ending-02": "A maid's whisper confirms it: Milady left Paris before dawn, bound for the coast with a letter for London. René and Athos saddle their horses. Somewhere on the road north waits an old friend of Athos who never misses a fight.", "intro_s42": "The Louvre at night: endless corridors, half the candles out. Every shadow could hide a guard, and the further René goes, the darker it gets.", "intro_s43": "The Queen's chambers are narrow and silent. The thief came this way, and René will have to find the trail by the light of a few candles.", "intro_s44": "A guard spots them on the stairs. Over the snowy roofs of the Marais, René and Athos run, with Jussac's men marching in step behind them.", "intro_s45": "Captain Jussac blocks the Louvre's great gallery with a wall of red tabards. Break his formations, and he'll have to face René alone."});
+  Object.assign(I18N.es, {"chap4": "Capítulo 4: El Louvre a la luz de las velas", "chap5": "Capítulo 5: El camino al Canal", "chap6": "Capítulo 6: Niebla en Londres", "chap7": "Capítulo 7: El baile de la Reina", "chap8": "Capítulo 8: El paso de los Alpes", "chap9": "Capítulo 9: Venecia y el mar interior", "chap10": "Capítulo 10: La Jornada de los Engañados", "mode_s41": "El duelo de los Carmelitas", "mode_s42": "Los pasillos del Louvre", "mode_s43": "Los aposentos de la Reina", "mode_s44": "Los tejados del Marais", "mode_s45": "Jussac, capitán de la guardia", "sub_s41": "Derrota a 11 guardias en marcha en 90 piezas · velocidad 5 · sin explosiones", "sub_s42": "Limpia 20 filas a la luz de las velas · velocidad 5 · sin explosiones", "sub_s43": "Limpia 16 filas a la luz de las velas en un cuarto estrecho · velocidad 6 · sin explosiones", "sub_s44": "Derrota a 8 guardias en marcha con viento en 80 piezas · velocidad 6 · sin explosiones", "sub_s45": "Jefe · derrota 2 oleadas de formaciones en 100 piezas · velocidad 6 · explosiones sí", "bfg_guards": "Derrota a los {n} guardias en marcha limpiando las filas donde están.", "bfg_guardsWaves": "Derrota {w} oleadas de guardias en marcha ({n} en total) limpiando las filas donde están.", "goalGuards": "Guardias derrotados · {a} de {b}", "hint_hz_guards": "Las filas de guardias avanzan una casilla tras cada pieza y dan la vuelta al chocar con algo. Bloquéalas con piezas y luego completa su fila para derrotarlas. Un guardia cuenta como casilla llena.", "hint_hz_candles": "El tablero está a oscuras salvo cerca de las velas encendidas. Cada vela se consume y se apaga; limpia su fila para volver a encenderla. La pieza que cae y el brillo donde aterrizará siempre se ven.", "bf_candles": "Cada vela se apaga tras {n} piezas si no limpias su fila.", "candleRelit": "¡Vela encendida!", "candleOut": "Se apaga una vela", "candleOutSub": "Limpia su fila para encenderla", "guardsWave": "¡Llegan más guardias!", "guardsWaveSub": "Oleada {a} de {b}", "story-4-opening-01": "París, invierno de 1628. Una carta con sello rojo llama a René al Louvre a medianoche. Los doce herretes de diamantes de la reina Ana, regalo del propio Rey, han desaparecido de su joyero. Y el Rey le ha pedido que los luzca en el gran baile de la ciudad, dentro de doce días.", "story-4-opening-02": "Detrás del convento de los Carmelitas Descalzos, René encuentra a un mosquetero solo frente a cinco guardias del Cardenal. Desenvaina sin pensarlo dos veces. Cuando se asienta el polvo, el desconocido envaina su espada y se inclina. «Athos», dice. «Te debo una, joven d'Aubrac.»", "story-4-ending-01": "El capitán Jussac yace vencido entre las velas que se apagan. En su casaca, René encuentra una nota perfumada escrita por una mano de mujer, sellada con una flor de lis. Athos palidece. «Conozco ese sello», dice en voz baja. «Milady de Winter.»", "story-4-ending-02": "El susurro de una doncella lo confirma: Milady salió de París antes del alba, rumbo a la costa con una carta para Londres. René y Athos ensillan los caballos. En algún punto del camino al norte espera un viejo amigo de Athos que nunca se pierde una pelea.", "intro_s42": "El Louvre de noche: pasillos interminables, la mitad de las velas apagadas. Cada sombra podría ocultar a un guardia, y cuanto más avanza René, más oscuro se vuelve.", "intro_s43": "Los aposentos de la Reina son estrechos y silenciosos. El ladrón pasó por aquí, y René tendrá que seguir el rastro a la luz de unas pocas velas.", "intro_s44": "Un guardia los descubre en la escalera. René y Athos huyen por los tejados nevados del Marais, con los hombres de Jussac marchando al paso tras ellos.", "intro_s45": "El capitán Jussac cierra la gran galería del Louvre con un muro de casacas rojas. Rompe sus formaciones y tendrá que enfrentarse a René en solitario."});
+  Object.assign(I18N.th, {"chap4": "บทที่ 4: ลูฟวร์ใต้แสงเทียน", "chap5": "บทที่ 5: เส้นทางสู่ช่องแคบ", "chap6": "บทที่ 6: หมอกแห่งลอนดอน", "chap7": "บทที่ 7: งานเต้นรำของพระราชินี", "chap8": "บทที่ 8: ช่องเขาแอลป์", "chap9": "บทที่ 9: เวนิสและทะเลใน", "chap10": "บทที่ 10: วันแห่งคนถูกหลอก", "mode_s41": "ดวลที่คอนแวนต์คาร์เมไลต์", "mode_s42": "ทางเดินในลูฟวร์", "mode_s43": "ห้องพระราชินี", "mode_s44": "หลังคาย่านมาเรส์", "mode_s45": "ฌูว์ซัก หัวหน้าทหารองครักษ์", "sub_s41": "ทำลายทหารเดินแถว 11 นายใน 90 ชิ้น · ความเร็ว 5 · ปิดระเบิด", "sub_s42": "เคลียร์ 20 แถวใต้แสงเทียน · ความเร็ว 5 · ปิดระเบิด", "sub_s43": "เคลียร์ 16 แถวใต้แสงเทียนในห้องแคบ · ความเร็ว 6 · ปิดระเบิด", "sub_s44": "ทำลายทหารเดินแถว 8 นายกลางลมแรงใน 80 ชิ้น · ความเร็ว 6 · ปิดระเบิด", "sub_s45": "บอส · ทำลายแถวทหาร 2 ระลอกใน 100 ชิ้น · ความเร็ว 6 · เปิดระเบิด", "bfg_guards": "ทำลายทหารเดินแถวทั้ง {n} นายโดยเคลียร์แถวที่พวกเขายืนอยู่", "bfg_guardsWaves": "ทำลายทหารเดินแถว {w} ระลอก (รวม {n} นาย) โดยเคลียร์แถวที่พวกเขายืนอยู่", "goalGuards": "ทหารที่ทำลายแล้ว · {a} จาก {b}", "hint_hz_guards": "แถวทหารเดินหนึ่งช่องหลังทุกชิ้น และหันกลับเมื่อชนสิ่งใด ใช้ชิ้นส่วนขวางไว้ แล้วเติมแถวของพวกเขาให้เต็มเพื่อทำลาย ทหารนับเป็นช่องที่เต็มแล้ว", "hint_hz_candles": "กระดานมืด ยกเว้นบริเวณใกล้เทียนที่จุดอยู่ เทียนแต่ละเล่มจะค่อย ๆ มอดและดับไป เคลียร์แถวของมันเพื่อจุดใหม่ ชิ้นที่กำลังตกและแสงตรงจุดที่จะลงมองเห็นได้เสมอ", "bf_candles": "เทียนแต่ละเล่มจะดับหลัง {n} ชิ้น หากไม่เคลียร์แถวของมัน", "candleRelit": "จุดเทียนใหม่แล้ว!", "candleOut": "เทียนดับไปหนึ่งเล่ม", "candleOutSub": "เคลียร์แถวของมันเพื่อจุดใหม่", "guardsWave": "ทหารชุดใหม่มาแล้ว!", "guardsWaveSub": "ระลอก {a} จาก {b}", "story-4-opening-01": "ปารีส ฤดูหนาว ค.ศ. 1628 จดหมายผนึกครั่งแดงเรียกเรอเนไปพระราชวังลูฟวร์ตอนเที่ยงคืน เข็มกลัดเพชรสิบสองเม็ดของพระราชินีแอนน์ ของขวัญจากพระราชาเอง หายไปจากหีบเครื่องเพชร และพระราชาทรงขอให้พระนางสวมมันในงานเต้นรำใหญ่ของเมือง อีกสิบสองวันข้างหน้า", "story-4-opening-02": "หลังคอนแวนต์คาร์เมไลต์ เรอเนพบทหารเสือคนหนึ่งยืนสู้กับทหารองครักษ์ของพระคาร์ดินัลห้าคนตามลำพัง เขาชักดาบโดยไม่ลังเล เมื่อฝุ่นจางลง ชายแปลกหน้าเก็บดาบเข้าฝักและโค้งคำนับ \"อาโทส\" เขาบอก \"ข้าติดหนี้เจ้า เจ้าหนุ่มโดบรัก\"", "story-4-ending-01": "กัปตันฌูว์ซักนอนพ่ายแพ้ท่ามกลางเทียนที่ริบหรี่ ในเสื้อของเขา เรอเนพบจดหมายอบน้ำหอมเขียนด้วยลายมือผู้หญิง ผนึกด้วยตราดอกลิลลี่ อาโทสหน้าซีด \"ข้ารู้จักตรานี้\" เขาพูดเบา ๆ \"มิลาดี เดอ วินเทอร์\"", "story-4-ending-02": "เสียงกระซิบของสาวใช้คนหนึ่งยืนยันว่า มิลาดีออกจากปารีสก่อนรุ่งสาง มุ่งหน้าไปชายฝั่งพร้อมจดหมายถึงลอนดอน เรอเนกับอาโทสผูกอานม้า ที่ไหนสักแห่งบนเส้นทางขึ้นเหนือ มีเพื่อนเก่าของอาโทสที่ไม่เคยพลาดการต่อสู้สักครั้งรออยู่", "intro_s42": "ลูฟวร์ยามค่ำคืน ทางเดินยาวไม่สิ้นสุด เทียนดับไปครึ่งหนึ่ง ทุกเงามืดอาจมีทหารองครักษ์ซ่อนอยู่ และยิ่งเรอเนเดินลึกเข้าไป ก็ยิ่งมืดลง", "intro_s43": "ห้องของพระราชินีทั้งแคบและเงียบงัน ขโมยผ่านมาทางนี้ และเรอเนต้องตามรอยด้วยแสงเทียนเพียงไม่กี่เล่ม", "intro_s44": "ทหารองครักษ์คนหนึ่งเห็นพวกเขาบนบันได เรอเนกับอาโทสวิ่งหนีข้ามหลังคาที่ปกคลุมด้วยหิมะของย่านมาเรส์ โดยมีลูกน้องของฌูว์ซักเดินแถวตามมาติด ๆ", "intro_s45": "กัปตันฌูว์ซักปิดระเบียงใหญ่ของลูฟวร์ด้วยกำแพงเสื้อคลุมสีแดง ทำลายแถวของเขาให้ได้ แล้วเขาจะต้องเผชิญหน้ากับเรอเนตามลำพัง"});
   let lang = "en";
   function t(key, vars) {
     let s = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : I18N.en[key];
@@ -1476,7 +1491,13 @@ body {
     s34r3: { base: "s34", round: 3, next: "s35", speed: 8, beacons: [[2, 3], [12, 7], [7, 11]], harpoon: 8, lockLimit: 90, goal: { type: "beacons" }, blasts: false },
     s35: { title: "3.5 Boss: The Fortress Bastion", base: "s35", round: 1, next: "s35r2", speed: 7, boss: { hp: 4000, mortar: 12, frags: 2 }, goal: { type: "boss" }, blasts: true },
     s35r2: { base: "s35", round: 2, next: "s35r3", speed: 8, boss: { hp: 6000, mortar: 12, frags: 2 }, fire: { spread: 3 }, goal: { type: "boss" }, blasts: true },
-    s35r3: { base: "s35", round: 3, next: null, speed: 9, boss: { hp: 10000, mortar: 10, frags: 3 }, goal: { type: "boss" }, blasts: true }
+    s35r3: { base: "s35", round: 3, next: "s41", speed: 9, boss: { hp: 10000, mortar: 10, frags: 3 }, goal: { type: "boss" }, blasts: true },
+    // Chapters 4–10 skeleton (E3-01, synced with iOS): Round I of each stage. Guard lines: [row, x, length, dir].
+    s41: { base: "s41", round: 1, next: "s42", speed: 5, lockLimit: 90, guards: [[[0, 0, 4, 1], [2, 11, 4, -1], [4, 3, 3, 1]]], goal: { type: "guards" }, blasts: false },
+    s42: { base: "s42", round: 1, next: "s43", speed: 5, candles: { at: [[2, 4], [12, 4], [7, 9]], burn: 15, radius: 3 }, goal: { type: "rows", value: 20 }, blasts: false },
+    s43: { base: "s43", round: 1, next: "s44", speed: 6, walls: [0, 1, 13, 14], candles: { at: [[3, 3], [11, 6]], burn: 12, radius: 3 }, goal: { type: "rows", value: 16 }, blasts: false },
+    s44: { base: "s44", round: 1, next: "s45", speed: 6, lockLimit: 80, guards: [[[0, 1, 4, 1], [3, 10, 4, -1]]], wind: { warn: 2, dur: 3 }, goal: { type: "guards" }, blasts: false },
+    s45: { base: "s45", round: 1, next: null, speed: 6, lockLimit: 100, guards: [[[0, 0, 4, 1], [3, 11, 4, -1]], [[0, 3, 5, 1], [2, 9, 3, -1], [4, 8, 4, -1]]], goal: { type: "guards" }, blasts: true }
   };
   // Stage 1.2 redesign trial: 4 tables, all in the bottom 2 rows, with gaps 2-3 squares wide.
 
@@ -1789,7 +1810,9 @@ body {
     s14: ["p1D-1"],
     // Projects 2A to 2D and 3A to 3D: one piece per stage.
     s21: ["p2A-1"], s22: ["p2B-1"], s23: ["p2C-1"], s24: ["p2D-1"],
-    s31: ["p3A-1"], s32: ["p3B-1"], s33: ["p3C-1"], s34: ["p3D-1"]
+    s31: ["p3A-1"], s32: ["p3B-1"], s33: ["p3C-1"], s34: ["p3D-1"],
+    // Chapters 4–10: temporary music (Act I pieces) until Ali scores them.
+    s41: ["p2A-1"], s42: ["p3B-1"], s43: ["p1Ca-1"], s44: ["p2D-1"]
   };
   function layerIndex(n) {
     const top = G && G.top != null ? G.top : 0, cuts = n >= 4 ? [7, 12, 18] : [10, 18];
@@ -1802,9 +1825,9 @@ body {
   const ALI_ORDER = ["aliA-1", "aliA-11", "aliA-13"];
   const ALI_HOME = { s14: "aliA-11", s21: "aliA-1", s22: "aliA-11", s23: "aliA-13", s24: "aliA-1", s31: "aliA-11", s32: "aliA-13", s33: "aliA-1", s34: "aliA-11" };
   const ALI_BOSS = { 1: "aliA-11", 2: "aliA-13", 3: "aliB-c" };
-  const BOSS_STAGES = new Set(["s15", "s25", "s35"]);
+  const BOSS_STAGES = new Set(["s15", "s25", "s35", "s45"]);
   // Each boss has its own piece: Phases I and II at the normal tempo, Phase III at the faster one.
-  const BOSS_PIECES = { s15: "p1E", s25: "p2E", s35: "p3E" };
+  const BOSS_PIECES = { s15: "p1E", s25: "p2E", s35: "p3E", s45: "p1E" };
   function storyLayer(mode, tier) {
     if (BOSS_PIECES[mode.base]) return BOSS_PIECES[mode.base] + (mode.round >= 3 ? "f" : "") + "-1";
     if (BOSS_STAGES.has(mode.base)) return ALI_BOSS[mode.round] || "aliA-13";
@@ -2309,7 +2332,7 @@ body {
   const SPAWN_TRY = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7];
   const rnd = (n) => Math.floor(Math.random() * n);
   const openCols = () => { const out = []; for (let x = 0; x < COLS; x++) if (!G.walls.has(x)) out.push(x); return out; };
-  const isFixed = (c) => !!(c && (c.t === "wall" || c.t === "beacon" || c.t === "gambit"));
+  const isFixed = (c) => !!(c && (c.t === "wall" || c.t === "beacon" || c.t === "gambit" || c.t === "candle"));
   const gateY = () => ROWS - (G.gate || 0);
   function surfaceY(x) { for (let y = TOT - 1; y >= 0; y--) if (G.grid[y][x]) return y + 1; return 0; }
   const countCells = (pred) => { let n = 0; for (const row of G.grid) for (const c of row) if (c && pred(c)) n++; return n; };
@@ -2357,6 +2380,10 @@ body {
     G.cratesTotal = cratesLeft();
     if (mode.beacons) mode.beacons.forEach(([x, y], i) => { G.grid[y][x] = { t: "beacon", id: i + 1 }; });
     G.beaconsTotal = mode.beacons ? mode.beacons.length : 0; G.lit = 0;
+    // Chapter 4: marching guards (waves of formations) and candles.
+    G.guardWave = 0; G.guardDirs = {}; G.nextFid = 1; G.guardsTotal = 0; G.pendingGuards = [];
+    if (mode.guards) { G.guardsTotal = guardCount(mode.guards); placeGuards(mode.guards[0]); }
+    if (mode.candles) for (const [x, y] of mode.candles.at) G.grid[y][x] = { t: "candle", burn: mode.candles.burn };
     G.pen = null;
     if (mode.pennant && !mode.pennant.appear) { const c = penPick(null); G.pen = { col: c, w: mode.pennant.w || 1, next: penPick(c), left: mode.pennant.every, smokeLeft: mode.pennant.smoke, hits: 0 }; }
     G.smokeN = 0;
@@ -2369,7 +2396,64 @@ body {
     if (mode.boss) { G.boss = { hp: mode.boss.hp, max: mode.boss.hp }; G.mortarLeft = mode.boss.mortar; G.mortarShots = 0; }
     gambitSetup();
   }
-  const HZ_HINTS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss"];
+  const guardCount = (waves) => waves.reduce((a, w) => a + w.reduce((b, l) => b + l[2], 0), 0);
+  const guardsLeft = () => countCells((c) => c.t === "guard");
+  const guardsToBreak = () => guardsLeft() + guardCount([G.pendingGuards || []]) + (G.mode.guards ? guardCount(G.mode.guards.slice(G.guardWave + 1)) : 0);
+  // Queues a wave's formations and marches in as many as there is room for.
+  function placeGuards(lines) { G.pendingGuards = (G.pendingGuards || []).concat(lines); deployGuards(); }
+  // Each waiting formation goes on its row at its column, or the nearest free spot (higher rows first, then the
+  // nearest columns), avoiding the falling piece. One with no room keeps waiting, still counts, and tries again.
+  function deployGuards() {
+    if (!G.pendingGuards || !G.pendingGuards.length) return;
+    const busy = new Set(G.piece ? cellsOf(G.piece.m, G.piece.x, G.piece.y).map((k) => k.gx + "," + k.gy) : []);
+    const still = [];
+    for (const l of G.pendingGuards) {
+      const [row, x0, len, dir] = l;
+      const xs = []; for (let x = 0; x <= COLS - len; x++) xs.push(x); xs.sort((a, b) => Math.abs(a - x0) - Math.abs(b - x0));
+      let placed = false;
+      for (let y = row; y < ROWS - 4 && !placed; y++) for (const x1 of xs) {
+        let ok = true; for (let x = x1; x < x1 + len; x++) if (G.grid[y][x] || busy.has(x + "," + y)) { ok = false; break; }
+        if (!ok) continue;
+        const fid = G.nextFid++; G.guardDirs[fid] = dir;
+        for (let x = x1; x < x1 + len; x++) G.grid[y][x] = { t: "guard", fid };
+        placed = true; break;
+      }
+      if (!placed) still.push(l);
+    }
+    G.pendingGuards = still;
+  }
+  // The next wave marches in once every guard of this one is broken, however it fell (a clear, a blast, the
+  // Cannon or a Broadside); formations still waiting for room try again.
+  function advanceGuards() {
+    if (!G.mode.guards) return;
+    if (guardsLeft() === 0 && !(G.pendingGuards || []).length && G.guardWave < G.mode.guards.length - 1) {
+      G.guardWave++;
+      placeGuards(G.mode.guards[G.guardWave]);
+      const a = G.guardWave + 1, b = G.mode.guards.length;
+      setTimeout(() => { if (G && G.state !== "over") popup(t("guardsWave"), t("guardsWaveSub", { a, b })); }, 900);
+      sfx("D05", { delay: 0.9 }); FX.shake = Math.max(FX.shake, 0.2);
+    } else deployGuards();
+  }
+  // Every formation steps one column; one that bumps into anything turns around, and stays put if boxed in.
+  function marchGuards() {
+    const byF = {};
+    for (let y = 0; y < TOT; y++) for (let x = 0; x < COLS; x++) { const c = G.grid[y][x]; if (c && c.t === "guard") (byF[c.fid] = byF[c.fid] || []).push([x, y]); }
+    for (const f in byF) {
+      const cells = byF[f];
+      const free = (d) => cells.every(([x, y]) => { const nx = x + d; if (nx < 0 || nx >= COLS) return false; const o = G.grid[y][nx]; return !o || (o.t === "guard" && o.fid === +f); });
+      let d = G.guardDirs[f];
+      if (!free(d)) { d = -d; if (!free(d)) continue; G.guardDirs[f] = d; }
+      for (const [x, y] of cells.slice().sort((a, b) => d > 0 ? b[0] - a[0] : a[0] - b[0])) { G.grid[y][x + d] = G.grid[y][x]; G.grid[y][x] = null; }
+    }
+  }
+  // Candlelight: a square is lit when a burning candle is within `radius` squares (boards without candles are lit).
+  function isLit(x, y) {
+    const cd = G.mode.candles; if (!cd) return true;
+    for (let cy = Math.max(0, y - cd.radius); cy <= Math.min(TOT - 1, y + cd.radius); cy++)
+      for (let cx = Math.max(0, x - cd.radius); cx <= Math.min(COLS - 1, x + cd.radius); cx++) { const c = G.grid[cy][cx]; if (c && c.t === "candle" && c.burn > 0) return true; }
+    return false;
+  }
+  const HZ_HINTS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss", "guards", "candles"];
   function hzHints(mode) { for (const k of HZ_HINTS) if (mode[k]) hint("hz_" + k); }
 
   // Fire: a piece that locks on a reticle catches fire; every few locks each burning piece spreads to one neighbour.
@@ -2474,6 +2558,12 @@ body {
   // Called from finishTurn after every lock (and after any clear). Returns true if the game ended.
   function hzTurn() {
     const M = G.mode;
+    if (M.guards) marchGuards();
+    if (M.candles) {
+      let out = 0;
+      for (const row of G.grid) for (const c of row) if (c && c.t === "candle" && c.burn > 0) { c.burn--; if (!c.burn) out++; }
+      if (out) { popup(t("candleOut"), t("candleOutSub")); sfx("A02", { rate: 0.7 }); }
+    }
     if (M.conveyor) for (const cv of M.conveyor) { const row = G.grid[cv.row]; if (cv.dir > 0) row.unshift(row.pop()); else row.push(row.shift()); }
     if (M.gate) {
       if (--G.gateLeft <= 0) {
@@ -2678,6 +2768,7 @@ body {
       case "multi": return mk("goalMulti", { a: G.multiClears, b: g.value }, G.multiClears / g.value);
       case "beacons": return mk("goalBeacons", { a: G.lit, b: G.beaconsTotal }, G.lit / G.beaconsTotal);
       case "boss": return mk("goalBoss", { hp: fmt(G.boss.hp), max: fmt(G.boss.max) }, 1 - G.boss.hp / G.boss.max);
+      case "guards": { const broken = G.guardsTotal - guardsToBreak(); return mk("goalGuards", { a: broken, b: G.guardsTotal }, broken / G.guardsTotal); }
     }
     return null;
   }
@@ -2693,6 +2784,7 @@ body {
       case "multi": return G.multiClears >= g.value;
       case "beacons": return G.lit >= G.beaconsTotal;
       case "boss": return G.boss.hp <= 0;
+      case "guards": return guardsToBreak() === 0;
     }
     return false;
   }
@@ -3063,7 +3155,7 @@ body {
     if (mode.gaugeMin) G.gauge = Math.max(carry && carry.gauge ? carry.gauge : 0, mode.gaugeMin);
     spawn();
     renderArmory();
-    const opening = { s11: "1-opening", s21: "2-opening", s31: "3-opening" }[modeId];
+    const opening = storyOpening(modeId);
     // Every story round opens with its briefing (goal and board rules); Endless shows it once per session.
     const g0 = G;
     const wantBrief = !mode.endless || !briefedEndless.has(modeId);
@@ -3296,7 +3388,7 @@ body {
 
   function finishClear() {
     const rows = G.clearRows;
-    let litNow = 0;
+    let litNow = 0, relit = 0, guardsBroken = 0;
     const keep = new Map(); // row -> columns whose cracked square survives this clear (cracks need two clears)
     for (const y of rows) for (let x = 0; x < COLS; x++) {
       const c = G.grid[y][x];
@@ -3304,6 +3396,9 @@ body {
       if (c.t === "beacon") { litNow++; artFx("beacon-lit", x, y + 0.5, 2, 2, 1.8); }
       if (c.t === "gambit") artFx(c.g === "family-rapier" ? "family-rapier-freed" : c.g + "-break", x, c.g === "family-rapier" ? y + 1.5 : y, 1, c.g === "family-rapier" ? 4 : 1, 1.6);
       if (c.cracked && !c.scar) { c.scar = true; if (!keep.has(y)) keep.set(y, new Set()); keep.get(y).add(x); }
+      // Clearing a candle's row relights it; the candle stays where it is.
+      if (c.t === "candle") { if (!c.burn) relit++; c.burn = G.mode.candles.burn; if (!keep.has(y)) keep.set(y, new Set()); keep.get(y).add(x); }
+      if (c.t === "guard") { guardsBroken++; artFx("guard-march-break", x, y, 1, 1, 0.8); }
     }
     // Clearing a row puts out every burning piece in it, including its squares in other rows.
     const doused = new Set();
@@ -3336,6 +3431,9 @@ body {
     // Table halves outside the cleared rows have moved down with the rows; close those holes too.
     if (tableHoles.length) collapse(tableHoles.map(([x, y]) => [x, y - rows.filter((r) => r < y).length]));
     if (tids.size) sfx("D03");
+    if (relit) { setTimeout(() => { if (G && G.state !== "over") popup(t("candleRelit"), ""); }, 400); sfx("B06", { delay: 0.2, rate: 1.3 }); }
+    if (guardsBroken) sfx("B04", { delay: 0.1, rate: 0.9 });
+    advanceGuards();
     sfx("B10", { delay: 0.05 });
     if (G.gambit) gambitTick();
     G.clearRows = null;
@@ -3365,6 +3463,7 @@ body {
       setGauntlet(gauntletHazards(G.gzTier, G.gauntletStyle));
       setLevel();
     }
+    advanceGuards();
     if (checkWin()) return gameOver(true);
     if (hzTurn()) return;
     if (checkWin()) return gameOver(true);
@@ -3507,7 +3606,7 @@ body {
       if (b.kegs.length) detonate(b.kegs);
       if (checkWin()) { gameOver(true); return; }
     }
-    if (b.fireT >= BS_END) { G.state = "play"; G.bs = null; }
+    if (b.fireT >= BS_END) { G.state = "play"; G.bs = null; advanceGuards(); }
   }
   function drawBroadside() {
     const b = G.bs;
@@ -3589,7 +3688,7 @@ body {
       let k = 0;
       for (let y = TOT - 1; y >= 0 && k < 4; y--) {
         const cell = G.grid[y][c];
-        if (cell && (cell.t === "beacon" || cell.t === "gambit")) { k++; continue; }
+        if (cell && (cell.t === "beacon" || cell.t === "gambit" || cell.t === "candle")) { k++; continue; }
         if (cell && cell.t !== "wall") {
           if (blastsActive() && isKeg(cell)) kegsHit.push([c, y]);
           else { if (cell.t === "table") tids.add(cell.tid); G.grid[y][c] = null; destroyed++; }
@@ -3677,7 +3776,7 @@ body {
     lastEnd = { won, best };
     lastEnd.rank = lbRecord(won);
     renderEnd();
-    const ending = won && G.mode.round === 3 ? { s15: "1-ending", s25: "2-ending", s35: "3-ending" }[G.mode.base] : null;
+    const ending = won ? storyEnding(G.modeId) : null;
     if (ending) showStory(ending, () => { $("end").hidden = false; });
     else $("end").hidden = false;
     updateBest();
@@ -4035,7 +4134,7 @@ body {
       k.t += dt;
       if (!k.fired && k.t >= 0.16) { k.fired = true; burst(k.c0 * cs + cs / 2, cs * 2, 6, "smoke", { speed: 40, life: 1, size: cs * 0.4 }); }
       if (!k.impacted && k.t >= CANNON_HIT) { k.impacted = true; if (k.gate) gateImpact(); else cannonImpact(); }
-      if (G.state === "firing" && k.t >= CANNON_END) { G.state = "play"; G.cannon = null; }
+      if (G.state === "firing" && k.t >= CANNON_END) { G.state = "play"; G.cannon = null; advanceGuards(); }
       return;
     }
     if (!G.piece) return;
@@ -4379,7 +4478,8 @@ body {
   // Ali's campaign art pack: stage paintings (art/bg), board sprites (art/sp, 128 px per cell) and story panels (art/story).
   const ART_BASE = window.RR_ART_BASE || "art/";
   const SPR = {};
-  ["buckler-idle", "buckler-break", "reins-idle", "reins-break", "gun-carriage-idle", "gun-carriage-break", "royal-barrel-idle", "royal-barrel-break",
+  ["guard-march", "guard-march-break", "candle-lit", "candle-out", // Chapter 4 (A4-01)
+    "buckler-idle", "buckler-break", "reins-idle", "reins-break", "gun-carriage-idle", "gun-carriage-break", "royal-barrel-idle", "royal-barrel-break",
     "family-rapier-pinned", "family-rapier-freed", "armory-smoke", "barrel-wall-cap", "barrel-wall-middle", "beacon-lit", "beacon-unlit", "cargo-bale-cracked", "cargo-bale-intact",
     "chain-break", "chain-middle", "conveyor-arrow", "conveyor-middle", "crate-anchor", "crate-fish", "crate-skull", "cursed-fragment",
     "earthwork-earth", "earthwork-gabion", "earthwork-sandbag", "earthwork-top", "fire-counter-icon", "fire-reticle", "fire-smoulder",
@@ -4396,7 +4496,8 @@ body {
   };
   for (const n of Object.keys(TILE_SRC)) { const im = new Image(); im.src = TILE_SRC[n]; TILE[n] = im; }
   const SCENE_FOR = { endless: "roof", loose: "roof", s11: "courtyard", s12: "tavern", s13: "cellar", s14: "courtyard", s15: "roof",
-    s21: "courtyard", s22: "cellar", s23: "courtyard", s24: "roof", s25: "tavern", s31: "courtyard", s32: "tavern", s33: "cellar", s34: "roof", s35: "courtyard" };
+    s21: "courtyard", s22: "cellar", s23: "courtyard", s24: "roof", s25: "tavern", s31: "courtyard", s32: "tavern", s33: "cellar", s34: "roof", s35: "courtyard",
+    s41: "courtyard", s42: "tavern", s43: "cellar", s44: "roof", s45: "tavern" };
   function setMenuScene() {
     $("scene").style.backgroundImage = "url(" + ART_BASE + "bg/1-5b-paris-roofs.jpg)";
     for (const c of ["dusk", "night", "storm"]) $("scene").classList.remove(c);
@@ -4442,6 +4543,24 @@ body {
       if (sprOk(n)) {
         if (cell.g === "family-rapier") { c.save(); c.beginPath(); c.rect(px, py, s, s); c.clip(); c.drawImage(SPR[n], px, py - cell.part * s, s, s * 4); c.restore(); }
         else c.drawImage(SPR[n], px - s * 0.05, py - s * 0.05, s * 1.1, s * 1.1);
+      }
+      return;
+    }
+    if (cell.t === "guard") {
+      if (sprOk("guard-march")) { c.drawImage(SPR["guard-march"], px, py, s, s); return; }
+      c.fillStyle = "#a3241f"; rr(c, px + s * 0.08, py + s * 0.08, s * 0.84, s * 0.84, s * 0.12); c.fill();
+      c.fillStyle = "#f3e7c9"; c.fillRect(px + s * 0.44, py + s * 0.18, s * 0.12, s * 0.64); c.fillRect(px + s * 0.22, py + s * 0.4, s * 0.56, s * 0.12);
+      c.strokeStyle = "#2a160c"; c.lineWidth = Math.max(1.5, s * 0.07); rr(c, px + s * 0.08, py + s * 0.08, s * 0.84, s * 0.84, s * 0.12); c.stroke();
+      return;
+    }
+    if (cell.t === "candle") {
+      const lit = cell.burn > 0, n = lit ? "candle-lit" : "candle-out";
+      if (sprOk(n)) { c.drawImage(SPR[n], px, py, s, s); return; }
+      c.fillStyle = lit ? "#f3e7c9" : "#9aa0a6"; c.fillRect(px + s * 0.4, py + s * 0.38, s * 0.2, s * 0.48);
+      c.fillStyle = "#b08a3e"; c.fillRect(px + s * 0.26, py + s * 0.84, s * 0.48, s * 0.1);
+      if (lit) {
+        c.fillStyle = "rgba(255, 215, 106, 0.35)"; c.beginPath(); c.ellipse(px + s * 0.5, py + s * 0.3, s * 0.32, s * 0.28, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ffb43c"; c.beginPath(); c.ellipse(px + s * 0.5, py + s * 0.26, s * 0.1, s * 0.14, 0, 0, Math.PI * 2); c.fill();
       }
       return;
     }
@@ -4596,6 +4715,11 @@ body {
       if (cell.fire || cell.smoulder || (cell.cracked && cell.t !== "table")) drawCellMarks(px, py, cell);
     }
     if (G.mode) drawHazardsUnder(W, H);
+    // Candlelight: squares no burning candle reaches are veiled (the falling piece and its glow are drawn on top).
+    if (G.mode && G.mode.candles) {
+      ctx.fillStyle = "rgba(10, 14, 24, 0.86)";
+      for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!isLit(x, y)) ctx.fillRect(x * cs, (ROWS - 1 - y) * cs, cs, cs);
+    }
     if (G.mode && hasSwingSections()) {
       const zy = (ROWS - swingRowNow()) * cs + 0.5;
       ctx.save();
@@ -4691,7 +4815,7 @@ body {
     drawFx(W, H);
     // Danger line: top 3 rows tint when the stack is high.
     let top = -1;
-    for (let y = TOT - 1; y >= 0 && top < 0; y--) for (let x = 0; x < COLS; x++) { const c = G.grid[y][x]; if (c && c.t !== "wall" && c.t !== "beacon" && c.t !== "gambit") { top = y; break; } }
+    for (let y = TOT - 1; y >= 0 && top < 0; y--) for (let x = 0; x < COLS; x++) { const c = G.grid[y][x]; if (c && c.t !== "wall" && c.t !== "beacon" && c.t !== "gambit" && c.t !== "candle") { top = y; break; } }
     G.top = top;
     if (top >= 16 && G.state === "play") hint("danger");
     if (top >= 18) { ctx.fillStyle = "rgba(155, 42, 71, 0.10)"; ctx.fillRect(0, 0, W, cs * 4); }
@@ -4935,6 +5059,11 @@ body {
     $("pause").hidden = !on;
   }
   // Story panels from the art pack: two per chapter opening (round I of 1.1, 2.1, 3.1) and two per ending (boss phase III won).
+  // Openings: Round I of each chapter's first stage. Endings: the last round on the menu of each boss stage
+  // (Phase III; Phase I while Chapters 4–10 are a skeleton).
+  const lastRound = (base) => { const b = Array.from(document.querySelectorAll('#boardList .roundbtn')).filter((e) => (MODES[e.dataset.mode] || {}).base === base); return b.length ? b[b.length - 1].dataset.mode : null; };
+  function storyOpening(id) { const m = /^s(\d+)1$/.exec(id); return m && MODES[id] && MODES[id].base === id ? m[1] + "-opening" : null; }
+  function storyEnding(id) { const b = (MODES[id] || {}).base; const m = b && /^s(\d+)5$/.exec(b); return m && lastRound(b) === id ? m[1] + "-ending" : null; }
   let storyQ = null;
   const storySeen = new Set();
   function showStory(key, done) {
@@ -4958,10 +5087,13 @@ body {
     $("story").hidden = true;
     d();
   }
+  // Chapter 4–10 paintings arrive later (A4-05): until then the caption shows alone.
+  $("storyImg").addEventListener("error", () => { $("storyImg").style.display = "none"; });
+  $("storyImg").addEventListener("load", () => { $("storyImg").style.display = ""; });
   $("storyNext").addEventListener("click", () => storyStep(false));
   $("storySkip").addEventListener("click", () => storyStep(true));
   // ---------- board briefing and the scoring card ----------
-  const HZ_KEYS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss"];
+  const HZ_KEYS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss", "guards", "candles"];
   const briefedEndless = new Set();
   let briefDone = null;
   function briefGoal(mode) {
@@ -4971,8 +5103,10 @@ body {
     const n = {
       honor: g.value ? fmt(g.value) : 0, tables: (mode.tables || []).length, gatehits: g.value, pennant: g.value,
       crates: mode.crates ? mode.crates.n : 0, big: g.value, earth: mode.earth ? mode.earth.rows : 0, rows: g.value,
-      multi: g.value, beacons: (mode.beacons || []).length, boss: mode.boss ? fmt(mode.boss.hp) : 0
+      multi: g.value, beacons: (mode.beacons || []).length, boss: mode.boss ? fmt(mode.boss.hp) : 0,
+      guards: mode.guards ? guardCount(mode.guards) : 0
     }[g.type];
+    if (g.type === "guards" && mode.guards.length > 1) return t("bfg_guardsWaves", { n, w: mode.guards.length });
     const tt = g.type === "survive" ? Math.floor(g.value / 60) + ":" + String(g.value % 60).padStart(2, "0") : "";
     return t("bfg_" + g.type + (g.type === "pennant" && g.value === 1 ? "1" : ""), { n, t: tt, w: mode.pennant ? mode.pennant.w || 1 : 1 });
   }
@@ -4988,6 +5122,7 @@ body {
     for (const k of HZ_KEYS) if (mode[k]) items.push(t("hint_hz_" + k));
     if (mode.pennant) { if (mode.pennant.appear) items.push(t("bf_pennantLate", { n: mode.pennant.appear })); items.push(t("bf_pennant", { a: mode.pennant.every, b: mode.pennant.smoke })); }
     if (mode.ropes) { items.push(t("bf_ropesSpawn")); items.push(t("bf_ropesRows")); }
+    if (mode.candles) items.push(t("bf_candles", { n: mode.candles.burn }));
     if (mode.walls && mode.walls.length) items.push(t("bf_walls", { n: COLS - mode.walls.length }));
     if (mode.rubble) items.push(t("bf_rubble"));
     if (mode.lockLimit) items.push(t("bf_locks", { n: mode.lockLimit }));
@@ -5107,7 +5242,7 @@ body {
   function renderStoryMenu() {
     const f = furthest();
     $("storyPlaqueSub").textContent = (hasProgress() ? t("continue") : t("beginQuest")) + " · " + modeName(ORDER[f]);
-    $("progressLine").textContent = t("progressLine", { n: f + 1 });
+    $("progressLine").textContent = t("progressLine", { n: f + 1, total: ORDER.length });
     $("storyContLabel").textContent = hasProgress() ? t("continue") : t("beginQuest");
     $("storyContNext").textContent = modeName(ORDER[f]);
   }
