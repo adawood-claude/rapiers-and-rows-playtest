@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}.falsepiece { position: relative; }
+<style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}#slot0, #slot1 { position: relative; }
+.seal { position: absolute; top: -8px; right: -8px; width: 30px; height: 30px; pointer-events: none; }
+.falsepiece { position: relative; }
 .falsepiece::after { content: ""; position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #8fb0ff, #2a4fb8 70%); box-shadow: 0 0 0 2px rgba(20, 24, 40, 0.8); }
 </style>
 <script>window.RR_VARIANT = {"id": "play", "label": "Latest", "short": "Latest version", "note": "Powder Blasts are set per story stage, and you can switch them on or off for Endless in Settings."}; window.RR_AUDIO_BASE = "../audio/"; window.RR_ART_BASE = "../art/";</script>
@@ -1421,6 +1423,9 @@ body {
   Object.assign(I18N.en, {"mode_s61": "The Wapping Docks", "mode_s62": "Buckingham's House", "mode_s63": "The Tower of London", "mode_s64": "The Frost Fair", "mode_s65": "Milady on the Ice", "sub_s61": "Clear 18 rows in the fog · speed 7 · blasts off", "sub_s62": "Break 13 marching guards in 85 pieces · speed 7 · blasts off", "sub_s63": "Hit the portcullis 3 times in the fog · speed 7 · blasts off", "sub_s64": "Clear 16 rows through the ice in 90 pieces · speed 7 · blasts off", "sub_s65": "Boss · 5,000 health · false pieces · 90 pieces · speed 8 · blasts on", "bfg_bossMilady": "Bring Milady's {n} health down to zero. Only clears of 2 or more rows hurt her.", "goalBossMilady": "Milady · {hp} of {max} health", "hint_hz_bossMilady": "Clears of 2+ rows wound Milady. A single-row clear lets her parry with a cursed fragment. Watch the Armory: she marks a false piece with her blue seal.", "hint_hz_fog": "Fog hides everything above the lowest rows. Only the falling piece and its landing glow show through, so remember the shape of your stack.", "hint_hz_ice": "Frozen squares take two clears to break: the first clear cracks the ice and leaves it in place, the second breaks it.", "hint_hz_false": "Milady slips false pieces into your Armory. A slot marked with her blue seal deals a different piece from the one it shows, so pick the other one.", "bf_fog": "Only the lowest {n} rows can be seen.", "bf_false": "Every {n} pieces Milady marks a false piece in the Armory.", "falsePiece": "A trick!", "falsePieceSub": "Milady swapped that piece", "falsePieceA11y": "marked false by Milady", "story-6-opening-01": "London, 1628. In the Duke of Buckingham's house, the musketeers count the studs on his ribbon: ten. Two have been cut away with a lady's scissors. Buckingham turns white. \"She danced with me last night,\" he whispers. \"The lady in blue.\"", "story-6-opening-02": "By candlelight, Aramis breaks Milady's cipher. The two stolen studs are bound for Paris, to be laid before the Cardinal as proof of the Queen's \"treason\". Her courier leaves at dawn, from the frost fair on the frozen Thames.", "story-6-ending-01": "On the ice, René finally faces Milady. She smiles like an old friend and fights like a viper. When the ice cracks, she leaps for a waiting boat, and the two stolen studs fall glittering at René's feet.", "story-6-ending-02": "Buckingham's jeweller works through the night to make the set whole again. At sunrise the musketeers take ship for France with all twelve studs. On the far bank, a figure in a dark blue cloak watches them go.", "intro_s62": "Buckingham's house is full of hired guards marching their rounds like clockwork. The musketeers have to slip through between turns.", "intro_s63": "The courier's trail leads into the Tower of London, where the fog is thickest and the gates drop without warning.", "intro_s64": "The frost fair glitters on the frozen Thames, and every stall and skating crowd is slick with ice. Milady's courier is somewhere among them.", "intro_s65": "Milady waits in the middle of the frozen river, smiling. She knows every trick, and she'll slip false pieces into René's way."});
   Object.assign(I18N.es, {"mode_s61": "Los muelles de Wapping", "mode_s62": "La casa de Buckingham", "mode_s63": "La Torre de Londres", "mode_s64": "La feria del hielo", "mode_s65": "Milady sobre el hielo", "sub_s61": "Limpia 18 filas en la niebla · velocidad 7 · sin explosiones", "sub_s62": "Derrota a 13 guardias en marcha en 85 piezas · velocidad 7 · sin explosiones", "sub_s63": "Acierta 3 veces al rastrillo en la niebla · velocidad 7 · sin explosiones", "sub_s64": "Limpia 16 filas entre el hielo en 90 piezas · velocidad 7 · sin explosiones", "sub_s65": "Jefa · 5.000 de salud · piezas falsas · 90 piezas · velocidad 8 · explosiones sí", "bfg_bossMilady": "Baja a cero los {n} puntos de salud de Milady. Solo la dañan las limpiezas de 2 o más filas.", "goalBossMilady": "Milady · {hp} de {max} de salud", "hint_hz_bossMilady": "Las limpiezas de 2 o más filas hieren a Milady. Limpiar una sola fila le deja parar con un fragmento maldito. Vigila el Arsenal: marca una pieza falsa con su sello azul.", "hint_hz_fog": "La niebla oculta todo lo que está por encima de las filas más bajas. Solo se ven la pieza que cae y el brillo donde aterrizará, así que recuerda la forma de tu pila.", "hint_hz_ice": "Las casillas heladas necesitan dos limpiezas: la primera agrieta el hielo y lo deja en su sitio, la segunda lo rompe.", "hint_hz_false": "Milady cuela piezas falsas en tu Arsenal. Una casilla marcada con su sello azul te da una pieza distinta de la que muestra, así que elige la otra.", "bf_fog": "Solo se ven las {n} filas más bajas.", "bf_false": "Cada {n} piezas Milady marca una pieza falsa en el Arsenal.", "falsePiece": "¡Una trampa!", "falsePieceSub": "Milady cambió esa pieza", "falsePieceA11y": "marcada como falsa por Milady", "story-6-opening-01": "Londres, 1628. En la casa del duque de Buckingham, los mosqueteros cuentan los herretes de su lazo: diez. Dos han sido cortados con unas tijeras de dama. Buckingham palidece. «Bailó conmigo anoche», susurra. «La dama de azul.»", "story-6-opening-02": "A la luz de las velas, Aramis descifra el código de Milady. Los dos herretes robados van camino de París, para ponerlos ante el Cardenal como prueba de la «traición» de la Reina. Su correo parte al alba, desde la feria del hielo sobre el Támesis helado.", "story-6-ending-01": "Sobre el hielo, René por fin se enfrenta a Milady. Ella sonríe como una vieja amiga y lucha como una víbora. Cuando el hielo se agrieta, salta a un bote que la espera, y los dos herretes robados caen brillando a los pies de René.", "story-6-ending-02": "El joyero de Buckingham trabaja toda la noche para completar de nuevo el juego. Al amanecer, los mosqueteros embarcan hacia Francia con los doce herretes. En la orilla opuesta, una figura con capa azul oscuro los ve partir.", "intro_s62": "La casa de Buckingham está llena de guardias a sueldo que hacen sus rondas como un reloj. Los mosqueteros tienen que colarse entre turno y turno.", "intro_s63": "El rastro del correo lleva a la Torre de Londres, donde la niebla es más espesa y las rejas caen sin aviso.", "intro_s64": "La feria del hielo brilla sobre el Támesis helado, y cada puesto y cada grupo de patinadores resbala sobre el hielo. El correo de Milady está en algún lugar entre ellos.", "intro_s65": "Milady espera en medio del río helado, sonriendo. Conoce todos los trucos, y colará piezas falsas en el camino de René."});
   Object.assign(I18N.th, {"mode_s61": "ท่าเรือวัปปิง", "mode_s62": "คฤหาสน์บักกิงแฮม", "mode_s63": "หอคอยแห่งลอนดอน", "mode_s64": "งานรื่นเริงบนน้ำแข็ง", "mode_s65": "มิลาดีบนน้ำแข็ง", "sub_s61": "เคลียร์ 18 แถวในหมอก · ความเร็ว 7 · ปิดระเบิด", "sub_s62": "ทำลายทหารเดินแถว 13 นายใน 85 ชิ้น · ความเร็ว 7 · ปิดระเบิด", "sub_s63": "ยิงโดนประตูลูกกรง 3 ครั้งในหมอก · ความเร็ว 7 · ปิดระเบิด", "sub_s64": "เคลียร์ 16 แถวฝ่าน้ำแข็งใน 90 ชิ้น · ความเร็ว 7 · ปิดระเบิด", "sub_s65": "บอส · พลังชีวิต 5,000 · ชิ้นปลอม · 90 ชิ้น · ความเร็ว 8 · เปิดระเบิด", "bfg_bossMilady": "ลดพลังชีวิต {n} ของมิลาดีให้เหลือศูนย์ เฉพาะการเคลียร์ตั้งแต่ 2 แถวขึ้นไปเท่านั้นที่ทำร้ายนางได้", "goalBossMilady": "มิลาดี · พลังชีวิต {hp} จาก {max}", "hint_hz_bossMilady": "การเคลียร์ตั้งแต่ 2 แถวขึ้นไปทำร้ายมิลาดี การเคลียร์แถวเดียวทำให้นางปัดป้องด้วยเศษคำสาป จับตาคลังอาวุธ นางจะประทับตราสีน้ำเงินบนชิ้นปลอม", "hint_hz_fog": "หมอกบดบังทุกอย่างเหนือแถวล่าง ๆ มองเห็นได้เพียงชิ้นที่กำลังตกและแสงตรงจุดที่จะลง จึงต้องจำรูปทรงกองของคุณไว้", "hint_hz_ice": "ช่องน้ำแข็งต้องเคลียร์สองครั้ง ครั้งแรกทำให้น้ำแข็งแตกร้าวแต่ยังอยู่ที่เดิม ครั้งที่สองจึงแตกออก", "hint_hz_false": "มิลาดีแอบใส่ชิ้นปลอมในคลังอาวุธของคุณ ช่องที่มีตราสีน้ำเงินของนางจะให้ชิ้นที่ต่างจากที่แสดง จึงควรเลือกอีกช่อง", "bf_fog": "มองเห็นได้เฉพาะ {n} แถวล่างสุด", "bf_false": "ทุก {n} ชิ้น มิลาดีจะทำเครื่องหมายชิ้นปลอมในคลังอาวุธ", "falsePiece": "โดนหลอก!", "falsePieceSub": "มิลาดีสลับชิ้นนั้นแล้ว", "falsePieceA11y": "มิลาดีทำเครื่องหมายว่าเป็นชิ้นปลอม", "story-6-opening-01": "ลอนดอน ค.ศ. 1628 ในคฤหาสน์ของท่านดยุกแห่งบักกิงแฮม เหล่าทหารเสือนับเข็มกลัดบนแถบริบบิ้นของเขาได้สิบเม็ด สองเม็ดถูกตัดออกไปด้วยกรรไกรของสตรี บักกิงแฮมหน้าซีด \"เมื่อคืนนางเต้นรำกับข้า\" เขากระซิบ \"หญิงในชุดสีฟ้า\"", "story-6-opening-02": "ใต้แสงเทียน อารามิสถอดรหัสลับของมิลาดีได้ เข็มกลัดสองเม็ดที่ถูกขโมยกำลังถูกส่งไปปารีส เพื่อวางต่อหน้าพระคาร์ดินัลเป็นหลักฐาน \"การทรยศ\" ของพระราชินี คนส่งสารของนางจะออกเดินทางตอนรุ่งสาง จากงานรื่นเริงบนน้ำแข็งกลางแม่น้ำเทมส์ที่แข็งตัว", "story-6-ending-01": "บนน้ำแข็ง ในที่สุดเรอเนก็ได้เผชิญหน้ากับมิลาดี นางยิ้มเหมือนเพื่อนเก่าแต่สู้เหมือนอสรพิษ เมื่อน้ำแข็งแตก นางกระโดดขึ้นเรือที่รออยู่ และเข็มกลัดสองเม็ดที่ถูกขโมยก็ตกลงแวววาวแทบเท้าเรอเน", "story-6-ending-02": "ช่างเพชรของบักกิงแฮมทำงานตลอดคืนเพื่อทำให้ชุดเข็มกลัดกลับมาครบอีกครั้ง ยามรุ่งอรุณ เหล่าทหารเสือลงเรือกลับฝรั่งเศสพร้อมเข็มกลัดครบสิบสองเม็ด บนฝั่งไกล ร่างในเสื้อคลุมสีน้ำเงินเข้มเฝ้ามองพวกเขาจากไป", "intro_s62": "คฤหาสน์ของบักกิงแฮมเต็มไปด้วยยามรับจ้างที่เดินตรวจเป็นจังหวะเหมือนนาฬิกา เหล่าทหารเสือต้องลอบผ่านไปในช่วงเปลี่ยนเวร", "intro_s63": "รอยของคนส่งสารนำเข้าไปในหอคอยแห่งลอนดอน ที่ซึ่งหมอกหนาที่สุดและประตูลูกกรงตกลงมาโดยไม่มีสัญญาณเตือน", "intro_s64": "งานรื่นเริงบนน้ำแข็งระยิบระยับอยู่บนแม่น้ำเทมส์ที่แข็งตัว ทุกแผงร้านและฝูงคนเล่นสเกตลื่นไถลไปบนน้ำแข็ง คนส่งสารของมิลาดีอยู่ที่ไหนสักแห่งในหมู่พวกเขา", "intro_s65": "มิลาดีรออยู่กลางแม่น้ำที่แข็งตัว พร้อมรอยยิ้ม นางรู้ทุกกลเม็ด และจะแอบใส่ชิ้นปลอมขวางทางเรอเน"});
+  Object.assign(I18N.en, {"bossHitMilady": "Milady −{n}"});
+  Object.assign(I18N.es, {"bossHitMilady": "Milady −{n}"});
+  Object.assign(I18N.th, {"bossHitMilady": "มิลาดี −{n}"});
   let lang = "en";
   function t(key, vars) {
     let s = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : I18N.en[key];
@@ -2439,7 +2444,7 @@ body {
     G.shipsTotal = mode.ships ? mode.ships.length : 0;
     // Chapter 6: ice (two clears to break) and Milady's false pieces.
     if (mode.ice) { placeCrates(mode.ice.n, mode.ice.rows, "ice"); for (const row of G.grid) for (const c of row) if (c && c.t === "ice") c.cracked = true; }
-    G.falseSlot = null; G.falseLeft = mode.falseEvery || 0; G.tricks = 0;
+    G.falseSlot = null; G.nextFalse = null; G.falseLeft = mode.falseEvery || 0; G.tricks = 0;
     G.pen = null;
     if (mode.pennant && !mode.pennant.appear) { const c = penPick(null); G.pen = { col: c, w: mode.pennant.w || 1, next: penPick(c), left: mode.pennant.every, smokeLeft: mode.pennant.smoke, hits: 0 }; }
     G.smokeN = 0;
@@ -2634,7 +2639,7 @@ body {
   function hzTurn() {
     const M = G.mode;
     if (M.guards) marchGuards();
-    if (M.falseEvery && --G.falseLeft <= 0) { G.falseSlot = rnd(2); G.falseLeft = M.falseEvery; }
+    if (M.falseEvery && --G.falseLeft <= 0) { G.nextFalse = rnd(2); G.falseLeft = M.falseEvery; }
     if (M.roll) {
       G.rollLeft--;
       if (G.rollLeft === M.roll.warn) popup(t("rollWarn"), t(G.rollDir < 0 ? "rollWarnLeft" : "rollWarnRight"));
@@ -3271,8 +3276,10 @@ body {
       G.armory[slot] = draw(); G.choice = 0;
       // Milady's trick (Chapter 6): the marked slot deals a different piece from the one it showed.
       if (G.falseSlot === slot) { const o = BAG.filter((b) => b !== id); id = o[rnd(o.length)]; G.tricks++; popup(t("falsePiece"), t("falsePieceSub")); sfx("D05", { rate: 1.3 }); }
+      G.falseSlot = null; // the mark lasts for one Armory deployment; forced fragments don't use it up
     }
-    G.falseSlot = null;
+    // A mark chosen this turn goes on the Armory as this piece spawns: the player sees it for the whole fall.
+    if (G.nextFalse != null) { G.falseSlot = G.nextFalse; G.nextFalse = null; }
     const m = matOf(id), h = m.length, w = m[0].length;
     const p = { id, m, w, h, x: 7 - Math.floor(w / 2), y: G.gate ? gateY() - 1 : ROWS - 1 + h - 1, inst: G.inst++, rot: 0 };
     if (G.smokeN > 0) { p.smoked = true; G.smokeN--; }
@@ -3449,7 +3456,7 @@ body {
     if (crowned && n > 0 && G.chains && G.chains.size) { for (const x of G.chains) artFx("chain-break", x, rows[0], 1, 1, 0.9); G.chainBreaks += G.chains.size; G.chains.clear(); extras.push(t("chainsBroken")); hazardBeaten(); }
     if (G.boss && n >= 2) {
       G.boss.hp = Math.max(0, G.boss.hp - total);
-      extras.push(t("bossHit", { n: fmt(total) }));
+      extras.push(t(isMilady(G.mode) ? "bossHitMilady" : "bossHit", { n: fmt(total) }));
       FX.shake = Math.max(FX.shake, 0.3);
     } else if (G.boss && n === 1) {
       for (let i = 0; i < G.mode.boss.frags; i++) G.forced.push(13);
@@ -5048,7 +5055,13 @@ body {
       }
       el.querySelector(".name").textContent = pieceName(id);
       el.classList.toggle("chosen", G.choice === i);
-      el.classList.toggle("falsepiece", G.falseSlot === i);
+      // Milady's seal: the art pack's mark at about 30 px, or a blue dot until it ships.
+      const marked = G.falseSlot === i, sealArt = sprOk("false-piece-mark");
+      let seal = el.querySelector(".seal");
+      if (!seal) { seal = document.createElement("img"); seal.className = "seal"; seal.alt = ""; el.appendChild(seal); }
+      seal.hidden = !(marked && sealArt);
+      if (marked && sealArt && seal.src !== SPR["false-piece-mark"].src) seal.src = SPR["false-piece-mark"].src;
+      el.classList.toggle("falsepiece", marked && !sealArt);
       el.setAttribute("aria-label", t("armorySlotPiece", { n: i + 1, piece: pieceName(id) }) + (G.choice === i ? t("deploysNext") : "") + (G.falseSlot === i ? ", " + t("falsePieceA11y") : ""));
     }
   }
