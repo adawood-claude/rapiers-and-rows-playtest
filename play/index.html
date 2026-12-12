@@ -4915,16 +4915,8 @@ body {
       for (let x = -bw; x < W + bw; x += bw) ctx.drawImage(SPR["conveyor-middle"], x + off * 3.2, py + cs / 2 - bw / 2, bw, bw);
       ctx.restore();
     }
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-      const cell = G.grid[y][x];
-      if (!cell) continue;
-      const px = x * cs, py = (ROWS - 1 - y) * cs;
-      const nb = { l: same(cell, cellAt(x - 1, y)), r: same(cell, cellAt(x + 1, y)), u: same(cell, cellAt(x, y + 1)), d: same(cell, cellAt(x, y - 1)) };
-      if (cell.t === "piece") drawCellCached(ctx, px, py, cs, cell, nb);
-      else drawObstacle(ctx, px, py, cs, cell, nb);
-      if (cell.fire || cell.smoulder || (cell.cracked && cell.t !== "table" && cell.t !== "ice")) drawCellMarks(px, py, cell);
-    }
-    if (G.mode) drawHazardsUnder(W, H);
+    // Drawn before the squares so the dancers' markers, the midnight clock and the roll arrow never hide a settled
+    // square (the falling piece is drawn later still).
     // Dancers' rows: a marker at each end.
     if (G.mode && G.mode.dancers) for (const d of G.mode.dancers) for (const x of [0, COLS - 1]) {
       const px = x * cs + cs * 0.1, py = (ROWS - 1 - d.row) * cs + cs * 0.1, sz = cs * 0.8;
@@ -4956,6 +4948,16 @@ body {
       }
       ctx.restore();
     }
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      const cell = G.grid[y][x];
+      if (!cell) continue;
+      const px = x * cs, py = (ROWS - 1 - y) * cs;
+      const nb = { l: same(cell, cellAt(x - 1, y)), r: same(cell, cellAt(x + 1, y)), u: same(cell, cellAt(x, y + 1)), d: same(cell, cellAt(x, y - 1)) };
+      if (cell.t === "piece") drawCellCached(ctx, px, py, cs, cell, nb);
+      else drawObstacle(ctx, px, py, cs, cell, nb);
+      if (cell.fire || cell.smoulder || (cell.cracked && cell.t !== "table" && cell.t !== "ice")) drawCellMarks(px, py, cell);
+    }
+    if (G.mode) drawHazardsUnder(W, H);
     // Candlelight: squares no burning candle reaches are veiled (the falling piece and its glow are drawn on top).
     if (G.mode && (G.mode.candles || G.mode.fog)) {
       // Fog (Chapter 6) veils everything above its lowest rows in grey-green.
