@@ -3047,6 +3047,35 @@ body {
 
   // ---------- hazard drawing ----------
   const boardFont = (k) => "600 " + Math.max(10, Math.round(cs * k)) + "px Georgia, 'Times New Roman', serif";
+  // Harpoon chains and the harpoon's aim (Act I: over the squares; Chapter 9's boarding hooks: behind them).
+  function drawHooks(W, H) {
+    if (G.chains && sprOk("chain-middle")) for (const x of G.chains) {
+      const cw = cs * 2.4, cx = x * cs + cs / 2;
+      ctx.fillStyle = "rgba(25, 25, 32, 0.38)"; ctx.fillRect(x * cs, 0, cs, H);
+      ctx.save(); ctx.beginPath(); ctx.rect(x * cs - 2, 0, cs + 4, H); ctx.clip();
+      for (let y = 0; y < H; y += cw) ctx.drawImage(SPR["chain-middle"], cx - cw / 2, y, cw, cw);
+      ctx.restore();
+      { const hk = usesHooks() && sprOk("boarding-hook") ? "boarding-hook" : "harpoon-head"; if (sprOk(hk)) ctx.drawImage(SPR[hk], cx - cs * 1.1, (G.gate || 0) * cs, cs * 2.2, cs * 2.2); }
+    }
+    else if (G.chains) for (const x of G.chains) {
+      const px = x * cs + cs / 2;
+      ctx.fillStyle = "rgba(25, 25, 32, 0.42)"; ctx.fillRect(x * cs, 0, cs, H);
+      ctx.strokeStyle = "#a9aeb6"; ctx.lineWidth = Math.max(1.5, cs * 0.09);
+      for (let y = 0, i = 0; y < H; y += cs * 0.62, i++) {
+        ctx.beginPath();
+        if (i % 2) ctx.ellipse(px, y + cs * 0.31, cs * 0.08, cs * 0.3, 0, 0, Math.PI * 2);
+        else ctx.ellipse(px, y + cs * 0.31, cs * 0.2, cs * 0.3, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    if (G.harpAim != null) {
+      const px = G.harpAim * cs + cs / 2;
+      ctx.save(); ctx.strokeStyle = "rgba(220, 60, 60, 0.85)"; ctx.lineWidth = Math.max(1.5, cs * 0.08); ctx.setLineDash([cs * 0.4, cs * 0.3]);
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke(); ctx.restore();
+      { const hk = usesHooks() && sprOk("boarding-hook") ? "boarding-hook" : "harpoon-head"; if (sprOk(hk)) ctx.drawImage(SPR[hk], px - cs * 1.1, cs * 1.6, cs * 2.2, cs * 2.2); }
+      ctx.fillStyle = "rgba(220, 60, 60, 0.95)"; ctx.font = boardFont(0.7); ctx.textAlign = "center"; ctx.fillText(String(G.harpLeft), px, cs * 1.4);
+    }
+  }
   function drawHazardsUnder(W, H) {
     const M = G.mode || {}, now = performance.now() / 1000;
     if (M.tide && sprOk("tide-water")) {
@@ -3103,32 +3132,7 @@ body {
       ctx.fillStyle = "rgba(200, 40, 50, 0.13)"; ctx.fillRect(G.pen.col * cs, 0, cs * G.pen.w, H);
       ctx.fillStyle = "rgba(200, 40, 50, 0.05)"; ctx.fillRect(G.pen.next * cs, 0, cs * G.pen.w, H);
     }
-    if (G.chains && sprOk("chain-middle")) for (const x of G.chains) {
-      const cw = cs * 2.4, cx = x * cs + cs / 2;
-      ctx.fillStyle = "rgba(25, 25, 32, 0.38)"; ctx.fillRect(x * cs, 0, cs, H);
-      ctx.save(); ctx.beginPath(); ctx.rect(x * cs - 2, 0, cs + 4, H); ctx.clip();
-      for (let y = 0; y < H; y += cw) ctx.drawImage(SPR["chain-middle"], cx - cw / 2, y, cw, cw);
-      ctx.restore();
-      { const hk = usesHooks() && sprOk("boarding-hook") ? "boarding-hook" : "harpoon-head"; if (sprOk(hk)) ctx.drawImage(SPR[hk], cx - cs * 1.1, (G.gate || 0) * cs, cs * 2.2, cs * 2.2); }
-    }
-    else if (G.chains) for (const x of G.chains) {
-      const px = x * cs + cs / 2;
-      ctx.fillStyle = "rgba(25, 25, 32, 0.42)"; ctx.fillRect(x * cs, 0, cs, H);
-      ctx.strokeStyle = "#a9aeb6"; ctx.lineWidth = Math.max(1.5, cs * 0.09);
-      for (let y = 0, i = 0; y < H; y += cs * 0.62, i++) {
-        ctx.beginPath();
-        if (i % 2) ctx.ellipse(px, y + cs * 0.31, cs * 0.08, cs * 0.3, 0, 0, Math.PI * 2);
-        else ctx.ellipse(px, y + cs * 0.31, cs * 0.2, cs * 0.3, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-    }
-    if (G.harpAim != null) {
-      const px = G.harpAim * cs + cs / 2;
-      ctx.save(); ctx.strokeStyle = "rgba(220, 60, 60, 0.85)"; ctx.lineWidth = Math.max(1.5, cs * 0.08); ctx.setLineDash([cs * 0.4, cs * 0.3]);
-      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke(); ctx.restore();
-      { const hk = usesHooks() && sprOk("boarding-hook") ? "boarding-hook" : "harpoon-head"; if (sprOk(hk)) ctx.drawImage(SPR[hk], px - cs * 1.1, cs * 1.6, cs * 2.2, cs * 2.2); }
-      ctx.fillStyle = "rgba(220, 60, 60, 0.95)"; ctx.font = boardFont(0.7); ctx.textAlign = "center"; ctx.fillText(String(G.harpLeft), px, cs * 1.4);
-    }
+    if (!usesHooks()) drawHooks(W, H);
     if (G.reticles) for (const x of G.reticles) {
       const y = surfaceY(x);
       if (y >= ROWS) continue;
@@ -3712,6 +3716,7 @@ body {
     for (const r of rows.slice().sort((a, b) => b - a)) {
       for (let x = 0; x < COLS; x++) {
         if (G.walls.has(x) || (keep.has(r) && keep.get(r).has(x))) continue;
+        // Hardened glass (Chapter 9) is never removed; it stays when its own row clears but drops when a row below clears.
         for (let y = r; y < TOT - 1; y++) G.grid[y][x] = G.grid[y + 1][x];
         G.grid[TOT - 1][x] = null;
       }
@@ -5108,6 +5113,8 @@ body {
       }
       ctx.restore();
     }
+    // Boarding hooks (Chapter 9) sit behind the squares, so a rope or aim line never hides a settled square.
+    if (G.mode && usesHooks()) drawHooks(W, H);
     // Avalanche (Chapter 8), drawn before the squares so it never hides one: a pale band down the marked column, the warning flag at its top and the pieces left.
     if (G.mode && G.avalAim != null) {
       const now = performance.now() / 1000;
