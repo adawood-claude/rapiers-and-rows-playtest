@@ -2634,7 +2634,7 @@ body {
     popup(t("oarsNow"), ""); sfx("C06", { rate: 0.6 }); FX.shake = Math.max(FX.shake, 0.3);
   }
   function heatGlass(md) {
-    const cand = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const c = G.grid[y][x]; if (c && c.t === "piece" && !c.heat) cand.push(c); }
+    const cand = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const c = G.grid[y][x]; if (c && c.t === "piece" && !c.heat && !c.fire && !c.smoulder) cand.push(c); }
     let n = 0; for (; n < md.n && cand.length; n++) cand.splice(rnd(cand.length), 1)[0].heat = md.heat;
     if (n) { popup(t("molten"), t("moltenSub", { n: md.heat })); sfx("A02", { rate: 1.2 }); }
   }
@@ -2699,7 +2699,8 @@ body {
   function hzHints(mode) { for (const k of HZ_HINTS) if (mode[k]) hint("hz_" + (k === "falseEvery" ? "false" : k === "boss" && isMilady(mode) ? "bossMilady" : k)); }
 
   // Fire: a piece that locks on a reticle catches fire; every few locks each burning piece spreads to one neighbour.
-  function ignite(inst) { for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === inst) { c.fire = true; c.smoulder = false; } }
+  // Molten glass (10.4) doesn't burn: a square is either on fire or turning to glass, never both.
+  function ignite(inst) { for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === inst && !c.heat) { c.fire = true; c.smoulder = false; } }
   // The fire creeps: at each spread ONE piece touching the fire catches next (it used to be one per burning
   // piece, so the fire doubled and 3.2 was unwinnable in beta testing).
   const FIRE_LIMIT = 25, GZ_FIRE_LIMIT = 35; // the Gauntlet allows 10 more burning squares (synced with iOS)
@@ -2714,7 +2715,7 @@ body {
     const list = [...cand].filter((i) => !burningIds.has(i));
     if (!list.length) return;
     const pick = list[rnd(list.length)];
-    for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === pick && !c.fire) c.smoulder = true;
+    for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === pick && !c.fire && !c.heat) c.smoulder = true;
   }
   function igniteSmoulder() {
     let n = 0;
@@ -3096,6 +3097,24 @@ body {
       ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke(); ctx.restore();
       { const hk = usesHooks() && sprOk("boarding-hook") ? "boarding-hook" : "harpoon-head"; if (sprOk(hk)) ctx.drawImage(SPR[hk], px - cs * 1.1, cs * 1.6, cs * 2.2, cs * 2.2); }
       ctx.fillStyle = "rgba(220, 60, 60, 0.95)"; ctx.font = boardFont(0.7); ctx.textAlign = "center"; ctx.fillText(String(G.harpLeft), px, cs * 1.4);
+    }
+  }
+  // Avalanche (Chapter 8): a pale band down the marked column, the warning flag at its top and the pieces left. Drawn
+  // before the squares so it never hides one; in fog (10.3) the flag and countdown are drawn again above the veil,
+  // since veiled squares show nothing anyway.
+  function drawAvalanche(W, H, flagOnly) {
+    if (G.mode && G.avalAim != null) {
+      const now = performance.now() / 1000;
+      const x0 = G.avalAim * cs, px = x0 + cs / 2;
+      ctx.fillStyle = "rgba(255, 255, 255, " + (0.12 + 0.08 * Math.sin(now * 6)).toFixed(3) + ")"; if (!flagOnly) ctx.fillRect(x0, 0, cs, H);
+      const sz = cs * 1.1, sy = cs * 0.05;
+      if (sprOk("avalanche-warning")) ctx.drawImage(SPR["avalanche-warning"], px - sz / 2, sy, sz, sz);
+      else {
+        ctx.save(); ctx.fillStyle = "#c8323c"; ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1.5, sz * 0.06);
+        ctx.beginPath(); ctx.moveTo(px - sz * 0.38, sy + sz * 0.18); ctx.lineTo(px, sy + sz * 0.56); ctx.lineTo(px + sz * 0.38, sy + sz * 0.18); ctx.lineTo(px + sz * 0.38, sy + sz * 0.42);
+        ctx.lineTo(px, sy + sz * 0.82); ctx.lineTo(px - sz * 0.38, sy + sz * 0.42); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+      ctx.fillStyle = "rgba(255, 255, 255, 0.95)"; ctx.font = boardFont(0.7); ctx.textAlign = "center"; ctx.fillText(String(G.avalLeft), px, cs * 1.75);
     }
   }
   function drawHazardsUnder(W, H) {
@@ -5138,20 +5157,7 @@ body {
     }
     // Boarding hooks (Chapter 9) sit behind the squares, so a rope or aim line never hides a settled square.
     if (G.mode && usesHooks()) drawHooks(W, H);
-    // Avalanche (Chapter 8), drawn before the squares so it never hides one: a pale band down the marked column, the warning flag at its top and the pieces left.
-    if (G.mode && G.avalAim != null) {
-      const now = performance.now() / 1000;
-      const x0 = G.avalAim * cs, px = x0 + cs / 2;
-      ctx.fillStyle = "rgba(255, 255, 255, " + (0.12 + 0.08 * Math.sin(now * 6)).toFixed(3) + ")"; ctx.fillRect(x0, 0, cs, H);
-      const sz = cs * 1.1, sy = cs * 0.05;
-      if (sprOk("avalanche-warning")) ctx.drawImage(SPR["avalanche-warning"], px - sz / 2, sy, sz, sz);
-      else {
-        ctx.save(); ctx.fillStyle = "#c8323c"; ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1.5, sz * 0.06);
-        ctx.beginPath(); ctx.moveTo(px - sz * 0.38, sy + sz * 0.18); ctx.lineTo(px, sy + sz * 0.56); ctx.lineTo(px + sz * 0.38, sy + sz * 0.18); ctx.lineTo(px + sz * 0.38, sy + sz * 0.42);
-        ctx.lineTo(px, sy + sz * 0.82); ctx.lineTo(px - sz * 0.38, sy + sz * 0.42); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-      }
-      ctx.fillStyle = "rgba(255, 255, 255, 0.95)"; ctx.font = boardFont(0.7); ctx.textAlign = "center"; ctx.fillText(String(G.avalLeft), px, cs * 1.75);
-    }
+    drawAvalanche(W, H, false);
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const cell = G.grid[y][x];
       if (!cell) continue;
@@ -5168,6 +5174,7 @@ body {
       ctx.fillStyle = G.mode.fog ? "rgba(92, 104, 96, 0.9)" : "rgba(10, 14, 24, 0.86)";
       for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (isVeiled(x, y)) ctx.fillRect(x * cs, (ROWS - 1 - y) * cs, cs, cs);
     }
+    if (G.mode && G.mode.fog) drawAvalanche(W, H, true);
     if (G.mode && hasSwingSections()) {
       const zy = (ROWS - swingRowNow()) * cs + 0.5;
       ctx.save();
