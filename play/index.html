@@ -4838,7 +4838,15 @@ body {
   const STAGE_BG = {
     s14: "1-4-city-gate", s15: ["1-5a-tavern-roof", "1-5b-paris-roofs", "1-5c-stable-yard"],
     s21: "2-1-rainy-piers", s22: "2-2-warehouse", s23: "2-3-low-tide", s24: "2-4-ship-rigging", s25: "2-5-galleon",
-    s31: "3-1-trenches", s32: "3-2-battery", s33: "3-3-supply-depot", s34: "3-4-signal-towers", s35: ["3-5a-outer-wall", "3-5b-burning-tower", "3-5c-bastion-top"]
+    s31: "3-1-trenches", s32: "3-2-battery", s33: "3-3-supply-depot", s34: "3-4-signal-towers", s35: ["3-5a-outer-wall", "3-5b-burning-tower", "3-5c-bastion-top"],
+    // Chapters 4–10 (A4-01 placeholders, phone crops at 720 px).
+    s41: "4-1-carmes-convent", s42: "4-2-louvre-corridors", s43: "4-3-queen-chambers", s44: "4-4-marais-roofs", s45: ["4-5a-louvre-gallery", "4-5b-louvre-gallery", "4-5c-louvre-gallery"],
+    s51: "5-1-chantilly-inn", s52: "5-2-rutted-road", s53: "5-3-river-ferry", s54: "5-4-channel-storm", s55: ["5-5a-smuggler-fleet", "5-5b-smuggler-fleet", "5-5c-smuggler-fleet"],
+    s61: "6-1-wapping-docks", s62: "6-2-buckingham-house", s63: "6-3-tower-of-london", s64: "6-4-frost-fair", s65: ["6-5a-thames-ice", "6-5b-thames-ice", "6-5c-thames-ice"],
+    s71: "7-1-horse-relay", s72: "7-2-seine-bridges", s73: "7-3-ball-kitchens", s74: "7-4-ballroom", s75: ["7-5a-midnight-ball", "7-5b-midnight-ball", "7-5c-midnight-ball"],
+    s81: "8-1-mountain-road", s82: "8-2-frozen-bridge", s83: "8-3-mule-train", s84: "8-4-avalanche-slope", s85: ["8-5a-susa-barricade", "8-5b-susa-barricade", "8-5c-susa-barricade"],
+    s91: "9-1-rialto-carnival", s92: "9-2-murano-furnaces", s93: "9-3-venice-arsenal", s94: "9-4-galley-chase", s95: ["9-5a-corsair-galley", "9-5b-corsair-galley", "9-5c-corsair-galley"],
+    s101: "10-1-tavern-return", s102: "10-2-pont-neuf", s103: "10-3-notre-dame-towers", s104: "10-4-louvre-powder-store", s105: ["10-5a-louvre-throne-room", "10-5b-louvre-throne-room", "10-5c-louvre-throne-room"]
   };
   for (const n of Object.keys(TILE_SRC)) { const im = new Image(); im.src = TILE_SRC[n]; TILE[n] = im; }
   const SCENE_FOR = { endless: "roof", loose: "roof", s11: "courtyard", s12: "tavern", s13: "cellar", s14: "courtyard", s15: "roof",
@@ -4920,7 +4928,8 @@ body {
       return;
     }
     if (cell.t === "snow") {
-      if (sprOk("snow-layer")) { c.drawImage(SPR["snow-layer"], px, py, s, s); return; }
+      // The drift fills only the lower third, so a faint plate keeps a snow square from reading as empty.
+      if (sprOk("snow-layer")) { c.fillStyle = "rgba(223, 234, 243, 0.35)"; c.fillRect(px, py, s, s); c.drawImage(SPR["snow-layer"], px, py, s, s); return; }
       c.fillStyle = "rgba(223, 234, 243, 0.35)"; c.fillRect(px, py, s, s);
       const top = py + s * [0.38, 0.32, 0.42][cell.v || 0];
       c.fillStyle = "#f7fbff"; c.beginPath(); c.moveTo(px, py + s); c.lineTo(px, top + s * 0.06); c.quadraticCurveTo(px + s * 0.5, top - s * 0.12, px + s, top + s * 0.04); c.lineTo(px + s, py + s); c.closePath(); c.fill();
