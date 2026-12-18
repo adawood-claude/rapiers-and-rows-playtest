@@ -3682,7 +3682,11 @@ body {
         if (first && first.t === "piece" && first.pid === 5 && ys.every((y) => { const c = G.grid[y][nc]; return c && c.inst === first.inst; })) { inter = true; break; }
       }
     }
+    scoreAndClearRows(inter);
+  }
 
+  // Scores every complete row and starts the clear; with none, the turn ends. Used after a lock and for a D09 late clear.
+  function scoreAndClearRows(inter) {
     const rows = [];
     for (let y = 0; y < TOT; y++) if (G.grid[y].every((c, x) => c || (G.chains && G.chains.has(x)))) rows.push(y);
     const n = rows.length;
@@ -3814,6 +3818,7 @@ body {
     if (G.lateClear) {
       // The final verdict after a D09 late clear: no new piece, no hazards.
       G.lateClear = false;
+      G.gauge = Math.min(100, G.gauge + G.pendingGauge); G.pendingGauge = 0;
       if (checkWin()) return gameOver(true);
       G.lostReason = "locks"; return gameOver(false);
     }
@@ -3846,27 +3851,13 @@ body {
       // D09 (Ali, 18 Dec 2026): rows that hazard rubble completed after the last allowed piece still count.
       const full = [];
       for (let y = 0; y < TOT; y++) { let ok = true; for (let x = 0; x < COLS; x++) if (!G.grid[y][x] && !(G.chains && G.chains.has(x))) { ok = false; break; } if (ok) full.push(y); }
-      if (full.length && !G.lateClear) { G.lateClear = true; startLateClear(full); return; }
+      if (full.length && !G.lateClear) { G.lateClear = true; startLateClear(); return; }
       G.lostReason = "locks"; return gameOver(false);
     }
     spawn();
   }
-  // Clears rows that hazard rubble completed after the final allowed piece (D09), then finishClear and the verdict.
-  function startLateClear(rows) {
-    const n = rows.length, total = BASE[Math.min(n, 5)];
-    G.score += total;
-    if (n >= 4) G.bigClears++;
-    if (n >= 2) G.multiClears++;
-    if (G.boss && n >= 2) G.boss.hp = Math.max(0, G.boss.hp - total);
-    popup(t("clear" + Math.min(n, 5)) + "!", "+" + fmt(total));
-    G.rows += n;
-    G.state = "clearing";
-    G.clearRows = rows;
-    G.clearDur = reduced ? 0.15 : [0, 0.34, 0.44, 0.56, 0.9, 1.1][Math.min(n, 5)];
-    G.clearT = G.clearDur;
-    G.clearN = Math.min(n, 5);
-    startClearFx(G.clearN, rows);
-  }
+  // Clears rows that hazard rubble completed after the final allowed piece (D09), scored like any other clear.
+  function startLateClear() { scoreAndClearRows(false); }
 
   const tablesLeft = () => { let n = 0; for (const row of G.grid) for (const c of row) if (c && c.t === "table") n++; return n; };
   function goalProgress() {
