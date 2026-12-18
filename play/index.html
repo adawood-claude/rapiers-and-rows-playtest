@@ -1455,6 +1455,9 @@ body {
   Object.assign(I18N.en, {"help_rubble": "Hazard rubble", "help_rubble_d": "Rows filled by an avalanche, snowfall or the mortar clear when your next piece lands. If the board’s last piece has been played, they clear straight away and still count toward the goal.", "hint_hz_hooks": "Every few pieces a boarding hook ropes a column (its target is marked 2 pieces ahead). Pieces can’t pass a roped column, but its squares count as filled when you clear rows, so rows need fewer squares. Clear a row with the Cavalier Hat in it, or hit a rope with the Cannon, to cut it. Near the top, swing a piece over a rope with ◀︎ ▶︎ or a flick up.", "hint_hz_bossMiladyMortar": "Clears of 2+ rows wound Milady. A single-row clear lets her parry with a cursed fragment. Watch the mortar’s target: it strikes 3 pieces after it’s marked.", "storyAbout": "Chase Rochefort and Milady from Paris to La Rochelle, London, the Alps, Venice and home again. Beat each round to unlock the next."});
   Object.assign(I18N.es, {"help_rubble": "Escombros de los peligros", "help_rubble_d": "Las filas que llena un alud, la nieve o el mortero se completan cuando cae tu siguiente pieza. Si ya jugaste la última pieza del tablero, se completan al momento y cuentan para el objetivo.", "hint_hz_hooks": "Cada pocas piezas, un garfio de abordaje amarra una columna (su objetivo se marca 2 piezas antes). Las piezas no pueden atravesar una columna amarrada, pero sus casillas cuentan como llenas al completar filas, así que las filas necesitan menos casillas. Completa una fila con el Sombrero de caballero o golpea una cuerda con el Cañón para cortarla. Cerca de arriba, salta una cuerda con ◀︎ ▶︎ o deslizando hacia arriba.", "hint_hz_bossMiladyMortar": "Las limpiezas de 2 o más filas hieren a Milady. Limpiar una sola fila le deja parar con un fragmento maldito. Vigila la diana del mortero: golpea 3 piezas después de marcarla.", "storyAbout": "Persigue a Rochefort y a Milady de París a La Rochelle, Londres, los Alpes, Venecia y de vuelta a casa. Supera cada ronda para desbloquear la siguiente."});
   Object.assign(I18N.th, {"help_rubble": "เศษหินจากภัยอันตราย", "help_rubble_d": "แถวที่เต็มเพราะหิมะถล่ม หิมะตก หรือปืนครก จะถูกเคลียร์เมื่อชิ้นถัดไปของคุณลงจอด ถ้าเล่นชิ้นสุดท้ายของกระดานไปแล้ว แถวนั้นจะถูกเคลียร์ทันทีและยังนับรวมในเป้าหมาย", "hint_hz_hooks": "ทุก ๆ ไม่กี่ชิ้น ตะขอจู่โจมจะผูกเชือกหนึ่งคอลัมน์ (เป้าหมายจะถูกทำเครื่องหมายล่วงหน้า 2 ชิ้น) ชิ้นส่วนผ่านคอลัมน์ที่ถูกผูกไม่ได้ แต่ช่องในคอลัมน์นั้นนับว่าเต็มเมื่อเคลียร์แถว แถวจึงต้องการช่องน้อยลง เคลียร์แถวที่มีหมวกคาวาเลียร์ หรือยิงปืนใหญ่ใส่เชือก เพื่อตัดเชือก เมื่ออยู่ใกล้ด้านบน ให้เหวี่ยงชิ้นส่วนข้ามเชือกด้วย ◀︎ ▶︎ หรือปัดขึ้น", "hint_hz_bossMiladyMortar": "การเคลียร์ตั้งแต่ 2 แถวขึ้นไปทำร้ายมิลาดี การเคลียร์แถวเดียวทำให้นางปัดป้องด้วยเศษคำสาป ระวังเป้าของปืนครก มันจะยิงหลังจากทำเครื่องหมายไปแล้ว 3 ชิ้น", "storyAbout": "ไล่ตามโรชฟอร์และมิลาดีจากปารีสไปลาโรแชล ลอนดอน เทือกเขาแอลป์ เวนิส และกลับบ้าน ชนะแต่ละรอบเพื่อปลดล็อกรอบถัดไป"});
+  Object.assign(I18N.en, {"hint_slide": "Slide under the candles: drag a piece down slowly until it's level with the gap, then drag it sideways to tuck it in under the candle. Filling those gaps lets the low rows clear and douses the fire."});
+  Object.assign(I18N.es, {"hint_slide": "Desliza bajo las velas: arrastra la pieza hacia abajo despacio hasta que quede a la altura del hueco y luego muévela de lado para meterla bajo la vela. Rellenar esos huecos deja completar las filas bajas y apaga el fuego."});
+  Object.assign(I18N.th, {"hint_slide": "สอดชิ้นเข้าใต้เทียน: ลากชิ้นลงช้า ๆ จนอยู่ระดับเดียวกับช่องว่าง แล้วลากไปด้านข้างเพื่อสอดเข้าใต้เทียน การเติมช่องเหล่านั้นทำให้เคลียร์แถวล่างได้และดับไฟ"});
   Object.assign(I18N.en, {"questComplete": "Quest complete · all {n} boards beaten", "replayFinale": "Replay the finale"});
   Object.assign(I18N.es, {"questComplete": "Misión completada · los {n} tableros superados", "replayFinale": "Repetir el final"});
   Object.assign(I18N.th, {"questComplete": "ภารกิจสำเร็จ · ผ่านครบทั้ง {n} ด่าน", "replayFinale": "เล่นบทสุดท้ายอีกครั้ง"});
@@ -2406,12 +2409,15 @@ body {
   }
   // Losing streaks per story board (cleared by a win). On a patience board, 3 losses in a row open every
   // attempt with the "slow down" tip until the board is beaten (Ali: the galleon's last round rewards patience).
-  const PATIENCE_BOARDS = new Set(["s25r3", "s15r3"]);
+  // 10.4 (Ali, 18 Dec: "it's supposed to be a hard board"): after 3 losses, how to slide under the candles.
+  const PATIENCE_TIPS = { s25r3: "slow", s15r3: "slow", s104: "slide" };
+  const PATIENCE_BOARDS = new Set(Object.keys(PATIENCE_TIPS));
   function lossStreaks() { try { return JSON.parse(store.get("rr-loss-streaks") || "{}"); } catch (e) { return {}; } }
   function recordStoryResult(id, won) { const m = lossStreaks(); m[id] = won ? 0 : (m[id] || 0) + 1; store.set("rr-loss-streaks", JSON.stringify(m)); }
   function patienceTip() {
-    if (!hintsOn || !G || !PATIENCE_BOARDS.has(G.modeId) || (lossStreaks()[G.modeId] || 0) < 3 || hintQ.includes("slow") || curHint === "slow") return;
-    hintQ.unshift("slow");
+    const tip = G && PATIENCE_TIPS[G.modeId];
+    if (!hintsOn || !tip || (lossStreaks()[G.modeId] || 0) < 3 || hintQ.includes(tip) || curHint === tip) return;
+    hintQ.unshift(tip);
     if (!hintTimer) nextHint();
   }
   let curHint = null;
@@ -2422,7 +2428,7 @@ body {
     el.hidden = false;
     $("stripText").hidden = true;
     // The tip counts down only while the board is being played (not paused, briefed or over), as in the app.
-    let left = curHint === "slow" ? 10000 : 5200;
+    let left = curHint === "slow" || curHint === "slide" ? 10000 : 5200;
     const tick = () => {
       if (!(G && G.paused) && $("brief").hidden && $("story").hidden) left -= 250;
       hintTimer = left > 0 ? setTimeout(tick, 250) : (nextHint(), hintTimer);
