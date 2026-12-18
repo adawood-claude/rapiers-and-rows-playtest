@@ -552,7 +552,7 @@ body {
   </div>
   <div class="card mpage" data-page="story" hidden>
     <div class="pagehead"><button class="linkbtn backbtn" data-goto="home">&#8249; <span data-i18n="back">Back</span></button><h2 data-i18n="story">Story</h2></div>
-    <p data-i18n="storyAbout">Chase Rochefort from Paris to La Rochelle. Beat each round to unlock the next.</p>
+    <p data-i18n="storyAbout">Chase Rochefort and Milady from Paris to La Rochelle, London, the Alps, Venice and home again. Beat each round to unlock the next.</p>
     <div class="progressrow"><span id="progressLine"></span><span id="medalLine"></span></div>
     <button class="btn primary contbtn" id="storyContinue"><span id="storyContLabel">Continue</span><small id="storyContNext"></small></button>
     <button class="btn" data-goto="chapters" data-i18n="chapters">Chapters</button>
@@ -882,6 +882,7 @@ body {
       <dt data-i18n="help_cannon">Cannon</dt><dd data-i18n="help_cannon_d">When the gauge is full, tap it to fire a cannonball into the top 4 cells of 3 columns</dd>
       <dt data-i18n="help_kegs">Kegs</dt><dd data-i18n="help_kegs_d">Point a musket's muzzle straight at a powder keg to blow a 3×3 hole</dd>
       <dt data-i18n="help_swing">Swing</dt><dd data-i18n="help_swing_d">On rope and harpoon boards, while a piece is in the swing zone above the dashed line, tap ◀︎ ▶︎ at the top of the board or flick up on the left or right third to swing it across</dd>
+      <dt data-i18n="help_rubble">Hazard rubble</dt><dd data-i18n="help_rubble_d">Rows filled by an avalanche, snowfall or the mortar clear when your next piece lands. If the board’s last piece has been played, they clear straight away and still count toward the goal.</dd>
       <dt data-i18n="help_gambit">Gambits</dt><dd data-i18n="help_gambit_d">Each boss phase has an optional challenge; win it for a Gambit Medal</dd>
       <dt data-i18n="help_broadside">Broadside</dt><dd data-i18n="help_broadside_d">Fire the Cannon 3 times to earn one. Tap it, then tap FIRE! as the side cannon passes the rows you want gone</dd>
     </dl>
@@ -1451,6 +1452,12 @@ body {
   Object.assign(I18N.en, {"storyAbout": "Chase Rochefort from Paris to La Rochelle. Beat each round to unlock the next.", "beginQuest": "Begin the Quest", "newQuest": "New Quest", "chapters": "Chapters", "progressLine": "{n} of {total} boards unlocked", "newQuestTitle": "Start a new quest?", "newQuestWipe": "This clears your story progress and Gambit Medals. You'll start again at 1.1.", "newQuestGo": "Start New Quest", "chooseDifficulty": "Choose your difficulty", "changeLater": "You can change it any time in Settings.", "locked": "Locked", "selectBoard": "Select Board", "selectBoardTag": "Testing only", "privacy": "Privacy policy", "resetStory": "Reset story progress", "resetStoryTitle": "Reset story progress?", "resetStoryBody": "Every board except 1.1 Round I will be locked again, and your Gambit Medals cleared. Endless and Gauntlet bests are kept.", "reset": "Reset", "endlessModes": "Standard or the Gauntlet, at the difficulty you pick here.", "difficulty": "Difficulty", "selectBoardNote": "Testing only: every board is open here. In the app this page appears only in TestFlight builds."});
   Object.assign(I18N.es, {"storyAbout": "Persigue a Rochefort de París a La Rochelle. Supera cada ronda para desbloquear la siguiente.", "beginQuest": "Comenzar la aventura", "newQuest": "Nueva aventura", "chapters": "Capítulos", "progressLine": "{n} de {total} tableros desbloqueados", "newQuestTitle": "¿Empezar una nueva aventura?", "newQuestWipe": "Se borrarán tu progreso en la historia y tus medallas de gambito. Empezarás de nuevo en el 1.1.", "newQuestGo": "Empezar nueva aventura", "chooseDifficulty": "Elige la dificultad", "changeLater": "Puedes cambiarla cuando quieras en Ajustes.", "locked": "Bloqueado", "selectBoard": "Elegir tablero", "selectBoardTag": "Solo para pruebas", "privacy": "Política de privacidad", "resetStory": "Reiniciar el progreso de la historia", "resetStoryTitle": "¿Reiniciar el progreso de la historia?", "resetStoryBody": "Todos los tableros salvo el 1.1 Ronda I volverán a bloquearse y se borrarán tus medallas de gambito. Se conservan tus récords de Sin fin y Desafío.", "reset": "Reiniciar", "endlessModes": "Estándar o el Desafío, con la dificultad que elijas aquí.", "difficulty": "Dificultad", "selectBoardNote": "Solo para pruebas: aquí todos los tableros están abiertos. En la app, esta página solo aparece en las versiones de TestFlight."});
   Object.assign(I18N.th, {"storyAbout": "ไล่ตามโรชฟอร์ตจากปารีสไปจนถึงลาโรแชล ชนะแต่ละรอบเพื่อปลดล็อกรอบถัดไป", "beginQuest": "เริ่มการผจญภัย", "newQuest": "การผจญภัยครั้งใหม่", "chapters": "บท", "progressLine": "ปลดล็อกแล้ว {n} จาก {total} กระดาน", "newQuestTitle": "เริ่มการผจญภัยครั้งใหม่หรือไม่", "newQuestWipe": "ความคืบหน้าในเนื้อเรื่องและเหรียญแกมบิตจะถูกล้าง คุณจะเริ่มใหม่ที่ 1.1", "newQuestGo": "เริ่มการผจญภัยครั้งใหม่", "chooseDifficulty": "เลือกระดับความยาก", "changeLater": "เปลี่ยนได้ทุกเมื่อในการตั้งค่า", "locked": "ล็อกอยู่", "selectBoard": "เลือกกระดาน", "selectBoardTag": "สำหรับทดสอบเท่านั้น", "privacy": "นโยบายความเป็นส่วนตัว", "resetStory": "รีเซ็ตความคืบหน้าเนื้อเรื่อง", "resetStoryTitle": "รีเซ็ตความคืบหน้าเนื้อเรื่องหรือไม่", "resetStoryBody": "ทุกกระดานยกเว้น 1.1 รอบที่ 1 จะถูกล็อกอีกครั้ง และเหรียญแกมบิตจะถูกล้าง สถิติสูงสุดของโหมดไม่รู้จบและด่านทดสอบยังคงอยู่", "reset": "รีเซ็ต", "endlessModes": "แบบมาตรฐานหรือด่านทดสอบ ตามระดับความยากที่คุณเลือกที่นี่", "difficulty": "ระดับความยาก", "selectBoardNote": "สำหรับทดสอบเท่านั้น: ทุกกระดานเปิดอยู่ที่นี่ ในแอป หน้านี้จะแสดงเฉพาะในเวอร์ชัน TestFlight"});
+  Object.assign(I18N.en, {"help_rubble": "Hazard rubble", "help_rubble_d": "Rows filled by an avalanche, snowfall or the mortar clear when your next piece lands. If the board’s last piece has been played, they clear straight away and still count toward the goal.", "hint_hz_hooks": "Every few pieces a boarding hook ropes a column (its target is marked 2 pieces ahead). Pieces can’t pass a roped column, but its squares count as filled when you clear rows, so rows need fewer squares. Clear a row with the Cavalier Hat in it, or hit a rope with the Cannon, to cut it. Near the top, swing a piece over a rope with ◀︎ ▶︎ or a flick up.", "hint_hz_bossMiladyMortar": "Clears of 2+ rows wound Milady. A single-row clear lets her parry with a cursed fragment. Watch the mortar’s target: it strikes 3 pieces after it’s marked.", "storyAbout": "Chase Rochefort and Milady from Paris to La Rochelle, London, the Alps, Venice and home again. Beat each round to unlock the next."});
+  Object.assign(I18N.es, {"help_rubble": "Escombros de los peligros", "help_rubble_d": "Las filas que llena un alud, la nieve o el mortero se completan cuando cae tu siguiente pieza. Si ya jugaste la última pieza del tablero, se completan al momento y cuentan para el objetivo.", "hint_hz_hooks": "Cada pocas piezas, un garfio de abordaje amarra una columna (su objetivo se marca 2 piezas antes). Las piezas no pueden atravesar una columna amarrada, pero sus casillas cuentan como llenas al completar filas, así que las filas necesitan menos casillas. Completa una fila con el Sombrero de caballero o golpea una cuerda con el Cañón para cortarla. Cerca de arriba, salta una cuerda con ◀︎ ▶︎ o deslizando hacia arriba.", "hint_hz_bossMiladyMortar": "Las limpiezas de 2 o más filas hieren a Milady. Limpiar una sola fila le deja parar con un fragmento maldito. Vigila la diana del mortero: golpea 3 piezas después de marcarla.", "storyAbout": "Persigue a Rochefort y a Milady de París a La Rochelle, Londres, los Alpes, Venecia y de vuelta a casa. Supera cada ronda para desbloquear la siguiente."});
+  Object.assign(I18N.th, {"help_rubble": "เศษหินจากภัยอันตราย", "help_rubble_d": "แถวที่เต็มเพราะหิมะถล่ม หิมะตก หรือปืนครก จะถูกเคลียร์เมื่อชิ้นถัดไปของคุณลงจอด ถ้าเล่นชิ้นสุดท้ายของกระดานไปแล้ว แถวนั้นจะถูกเคลียร์ทันทีและยังนับรวมในเป้าหมาย", "hint_hz_hooks": "ทุก ๆ ไม่กี่ชิ้น ตะขอจู่โจมจะผูกเชือกหนึ่งคอลัมน์ (เป้าหมายจะถูกทำเครื่องหมายล่วงหน้า 2 ชิ้น) ชิ้นส่วนผ่านคอลัมน์ที่ถูกผูกไม่ได้ แต่ช่องในคอลัมน์นั้นนับว่าเต็มเมื่อเคลียร์แถว แถวจึงต้องการช่องน้อยลง เคลียร์แถวที่มีหมวกคาวาเลียร์ หรือยิงปืนใหญ่ใส่เชือก เพื่อตัดเชือก เมื่ออยู่ใกล้ด้านบน ให้เหวี่ยงชิ้นส่วนข้ามเชือกด้วย ◀︎ ▶︎ หรือปัดขึ้น", "hint_hz_bossMiladyMortar": "การเคลียร์ตั้งแต่ 2 แถวขึ้นไปทำร้ายมิลาดี การเคลียร์แถวเดียวทำให้นางปัดป้องด้วยเศษคำสาป ระวังเป้าของปืนครก มันจะยิงหลังจากทำเครื่องหมายไปแล้ว 3 ชิ้น", "storyAbout": "ไล่ตามโรชฟอร์และมิลาดีจากปารีสไปลาโรแชล ลอนดอน เทือกเขาแอลป์ เวนิส และกลับบ้าน ชนะแต่ละรอบเพื่อปลดล็อกรอบถัดไป"});
+  Object.assign(I18N.en, {"questComplete": "Quest complete · all {n} boards beaten", "replayFinale": "Replay the finale"});
+  Object.assign(I18N.es, {"questComplete": "Misión completada · los {n} tableros superados", "replayFinale": "Repetir el final"});
+  Object.assign(I18N.th, {"questComplete": "ภารกิจสำเร็จ · ผ่านครบทั้ง {n} ด่าน", "replayFinale": "เล่นบทสุดท้ายอีกครั้ง"});
   // Story passages for Round I briefings (synced with iOS, 27 Nov 2026).
   Object.assign(I18N.en, {"intro_s12": "René crashes back through the tavern. The guards throw the tables over to bar his way, and he'll have to break through every one.", "intro_s13": "The only way out is down. In the wine cellar the guards have walled off the passage, and the stairs behind René fill with boots.", "intro_s14": "René reaches the city gate just as the portcullis starts to fall. One cannon shot at a time, he has to keep it open long enough to slip through.", "intro_s15": "On the rooftops, Rochefort is waiting with his blade drawn. Strike where his red pennant flies, and watch for the smoke he throws to blind you.", "intro_s22": "The dockhand points René to a warehouse stacked with crates of stolen powder. Every crate he smashes is one less barrel for Rochefort's buyers.", "intro_s23": "The galleon cannot sail until the tide comes in. While the water is low, René works his way along the quay toward her.", "intro_s24": "René slips aboard and climbs into the rigging, swinging from rope to rope. He only has to hold on until the crew gives up the search.", "intro_s25": "Rochefort has seen him. The galleon's harpoons chain the deck, and only great blows will sink her before she reaches open sea.", "intro_s32": "The enemy battery answers with fire. Flames leap from gun to gun, and René must keep clearing the line before the whole position burns.", "intro_s33": "Powder and shot roll into the fortress along the supply lines. Cut them off quickly, before the next cart gets through.", "intro_s34": "The King's fleet waits offshore for a signal. Light every beacon on the towers to call them in.", "intro_s35": "The final assault. Somewhere above the walls, Rochefort holds the bastion and René's family rapier. This time he will not escape."});
   Object.assign(I18N.es, {"intro_s12": "René vuelve a cruzar la taberna a toda prisa. Los guardias vuelcan las mesas para cerrarle el paso, y tendrá que romperlas todas.", "intro_s13": "La única salida está abajo. En la bodega, los guardias han tapiado el pasillo, y la escalera a espaldas de René se llena de botas.", "intro_s14": "René llega a la puerta de la ciudad justo cuando empieza a caer el rastrillo. Disparo a disparo, debe mantenerlo abierto el tiempo suficiente para escapar.", "intro_s15": "En los tejados, Rochefort espera con la espada desenvainada. Ataca donde ondea su banderín rojo y cuidado con el humo que lanza para cegarte.", "intro_s22": "El estibador señala a René un almacén repleto de cajas de pólvora robada. Cada caja que destroza es un barril menos para los compradores de Rochefort.", "intro_s23": "El galeón no puede zarpar hasta que suba la marea. Mientras el agua está baja, René avanza por el muelle hacia él.", "intro_s24": "René sube a bordo a escondidas y trepa por el aparejo, balanceándose de cuerda en cuerda. Solo tiene que aguantar hasta que la tripulación deje de buscarlo.", "intro_s25": "Rochefort lo ha visto. Los arpones del galeón encadenan la cubierta, y solo golpes enormes lo hundirán antes de que llegue a mar abierto.", "intro_s32": "La batería enemiga responde con fuego. Las llamas saltan de cañón en cañón, y René debe seguir despejando la línea antes de que arda toda la posición.", "intro_s33": "La pólvora y la munición entran en la fortaleza por las líneas de suministro. Córtalas deprisa, antes de que pase la siguiente carreta.", "intro_s34": "La flota del Rey espera mar adentro una señal. Enciende todas las balizas de las torres para llamarla.", "intro_s35": "El asalto final. En algún lugar sobre las murallas, Rochefort defiende el bastión con el estoque de la familia de René. Esta vez no escapará."});
@@ -2273,8 +2280,10 @@ body {
     return hits;
   }
   // Each keg clears the 3x3 around it; kegs caught in a blast go off too.
-  function detonate(list) {
-    const q = list.slice(), done = new Set(), tids = new Set(), holes = [];
+  // `pending` are holes already made (a Broadside's) that collapse together with the blast, so a hit keg is
+  // detonated where it sits rather than after it has fallen (same order as the app).
+  function detonate(list, pending) {
+    const q = list.slice(), done = new Set(), tids = new Set(), holes = (pending || []).slice();
     let cells = 0, kegs = 0;
     while (q.length) {
       const [kx, ky] = q.shift(), key = kx + "," + ky;
@@ -2294,7 +2303,8 @@ body {
       }
     }
     cells += breakTables(tids, holes);
-    collapse(holes);
+    const seen = new Set();
+    collapse(holes.filter(([x, y]) => { const k = x + "," + y; if (seen.has(k)) return false; seen.add(k); return true; }));
     if (!kegs) return 0;
     const pts = 25 * cells + 50 * kegs;
     G.score += pts;
@@ -2387,7 +2397,7 @@ body {
   };
   const bestKey = () => (endlessBlasts() ? "rr-best" : "rr-best-off");
   function hint(key) {
-    if (!hintsOn || hintSeen[key] || !HINTS[key]) return;
+    if (!hintsOn || hintSeen[key] || !(HINTS[key] || (/^hz_/.test(key) && I18N.en["hint_" + key]))) return;
     if (!$("brief").hidden || !$("story").hidden) { setTimeout(() => hint(key), 1000); return; }
     hintSeen[key] = true;
     store.set("rr-hints-seen", JSON.stringify(hintSeen));
@@ -2411,7 +2421,13 @@ body {
     curHint = hintQ.shift(); el.textContent = t("hint_" + curHint);
     el.hidden = false;
     $("stripText").hidden = true;
-    hintTimer = setTimeout(nextHint, curHint === "slow" ? 10000 : 5200);
+    // The tip counts down only while the board is being played (not paused, briefed or over), as in the app.
+    let left = curHint === "slow" ? 10000 : 5200;
+    const tick = () => {
+      if (!(G && G.paused) && $("brief").hidden && $("story").hidden) left -= 250;
+      hintTimer = left > 0 ? setTimeout(tick, 250) : (nextHint(), hintTimer);
+    };
+    hintTimer = setTimeout(tick, 250);
   }
 
   // ---------- settings ----------
@@ -2698,7 +2714,11 @@ body {
     popup(t("avalanche"), t("avalancheSub")); sfx("D05", { rate: 0.7 }); FX.shake = Math.max(FX.shake, 0.4);
   }
   const HZ_HINTS = ["gate", "pennant", "wind", "crates", "tide", "ropes", "harpoon", "earth", "fire", "conveyor", "beacons", "boss", "guards", "candles", "mud", "roll", "ships", "fog", "ice", "falseEvery", "clock", "dancers", "studs", "snow", "avalanche", "masks", "molten", "oars"];
-  function hzHints(mode) { for (const k of HZ_HINTS) if (mode[k]) hint("hz_" + (k === "falseEvery" ? "false" : k === "boss" && isMilady(mode) ? "bossMilady" : k)); }
+  // The tip for a hazard: 9.x harpoons are boarding hooks; Milady with a mortar (10.5) gets the mortar tip.
+  const hzKey = (mode, k) => k === "falseEvery" ? "false"
+    : k === "harpoon" && /^s9/.test(mode.base || "") ? "hooks"
+    : k === "boss" && isMilady(mode) ? (mode.boss && mode.boss.mortar ? "bossMiladyMortar" : "bossMilady") : k;
+  function hzHints(mode) { for (const k of HZ_HINTS) if (mode[k]) hint("hz_" + hzKey(mode, k)); }
 
   // Fire: a piece that locks on a reticle catches fire; every few locks each burning piece spreads to one neighbour.
   // Molten glass (10.4) doesn't burn: a square is either on fire or turning to glass, never both.
@@ -2714,7 +2734,10 @@ body {
       burningIds.add(c.inst);
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = cellAt(x + dx, y + dy); if (n && n.t === "piece" && !n.fire) cand.add(n.inst); }
     }
-    const list = [...cand].filter((i) => !burningIds.has(i));
+    // Only pieces with a square that can still burn (not molten glass in the making) may be marked.
+    const canBurn = new Set();
+    for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && !c.fire && !c.heat) canBurn.add(c.inst);
+    const list = [...cand].filter((i) => !burningIds.has(i) && canBurn.has(i));
     if (!list.length) return;
     const pick = list[rnd(list.length)];
     for (const row of G.grid) for (const c of row) if (c && c.t === "piece" && c.inst === pick && !c.fire && !c.heat) c.smoulder = true;
@@ -3464,7 +3487,8 @@ body {
     if (!mode.endless) setTimeout(() => { if (G && G.mode === mode) popup(modeName(G.modeId), diffName(G.diff) + " · " + (blastsActive() ? t("blastsOnStage") : t("blastsOffStage"))); }, 250);
     if (mode.bonusStart) setTimeout(() => { popup(t("scatterTitle"), t("scatterSub")); SFX.scatter(); }, 300);
     if (carry) { G.cannonShots = carry.cannonShots || 0; G.broadsides = carry.broadsides || 0; }
-    if (mode.gaugeMin) G.gauge = Math.max(carry && carry.gauge ? carry.gauge : 0, mode.gaugeMin);
+    // The Cannon's charge carries over on Continue (as in the app); a portcullis stage still starts at its minimum.
+    G.gauge = Math.max(carry && carry.gauge ? carry.gauge : 0, mode.gaugeMin || 0);
     spawn();
     renderArmory();
     const opening = storyOpening(modeId);
@@ -3568,8 +3592,16 @@ body {
     G.refuse = 0.18;
     SFX.refuse();
   }
+  // A Broadside or blast collapse can drop squares into a piece tucked under an overhang: lift it clear,
+  // before it falls or locks. With no room above, the stack has reached the top.
+  function liftClear() {
+    const p = G.piece; if (!p || !collides(p.m, p.x, p.y)) return true;
+    let y = p.y; while (y < TOT - 1 && collides(p.m, p.x, y)) y++;
+    if (!collides(p.m, p.x, y)) { p.y = y; return true; }
+    G.piece = null; G.lostReason = "stack"; gameOver(false); return false;
+  }
   function hardDrop() {
-    if (!canAct()) return;
+    if (!canAct() || !liftClear()) return;
     const p = G.piece;
     while (!collides(p.m, p.x, p.y - 1)) p.y--;
     if (G.mode.crates) {
@@ -3779,6 +3811,12 @@ body {
   }
 
   function finishTurn() {
+    if (G.lateClear) {
+      // The final verdict after a D09 late clear: no new piece, no hazards.
+      G.lateClear = false;
+      if (checkWin()) return gameOver(true);
+      G.lostReason = "locks"; return gameOver(false);
+    }
     const wasReady = G.gauge >= 100;
     G.gauge = Math.min(100, G.gauge + G.pendingGauge);
     if (!wasReady && G.gauge >= 100) { G.readyT = 0; volleyReady(false); }
@@ -3804,8 +3842,30 @@ body {
     if (checkWin()) return gameOver(true);
     if (hzTurn()) return;
     if (checkWin()) return gameOver(true);
-    if (G.mode.lockLimit && G.locks >= G.mode.lockLimit) { G.lostReason = "locks"; return gameOver(false); }
+    if (G.mode.lockLimit && G.locks >= G.mode.lockLimit) {
+      // D09 (Ali, 18 Dec 2026): rows that hazard rubble completed after the last allowed piece still count.
+      const full = [];
+      for (let y = 0; y < TOT; y++) { let ok = true; for (let x = 0; x < COLS; x++) if (!G.grid[y][x] && !(G.chains && G.chains.has(x))) { ok = false; break; } if (ok) full.push(y); }
+      if (full.length && !G.lateClear) { G.lateClear = true; startLateClear(full); return; }
+      G.lostReason = "locks"; return gameOver(false);
+    }
     spawn();
+  }
+  // Clears rows that hazard rubble completed after the final allowed piece (D09), then finishClear and the verdict.
+  function startLateClear(rows) {
+    const n = rows.length, total = BASE[Math.min(n, 5)];
+    G.score += total;
+    if (n >= 4) G.bigClears++;
+    if (n >= 2) G.multiClears++;
+    if (G.boss && n >= 2) G.boss.hp = Math.max(0, G.boss.hp - total);
+    popup(t("clear" + Math.min(n, 5)) + "!", "+" + fmt(total));
+    G.rows += n;
+    G.state = "clearing";
+    G.clearRows = rows;
+    G.clearDur = reduced ? 0.15 : [0, 0.34, 0.44, 0.56, 0.9, 1.1][Math.min(n, 5)];
+    G.clearT = G.clearDur;
+    G.clearN = Math.min(n, 5);
+    startClearFx(G.clearN, rows);
   }
 
   const tablesLeft = () => { let n = 0; for (const row of G.grid) for (const c of row) if (c && c.t === "table") n++; return n; };
@@ -3934,13 +3994,13 @@ body {
     }
     if (!b.done && b.fireT >= BS_BALL) {
       b.done = true;
-      collapse(b.holes);
+      if (!b.kegs.length) collapse(b.holes);
       const pts = 50 * b.cells;
       G.score += pts;
       if (b.cells) popup(t("broadsideHit"), t("cellsPts", { n: b.cells, pts: fmt(pts) }));
       else popup(t("miss"), "");
       if (b.cells || !sfx("C11")) SFX.cannonHit();
-      if (b.kegs.length) detonate(b.kegs);
+      if (b.kegs.length) detonate(b.kegs, b.holes);
       if (checkWin()) { gameOver(true); return; }
     }
     if (b.fireT >= BS_END) { G.state = "play"; G.bs = null; advanceGuards(); }
@@ -4475,11 +4535,7 @@ body {
       return;
     }
     if (!G.piece) return;
-    // A Broadside or blast collapse can drop squares into a piece tucked under an overhang: lift it clear.
-    if (collides(G.piece.m, G.piece.x, G.piece.y)) {
-      let y = G.piece.y; while (y < TOT - 1 && collides(G.piece.m, G.piece.x, y)) y++;
-      if (!collides(G.piece.m, G.piece.x, y)) G.piece.y = y;
-    }
+    if (!liftClear()) return;
     G.time += dt;
     // The midnight clock (Chapter 7): when it runs out before the goal, the board is lost.
     if (G.mode.clock && G.time >= G.mode.clock && !checkWin()) { G.lostReason = "clock"; gameOver(false); return; }
@@ -5605,7 +5661,7 @@ body {
       items.push(t("gauntletLose"));
     }
     if (mode.endless) items.push(t(blastsActive() ? "bf_endlessRules" : "bf_endlessRulesNoBlast"));
-    for (const k of HZ_KEYS) if (mode[k]) items.push(t("hint_hz_" + (k === "falseEvery" ? "false" : k === "boss" && isMilady(mode) ? "bossMilady" : k)));
+    for (const k of HZ_KEYS) if (mode[k]) items.push(t("hint_hz_" + hzKey(mode, k)));
     if (mode.pennant) { if (mode.pennant.appear) items.push(t("bf_pennantLate", { n: mode.pennant.appear })); items.push(t("bf_pennant", { a: mode.pennant.every, b: mode.pennant.smoke })); }
     if (mode.ropes) { items.push(t("bf_ropesSpawn")); items.push(t("bf_ropesRows")); }
     if (mode.candles) items.push(t("bf_candles", { n: mode.candles.burn }));
@@ -5718,13 +5774,20 @@ body {
   const isUnlocked = (id) => { const i = ORDER.indexOf(id); return i < 0 || i <= furthest(); };
   function storyMedals() { try { return JSON.parse(store.get("rr-medals") || "[]"); } catch (e) { return []; } }
   const hasProgress = () => furthest() > 0 || storyMedals().length > 0;
+  // The finale this player has won (the web demo kept no record before Dec 2026, so older saves start without one).
+  const FINALE = ORDER[ORDER.length - 1];
+  const questComplete = () => store.get("rr-quest-complete") === FINALE;
   function recordStoryWin(id) {
+    // Only boards reached through the campaign count: a locked board from Select Board moves nothing on.
+    if (!isUnlocked(id)) return;
+    if (id === FINALE) store.set("rr-quest-complete", FINALE);
     const nx = [].concat(MODES[id].next || []);
     let f = furthest();
     for (const n of nx) { const i = ORDER.indexOf(n); if (i > f) f = i; }
     if (f !== furthest()) store.set("rr-story-furthest", String(f));
   }
-  function clearStory() { store.set("rr-story-furthest", "0"); store.set("rr-medals", "[]"); updateMedals(); }
+  // New Quest and Reset clear completion, the losing streaks behind the patience tip and the story panels seen.
+  function clearStory() { store.set("rr-story-furthest", "0"); store.set("rr-medals", "[]"); store.set("rr-quest-complete", ""); store.set("rr-loss-streaks", "{}"); storySeen.clear(); updateMedals(); }
   function showPage(pg) {
     menuPage = pg;
     const real = pg === "allboards" ? "chapters" : pg;
@@ -5737,9 +5800,10 @@ body {
   }
   function renderStoryMenu() {
     const f = furthest();
-    $("storyPlaqueSub").textContent = (hasProgress() ? t("continue") : t("beginQuest")) + " · " + modeName(ORDER[f]);
-    $("progressLine").textContent = t("progressLine", { n: f + 1, total: ORDER.length });
-    $("storyContLabel").textContent = hasProgress() ? t("continue") : t("beginQuest");
+    const done = questComplete() && ORDER[f] === FINALE, cont = done ? t("replayFinale") : hasProgress() ? t("continue") : t("beginQuest");
+    $("storyPlaqueSub").textContent = cont + " · " + modeName(ORDER[f]);
+    $("progressLine").textContent = done ? t("questComplete", { n: ORDER.length }) : t("progressLine", { n: f + 1, total: ORDER.length });
+    $("storyContLabel").textContent = cont;
     $("storyContNext").textContent = modeName(ORDER[f]);
   }
   function renderBoards() {
