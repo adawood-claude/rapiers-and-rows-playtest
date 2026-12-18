@@ -2430,7 +2430,7 @@ body {
     // The tip counts down only while the board is being played (not paused, briefed or over), as in the app.
     let left = curHint === "slow" || curHint === "slide" ? 10000 : 5200;
     const tick = () => {
-      if (!(G && G.paused) && $("brief").hidden && $("story").hidden) left -= 250;
+      if (!G || (!G.paused && G.state !== "over" && $("brief").hidden && $("story").hidden)) left -= 250;
       hintTimer = left > 0 ? setTimeout(tick, 250) : (nextHint(), hintTimer);
     };
     hintTimer = setTimeout(tick, 250);
@@ -3308,6 +3308,7 @@ body {
     if (w && w.phase === "warn" && G.state !== "over" && sprOk("wind-banner-left")) {
       const y0 = (G.gate || 0) * cs + cs * 1.7, bh = W / 10;
       ctx.save();
+      if (bandOccupied(y0, y0 + bh)) ctx.globalAlpha = 0.35; // the countdown below stays fully readable
       if (w.dir > 0) { ctx.translate(W, 0); ctx.scale(-1, 1); }
       ctx.drawImage(SPR["wind-banner-left"], 0, y0, W, bh);
       ctx.restore();
@@ -3333,9 +3334,19 @@ body {
     }
   }
   // Rochefort's health in the frame from the art pack: portrait and right end kept, middle stretched.
+  // True when a settled square (not a wall) or the falling piece lies in the canvas band y0..y1 (top-down pixels).
+  // Overlays that hang over the top rows fade while something is under them (synced with iOS).
+  function bandOccupied(y0, y1) {
+    const hi = Math.min(ROWS - 1, ROWS - 1 - Math.floor(y0 / cs)), lo = Math.max(0, ROWS - 1 - Math.floor((y1 - 1) / cs));
+    for (let y = lo; y <= hi; y++) for (const c of G.grid[y]) if (c && c.t !== "wall") return true;
+    if (G.piece) for (const k of cellsOf(G.piece.m, G.piece.x, G.piece.y)) if (k.gy >= lo && k.gy <= hi) return true;
+    return false;
+  }
   function drawBossBar(W) {
     const im = SPR[bossFrame()], iw = im.naturalWidth, ih = im.naturalHeight;
     const h = Math.min(cs * 1.3, W / 9), y = (G.gate || 0) * cs + cs * 0.15, lw = ih * 1.05, rw = ih * 0.5;
+    ctx.save();
+    if (bandOccupied(y, y + h)) ctx.globalAlpha = 0.35;
     const L = h * lw / ih, R = h * rw / ih;
     const fx0 = L - h * 0.04, fx1 = W - R + h * 0.06, frac = Math.max(0, G.boss.hp / G.boss.max);
     ctx.fillStyle = "rgba(30, 10, 10, 0.75)"; ctx.fillRect(fx0, y + h * 0.28, fx1 - fx0, h * 0.44);
@@ -3349,6 +3360,7 @@ body {
     ctx.font = "600 " + Math.round(h * 0.42) + "px Georgia, serif"; ctx.textAlign = "center";
     const txt = fmt(G.boss.hp) + " / " + fmt(G.boss.max);
     ctx.strokeText(txt, (fx0 + fx1) / 2, y + h * 0.66); ctx.fillText(txt, (fx0 + fx1) / 2, y + h * 0.66);
+    ctx.restore();
   }
   function drawFog(c, px, py, s) {
     if (sprOk("armory-smoke")) { c.fillStyle = "rgba(150, 150, 158, 0.55)"; rr(c, px + 1, py + 1, s - 2, s - 2, s * 0.28); c.fill(); c.drawImage(SPR["armory-smoke"], px - s * 0.2, py - s * 0.1, s * 1.4, s * 1.05); return; }
