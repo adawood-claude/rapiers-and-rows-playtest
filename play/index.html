@@ -2423,7 +2423,7 @@ body {
   let curHint = null;
   function nextHint() {
     const el = $("hint");
-    if (!hintQ.length) { el.hidden = true; $("stripText").hidden = false; hintTimer = 0; return; }
+    if (!hintQ.length) { el.hidden = true; $("stripText").hidden = false; hintTimer = 0; curHint = null; return; }
     curHint = hintQ.shift(); el.textContent = t("hint_" + curHint);
     el.hidden = false;
     $("stripText").hidden = true;
@@ -3462,6 +3462,8 @@ body {
   function newGame(modeId, carry) {
     setScene(modeId);
     lastMode = modeId;
+    // Tips belong to one game: a tip still showing from the last one (a repeating patience tip) is dropped.
+    clearTimeout(hintTimer); hintTimer = 0; hintQ = []; curHint = null; $("hint").hidden = true;
     // The controls line under the board shows for a player's first three games, and not at all with hints off.
     const played = parseInt(store.get("rr-games-played") || "0", 10) || 0;
     $("stripText").style.visibility = hintsOn && played < 3 ? "" : "hidden";
@@ -4192,7 +4194,7 @@ body {
     if (!lastEnd || !G) return;
     const won = lastEnd.won, mode = G.mode, name = modeName(G.modeId);
     $("endTitle").textContent = won ? t("victory") : t("overrun");
-    $("endSub").textContent = won ? (mode.base && G.modeId === ORDER[ORDER.length - 1] && /^s10/.test(G.modeId) ? t("demoDone") : t("cleared", { mode: name })) : (mode.endless && !mode.gauntlet ? "" : (G.lostReason === "locks" ? t("lostLocks", { mode: name }) : G.lostReason === "gate" ? t("lostGate", { mode: name }) : G.lostReason === "fire" ? t("lostFire", { mode: name }) : G.lostReason === "clock" ? t("lostClock", { mode: name }) : t("lost", { mode: name })));
+    $("endSub").textContent = won ? (mode.base && G.modeId === FINALE && /^s10/.test(G.modeId) && questComplete() ? t("demoDone") : t("cleared", { mode: name })) : (mode.endless && !mode.gauntlet ? "" : (G.lostReason === "locks" ? t("lostLocks", { mode: name }) : G.lostReason === "gate" ? t("lostGate", { mode: name }) : G.lostReason === "fire" ? t("lostFire", { mode: name }) : G.lostReason === "clock" ? t("lostClock", { mode: name }) : t("lost", { mode: name })));
     showHighScore(lastEnd.rank);
     const nexts = won && mode.next ? [].concat(mode.next) : [];
     $("againBtn").classList.toggle("primary", !nexts.length);
