@@ -598,15 +598,15 @@ body {
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s35">I</button><button class="roundbtn" data-mode="s35r2">II</button><button class="roundbtn" data-mode="s35r3">III</button></div>
       <p class="chap" data-i18n="chap4">Chapter 4: The Louvre by Candlelight</p>
       <button class="modebtn" data-mode="s41"><span class="tag">4.1</span><span data-i18n="mode_s41"></span><span class="sub" data-i18n="sub_s41"></span></button>
-      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s41">I</button></div>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s41">I</button><button class="roundbtn" data-mode="s41r2">II</button><button class="roundbtn" data-mode="s41r3">III</button></div>
       <button class="modebtn" data-mode="s42"><span class="tag">4.2</span><span data-i18n="mode_s42"></span><span class="sub" data-i18n="sub_s42"></span></button>
-      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s42">I</button></div>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s42">I</button><button class="roundbtn" data-mode="s42r2">II</button><button class="roundbtn" data-mode="s42r3">III</button></div>
       <button class="modebtn" data-mode="s43"><span class="tag">4.3</span><span data-i18n="mode_s43"></span><span class="sub" data-i18n="sub_s43"></span></button>
-      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s43">I</button></div>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s43">I</button><button class="roundbtn" data-mode="s43r2">II</button><button class="roundbtn" data-mode="s43r3">III</button></div>
       <button class="modebtn" data-mode="s44"><span class="tag">4.4</span><span data-i18n="mode_s44"></span><span class="sub" data-i18n="sub_s44"></span></button>
-      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s44">I</button></div>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s44">I</button><button class="roundbtn" data-mode="s44r2">II</button><button class="roundbtn" data-mode="s44r3">III</button></div>
       <button class="modebtn" data-mode="s45"><span class="tag">4.5</span><span data-i18n="mode_s45"></span><span class="sub" data-i18n="sub_s45"></span></button>
-      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s45">I</button></div>
+      <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s45">I</button><button class="roundbtn" data-mode="s45r2">II</button><button class="roundbtn" data-mode="s45r3">III</button></div>
       <p class="chap" data-i18n="chap5">Chapter 5: The Road to the Channel</p>
       <button class="modebtn" data-mode="s51"><span class="tag">5.1</span><span data-i18n="mode_s51"></span><span class="sub" data-i18n="sub_s51"></span></button>
       <div class="roundpick"><span data-i18n="startRound">Start at round</span><button class="roundbtn" data-mode="s51">I</button></div>
@@ -1600,11 +1600,22 @@ body {
     s35r2: { base: "s35", round: 2, next: "s35r3", speed: 8, boss: { hp: 6000, mortar: 12, frags: 2 }, fire: { spread: 3 }, goal: { type: "boss" }, blasts: true },
     s35r3: { base: "s35", round: 3, next: "s41", speed: 9, boss: { hp: 10000, mortar: 10, frags: 3 }, goal: { type: "boss" }, blasts: true },
     // Chapters 4–10 skeleton (E3-01, synced with iOS): Round I of each stage. Guard lines: [row, x, length, dir].
-    s41: { base: "s41", round: 1, next: "s42", speed: 5, lockLimit: 105, guards: [[[0, 0, 4, 1], [2, 11, 4, -1], [4, 3, 3, 1]]], goal: { type: "guards" }, blasts: false },
-    s42: { base: "s42", round: 1, next: "s43", speed: 5, candles: { at: [[2, 4], [12, 4], [7, 9]], burn: 15, radius: 3 }, goal: { type: "rows", value: 20 }, blasts: false },
-    s43: { base: "s43", round: 1, next: "s44", speed: 6, walls: [0, 1, 13, 14], candles: { at: [[3, 3], [11, 6]], burn: 12, radius: 3 }, goal: { type: "rows", value: 16 }, blasts: false },
-    s44: { base: "s44", round: 1, next: "s45", speed: 6, lockLimit: 95, guards: [[[0, 1, 4, 1], [3, 10, 4, -1]]], wind: { warn: 2, dur: 3 }, goal: { type: "guards" }, blasts: false },
-    s45: { base: "s45", round: 1, next: "s51", speed: 6, lockLimit: 100, guards: [[[0, 0, 4, 1], [3, 11, 4, -1]], [[0, 3, 5, 1], [2, 9, 3, -1], [4, 8, 4, -1]]], goal: { type: "guards" }, blasts: true },
+    s41: { base: "s41", round: 1, next: "s41r2", speed: 5, lockLimit: 105, guards: [[[0, 0, 4, 1], [2, 11, 4, -1], [4, 3, 3, 1]]], goal: { type: "guards" }, blasts: false },
+    s42: { base: "s42", round: 1, next: "s42r2", speed: 5, candles: { at: [[2, 4], [12, 4], [7, 9]], burn: 15, radius: 3 }, goal: { type: "rows", value: 20 }, blasts: false },
+    s43: { base: "s43", round: 1, next: "s43r2", speed: 6, walls: [0, 1, 13, 14], candles: { at: [[3, 3], [11, 6]], burn: 12, radius: 3 }, goal: { type: "rows", value: 16 }, blasts: false },
+    s44: { base: "s44", round: 1, next: "s44r2", speed: 6, lockLimit: 95, guards: [[[0, 1, 4, 1], [3, 10, 4, -1]]], wind: { warn: 2, dur: 3 }, goal: { type: "guards" }, blasts: false },
+    s45: { base: "s45", round: 1, next: "s45r2", speed: 6, lockLimit: 100, guards: [[[0, 0, 4, 1], [3, 11, 4, -1]], [[0, 3, 5, 1], [2, 9, 3, -1], [4, 8, 4, -1]]], goal: { type: "guards" }, blasts: true },
+    // Chapter 4 Rounds II–III and Jussac's Phases II–III (E3-02, synced with iOS; 4.5 Phase III candles on the floor, Ali).
+    s41r2: { base: "s41", round: 2, next: "s41r3", speed: 6, lockLimit: 115, guards: [[[0, 0, 4, 1], [1, 11, 4, -1], [3, 6, 3, -1], [5, 2, 3, 1]]], goal: { type: "guards" }, blasts: false },
+    s41r3: { base: "s41", round: 3, next: "s42", speed: 7, lockLimit: 110, timeClimb: 75, guards: [[[0, 1, 4, 1], [2, 10, 4, -1], [4, 5, 4, 1]]], goal: { type: "guards" }, blasts: false },
+    s42r2: { base: "s42", round: 2, next: "s42r3", speed: 6, candles: { at: [[2, 4], [12, 4], [7, 9]], burn: 12, radius: 3 }, goal: { type: "rows", value: 22 }, blasts: false },
+    s42r3: { base: "s42", round: 3, next: "s43", speed: 7, candles: { at: [[2, 4], [12, 4], [7, 9]], burn: 12, radius: 3 }, wind: { warn: 2, dur: 3 }, goal: { type: "rows", value: 22 }, blasts: false },
+    s43r2: { base: "s43", round: 2, next: "s43r3", speed: 7, walls: [0, 1, 13, 14], candles: { at: [[3, 3], [11, 6]], burn: 10, radius: 3 }, goal: { type: "rows", value: 18 }, blasts: false },
+    s43r3: { base: "s43", round: 3, next: "s44", speed: 7, walls: [0, 1, 2, 12, 13, 14], candles: { at: [[3, 3], [11, 6]], burn: 10, radius: 3 }, goal: { type: "rows", value: 18 }, blasts: false },
+    s44r2: { base: "s44", round: 2, next: "s44r3", speed: 7, lockLimit: 100, guards: [[[0, 1, 4, 1], [2, 10, 4, -1], [4, 6, 3, 1]]], wind: { warn: 1.5, dur: 4 }, goal: { type: "guards" }, blasts: false },
+    s44r3: { base: "s44", round: 3, next: "s45", speed: 8, lockLimit: 105, tables: [[1, 0], [6, 0], [11, 0]], guards: [[[2, 0, 4, 1], [4, 11, 4, -1], [6, 5, 3, 1]]], wind: { warn: 2, dur: 3 }, goal: { type: "guards" }, blasts: false },
+    s45r2: { base: "s45", round: 2, next: "s45r3", speed: 7, lockLimit: 110, guards: [[[0, 0, 4, 1], [2, 11, 4, -1], [4, 5, 3, 1]], [[0, 2, 5, 1], [2, 9, 4, -1], [4, 4, 4, 1]]], wind: { warn: 2, dur: 3 }, goal: { type: "guards" }, blasts: true },
+    s45r3: { base: "s45", round: 3, next: "s51", speed: 8, lockLimit: 115, guards: [[[0, 0, 4, 1], [2, 11, 4, -1], [4, 5, 3, 1]], [[0, 3, 5, 1], [2, 9, 4, -1], [4, 1, 4, 1]]], candles: { at: [[2, 0], [12, 0], [7, 0]], burn: 9, radius: 3 }, goal: { type: "guards" }, blasts: true },
     // Chapter 5 · The Road to the Channel. Ships: left column and bottom row of each 3 x 2 ship.
     s51: { base: "s51", round: 1, next: "s52", speed: 6, tables: [[0, 0], [4, 0], [8, 0], [12, 0], [2, 2], [6, 2], [10, 2], [13, 2], [0, 4], [4, 4], [8, 4], [12, 4]], lockLimit: 100, goal: { type: "tables" }, blasts: true },
     s52: { base: "s52", round: 1, next: "s53", speed: 6, mud: { n: 30, rows: 5 }, lockLimit: 110, goal: { type: "rows", value: 18 }, blasts: false },
@@ -2556,8 +2567,9 @@ body {
     G.beaconsTotal = mode.beacons ? mode.beacons.length : 0; G.lit = 0;
     // Chapter 4: marching guards (waves of formations) and candles.
     G.guardWave = 0; G.guardDirs = {}; G.nextFid = 1; G.guardsTotal = 0; G.pendingGuards = [];
-    if (mode.guards) { G.guardsTotal = guardCount(mode.guards); placeGuards(mode.guards[0]); }
+    // Candles go down before the guards march in, so a formation never lands on a candle's square (4.5 Phase III).
     if (mode.candles) for (const [x, y] of mode.candles.at) G.grid[y][x] = { t: "candle", burn: mode.candles.burn };
+    if (mode.guards) { G.guardsTotal = guardCount(mode.guards); placeGuards(mode.guards[0]); }
     // Chapter 5: mud patches, the rolling deck and the smugglers' ships (3 wide, 2 tall).
     if (mode.mud) placeCrates(mode.mud.n, mode.mud.rows, "mud");
     G.rollLeft = mode.roll ? mode.roll.every : mode.oars ? mode.oars.every : 0; G.rollDir = Math.random() < 0.5 ? -1 : 1;
@@ -5781,7 +5793,20 @@ body {
   // furthest board unlocked in campaign order (the order of the round buttons on the Chapters page).
   const ORDER = Array.from(document.querySelectorAll("#boardList .roundbtn")).map((b) => b.dataset.mode);
   let menuPage = "home", boardsAll = false;
-  const furthest = () => Math.min(ORDER.length - 1, Math.max(0, parseInt(store.get("rr-story-furthest") || "0", 10) || 0));
+  // Progress is saved by board name (rr-story-furthest-id), so boards added mid-campaign never move it backwards.
+  // A save with only the old index is read against the order it was made under: every round of Chapters 1–3, then
+  // Round I of Chapters 4–10 (until Dec 2026). Synced with iOS (Campaign.legacyOrder).
+  const LEGACY_ORDER = ORDER.filter((id) => { const m = MODES[id] || {}, ch = m.base ? parseInt(m.base.slice(1, -1), 10) : 0; return ch <= 3 || m.round === 1; });
+  const furthest = () => {
+    const id = store.get("rr-story-furthest-id");
+    if (id && ORDER.includes(id)) return ORDER.indexOf(id);
+    const old = Math.max(0, parseInt(store.get("rr-story-furthest") || "0", 10) || 0);
+    const i = ORDER.indexOf(LEGACY_ORDER[Math.min(old, LEGACY_ORDER.length - 1)]);
+    const f = i < 0 ? Math.min(old, ORDER.length - 1) : i;
+    store.set("rr-story-furthest-id", ORDER[f]); store.set("rr-story-furthest", String(f));
+    return f;
+  };
+  const saveFurthest = (f) => { store.set("rr-story-furthest", String(f)); store.set("rr-story-furthest-id", ORDER[f]); };
   const isUnlocked = (id) => { const i = ORDER.indexOf(id); return i < 0 || i <= furthest(); };
   function storyMedals() { try { return JSON.parse(store.get("rr-medals") || "[]"); } catch (e) { return []; } }
   const hasProgress = () => furthest() > 0 || storyMedals().length > 0;
@@ -5795,10 +5820,10 @@ body {
     const nx = [].concat(MODES[id].next || []);
     let f = furthest();
     for (const n of nx) { const i = ORDER.indexOf(n); if (i > f) f = i; }
-    if (f !== furthest()) store.set("rr-story-furthest", String(f));
+    if (f !== furthest()) saveFurthest(f);
   }
   // New Quest and Reset clear completion, the losing streaks behind the patience tip and the story panels seen.
-  function clearStory() { store.set("rr-story-furthest", "0"); store.set("rr-medals", "[]"); store.set("rr-quest-complete", ""); store.set("rr-loss-streaks", "{}"); storySeen.clear(); updateMedals(); }
+  function clearStory() { saveFurthest(0); store.set("rr-medals", "[]"); store.set("rr-quest-complete", ""); store.set("rr-loss-streaks", "{}"); storySeen.clear(); updateMedals(); }
   function showPage(pg) {
     menuPage = pg;
     const real = pg === "allboards" ? "chapters" : pg;
